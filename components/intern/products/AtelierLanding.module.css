@@ -434,7 +434,6 @@
   --sc-line: #262626;
   --sc-accent: #a8e08c;
   --sc-accent-deep: #5e8f4b;
-  --sc-qr-bg: #0e0e0e;
 }
 .contactTheme :global(#intern-contact-title) {
   font-size: 66px;

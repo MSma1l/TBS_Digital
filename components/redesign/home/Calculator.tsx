@@ -110,9 +110,9 @@ export function Calculator() {
     if (status === "sent") successRef.current?.focus();
   }, [status]);
 
-  const email0 = contacts.find((c) => c.type === "email")?.value ?? "";
-  const phone0 = contacts.find((c) => c.type === "phone")?.value ?? "";
-  const address0 = contacts.find((c) => c.type === "other")?.value ?? "";
+  const email0 = contacts.find((c) => c.type === "email")?.value.trim() ?? "";
+  const phone0 = contacts.find((c) => c.type === "phone")?.value.trim() ?? "";
+  const address0 = contacts.find((c) => c.type === "other")?.value.trim() ?? "";
 
   const toggleOpt = (i: number) =>
     setOpts((cur) => (cur.includes(i) ? cur.filter((x) => x !== i) : [...cur, i].sort((a, b) => a - b)));
@@ -474,15 +474,17 @@ export function Calculator() {
                 </li>
               </ul>
               <p className="calc__note">{l(CALC.note)}</p>
-              <div className="calc__contacts">
-                {email0 && <a href={`mailto:${email0}`}>{email0}</a>}
-                {phone0 && <a href={`tel:${phone0.replace(/[^\d+]/g, "")}`}>{formatPhone(phone0)}</a>}
-                {address0 && (
-                  <span className="small muted" style={{ minHeight: 40, display: "inline-flex", alignItems: "center" }}>
-                    {fill(l(CALC.address), { v: address0.replace(/^str\.\s*/i, "") })}
-                  </span>
-                )}
-              </div>
+              {(email0 || phone0 || address0) && (
+                <div className="calc__contacts">
+                  {email0 && <a href={`mailto:${email0}`}>{email0}</a>}
+                  {phone0 && <a href={`tel:${phone0.replace(/[^\d+]/g, "")}`}>{formatPhone(phone0)}</a>}
+                  {address0 && (
+                    <span className="small muted" style={{ minHeight: 40, display: "inline-flex", alignItems: "center" }}>
+                      {fill(l(CALC.address), { v: address0.replace(/^str\.\s*/i, "") })}
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
           </aside>
         </div>

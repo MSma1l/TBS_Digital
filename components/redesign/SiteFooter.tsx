@@ -16,7 +16,7 @@ const SOCIAL_NAME: Record<SocialNetwork, string> = {
   telegram: "Telegram",
 };
 
-const isWebUrl = (url: string) => /^https?:\/\//i.test(url.trim());
+const isWebUrl = (url: string) => /^https?:\/\/\S+$/i.test(url.trim());
 
 /**
  * The redesign's footer (prototype `.site-footer`), filled from the admin-editable site
@@ -41,28 +41,30 @@ export function SiteFooter() {
             <ChromeLink className="logo" href="/" aria-label={l(CHROME.logoLabel)}>
               TBS<span className="logo__dot">.</span>
             </ChromeLink>
-            <div className="footer__contact">
-              {emails.map((c) => (
-                <a key={c.id} href={`mailto:${c.value.trim()}`}>
-                  {c.value.trim()}
-                </a>
-              ))}
-              {phones.map((c) => (
-                <a key={c.id} href={`tel:${c.value.replace(/[^\d+]/g, "")}`}>
-                  {formatPhone(c.value)}
-                </a>
-              ))}
-              {others.map((c) => (
-                <span key={c.id} className="muted">
-                  {addressLine(c.value, locale)}
-                </span>
-              ))}
-              {links.map((s) => (
-                <a key={s.id} href={s.url.trim()} target="_blank" rel="noopener noreferrer">
-                  {SOCIAL_NAME[s.type] ?? s.type}
-                </a>
-              ))}
-            </div>
+            {emails.length + phones.length + others.length + links.length > 0 && (
+              <div className="footer__contact">
+                {emails.map((c) => (
+                  <a key={c.id} href={`mailto:${c.value.trim()}`}>
+                    {c.value.trim()}
+                  </a>
+                ))}
+                {phones.map((c) => (
+                  <a key={c.id} href={`tel:${c.value.replace(/[^\d+]/g, "")}`}>
+                    {formatPhone(c.value)}
+                  </a>
+                ))}
+                {others.map((c) => (
+                  <span key={c.id} className="muted">
+                    {addressLine(c.value, locale)}
+                  </span>
+                ))}
+                {links.map((s) => (
+                  <a key={s.id} href={s.url.trim()} target="_blank" rel="noopener noreferrer">
+                    {SOCIAL_NAME[s.type] ?? s.type}
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
           <nav className="footer__col" aria-labelledby="ft-nav">
             <h2 id="ft-nav">{l(CHROME.footerNav)}</h2>
@@ -80,14 +82,16 @@ export function SiteFooter() {
               </ChromeLink>
             ))}
           </nav>
-          <div className="footer__col">
-            <h2>{l(CHROME.footerPartners)}</h2>
-            {partners.map((p) => (
-              <ChromeLink key={p.id} href="/#parteneri">
-                {p.name}
-              </ChromeLink>
-            ))}
-          </div>
+          {partners.length > 0 && (
+            <div className="footer__col">
+              <h2>{l(CHROME.footerPartners)}</h2>
+              {partners.map((p) => (
+                <ChromeLink key={p.id} href="/#parteneri">
+                  {p.name}
+                </ChromeLink>
+              ))}
+            </div>
+          )}
           <nav className="footer__col" aria-labelledby="ft-pf">
             <h2 id="ft-pf">{l(CHROME.footerPortfolio)}</h2>
             <ChromeLink href="/portofoliu">{l(CHROME.allProjects)}</ChromeLink>

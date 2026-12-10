@@ -7,7 +7,6 @@
   --cf-border: #d6e2da;
   --cf-text: #1d2125;
   --cf-muted: #5d6762;
-  --cf-qr-bg: #f5faf6;
   --cf-qr-border: #9fbcaa;
   --cf-link: #45544d;
   --cf-line: #d3dfd7;
@@ -31,7 +30,6 @@
   --cf-border: #2a3651;
   --cf-text: #ffffff;
   --cf-muted: #a7b1c4;
-  --cf-qr-bg: #19233a;
   --cf-qr-border: #3d4a66;
   --cf-link: #c4cbd8;
   --cf-line: #2a3650;
@@ -156,10 +154,6 @@
 a.follow:hover {
   filter: brightness(1.08);
   transform: translateY(-1px);
-}
-
-.follow[aria-disabled="true"] {
-  cursor: default;
 }
 
 .root .f_linkedin {

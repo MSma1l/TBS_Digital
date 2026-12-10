@@ -513,7 +513,6 @@ a.btnPrimary:active {
   --sc-line: #2b2620;
   --sc-accent: #e8a64a;
   --sc-accent-deep: #9a6420;
-  --sc-qr-bg: #0c0b09;
 }
 
 /* ---------- in-between widths (phones only: 761px+ is the zoomed desktop below) ---------- */

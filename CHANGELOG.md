@@ -16,6 +16,24 @@ commit that makes the change. Nothing ships undocumented.
 
 ---
 
+## 2026-12-10 — Fixed: niciun element de contact / rețea socială fără date pe paginile publice
+
+- **Fixed — regula proprietarului:** un card de rețea, rândul Telegram, rândul de telefon sau un
+  bloc întreg apar doar când adminul are date (`useSiteContent()`: `socials` cu URL http(s),
+  `contacts`). Fără casete QR, fără „[Pagina firmei]”, fără butoane „Urmărește” inerte.
+  - `components/intern/products/ultimul-loc/StudioContact.tsx` (Ultimul Loc + Atelier): rândul
+    de telefon gol nu mai apare.
+  - `components/intern/products/soft-security/StudioContactFooter.tsx` (Soft Security + IQ-Arena):
+    fără telefon hardcodat de rezervă; rândul apare doar cu telefon din admin; URL-uri `trim` + http(s).
+  - `components/intern/shared/InternContact.tsx` (studio): doar URL-uri http(s) (nu `javascript:`);
+    lista telefon/email/Telegram nu mai rămâne goală.
+  - `components/redesign/SiteFooter.tsx`: blocul de contact și coloana „Parteneri de afaceri” nu
+    se mai desenează goale; `components/redesign/home/Calculator.tsx`: la fel `calc__contacts`.
+- **Removed — CSS mort:** regulile `.qr`, `.follow[aria-disabled]` și variabilele `--*-qr*` din
+  modulele de contact și din paletele landing-urilor.
+- **Added — test:** `components/__tests__/no-empty-socials.test.tsx` (studio, Crowe Portal,
+  Ultimul Loc, Soft Security, footer-ul site-ului; conținut implicit vs. LinkedIn setat).
+
 ## 2026-12-10 — Changed: redesign complet al site-ului + Added: paginile produselor la `/intern`
 
 - **Changed — designul nou pe tot site-ul public** (prototipul „TBS Digital — redesign tbs.md”

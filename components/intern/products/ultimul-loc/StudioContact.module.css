@@ -10,7 +10,6 @@
   --sc-line: #2a2620;
   --sc-accent: #e8a64a;
   --sc-accent-deep: #9a6420;
-  --sc-qr-bg: #0c0b09;
   color: var(--sc-ink);
   font-family: var(--font-intern), "Inter", ui-sans-serif, system-ui, sans-serif;
 }
@@ -95,21 +94,6 @@
   margin-top: 4px;
   max-width: 100%;
   overflow-wrap: anywhere;
-}
-
-.qr {
-  display: grid;
-  place-items: center;
-  width: 228px;
-  max-width: 100%;
-  aspect-ratio: 1;
-  margin: 22px 0 22px;
-  border-radius: 24px;
-  border: 1.5px dashed color-mix(in srgb, var(--sc-muted) 40%, transparent);
-  background: var(--sc-qr-bg);
-  color: var(--sc-muted);
-  font-size: 18px;
-  padding: 8px;
 }
 
 .follow {
@@ -383,12 +367,6 @@ a.row:hover {
   .socialHandle {
     font-size: 11.5px;
     margin-top: 2px;
-  }
-  .qr {
-    width: 86px;
-    margin: 12px 0;
-    border-radius: 12px;
-    font-size: 10px;
   }
   .follow {
     min-width: 0;

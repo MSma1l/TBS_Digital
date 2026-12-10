@@ -12,7 +12,7 @@ import styles from "./StudioContact.module.css";
 
 type Network = "linkedin" | "instagram" | "facebook";
 
-/** Only an admin-set http(s) URL becomes a link; anything else stays the design's placeholder. */
+/** Only an admin-set http(s) URL counts; anything else means the network is not shown at all. */
 function safeUrl(url: string | undefined): string | null {
   const value = (url ?? "").trim();
   return /^https?:\/\/[^\s]+$/i.test(value) ? value : null;
@@ -33,8 +33,8 @@ export function formatPhone(value: string): string {
 /**
  * "Contactează-ne" + the Think & Build Studio footer that close the product landings.
  * Contacts come from the site content (`useSiteContent`): phone and e-mail are real links;
- * a social network turns into a link once its URL is set in the admin, until then the card
- * shows the design's bracketed placeholder and the follow button is inert.
+ * a social network, the Telegram row and the phone row appear only once the admin sets them —
+ * never a placeholder, a QR box or an inert button on a public page.
  *
  * Colours/fonts are inherited from the landing through `--sc-*` custom properties; `rows`
  * picks the design's arrangement of the phone/e-mail/Telegram rows (stacked or a 3-up grid).
@@ -95,14 +95,16 @@ export default function StudioContact({
         )}
 
         <ul className={`${styles.rows} ${rows === "grid" ? styles.rowsGrid : ""}`}>
-          <li>
-            <ContactRow
-              icon={<PhoneIcon />}
-              label={l(C.phone)}
-              value={phone ? formatPhone(phone) : ""}
-              href={phone ? `tel:${phone.replace(/[^\d+]/g, "")}` : null}
-            />
-          </li>
+          {phone && (
+            <li>
+              <ContactRow
+                icon={<PhoneIcon />}
+                label={l(C.phone)}
+                value={formatPhone(phone)}
+                href={`tel:${phone.replace(/[^\d+]/g, "")}`}
+              />
+            </li>
+          )}
           <li>
             <ContactRow icon={<MailIcon />} label={l(C.email)} value={email} href={`mailto:${email}`} />
           </li>

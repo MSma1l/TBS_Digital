@@ -13,7 +13,10 @@ import type { SocialNetwork } from "@/lib/content";
 import styles from "./StudioContactFooter.module.css";
 
 /** Only a real web address becomes a link (the admin-set URL is data, not trusted markup). */
-const safeUrl = (url: string | undefined) => (url && /^https?:\/\//i.test(url) ? url : "");
+const safeUrl = (url: string | undefined) => {
+  const u = (url ?? "").trim();
+  return /^https?:\/\/\S+$/i.test(u) ? u : "";
+};
 
 /** "+373 60417671" → "+(373) 60 417 671", the way the design writes the studio's number. */
 function formatPhone(value: string): string {
@@ -54,8 +57,9 @@ export default function StudioContactFooter({ tone }: { tone: "mint" | "gold" })
   const { socials, contacts } = useSiteContent();
   const prefix = LOCALE_PREFIX[locale];
 
-  const email = contacts.find((c) => c.type === "email")?.value || "office@tbs.md";
-  const phone = contacts.find((c) => c.type === "phone")?.value || "+373 60417671";
+  const email = contacts.find((c) => c.type === "email")?.value.trim() || "office@tbs.md";
+  // No hardcoded fallback: the phone row shows only when the admin has a phone number.
+  const phone = contacts.find((c) => c.type === "phone")?.value.trim() || "";
   const urlOf = (type: SocialNetwork) => safeUrl(socials.find((s) => s.type === type)?.url);
   const telegramUrl = urlOf("telegram");
 
@@ -109,7 +113,7 @@ export default function StudioContactFooter({ tone }: { tone: "mint" | "gold" })
         )}
 
         <div className={styles.rows}>
-          {row(<PhoneIcon />, styles.tileBrand, l(C.phone), formatPhone(phone), `tel:${phone.replace(/[^\d+]/g, "")}`)}
+          {phone && row(<PhoneIcon />, styles.tileBrand, l(C.phone), formatPhone(phone), `tel:${phone.replace(/[^\d+]/g, "")}`)}
           {row(<MailIcon />, styles.tileBrand, l(C.email), email, `mailto:${email}`)}
           {telegramUrl &&
             row(

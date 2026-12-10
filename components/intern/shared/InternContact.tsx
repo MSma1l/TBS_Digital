@@ -38,7 +38,11 @@ export default function InternContact({ id = "contact" }: { id?: string }) {
   const { socials, contacts } = useSiteContent();
   const copy = studioCopy.contact;
 
-  const urlOf = (type: string) => socials.find((s) => s.type === type && s.url.trim())?.url.trim();
+  // Only an absolute http(s) URL counts — anything else (empty, `javascript:`…) hides the item.
+  const urlOf = (type: string) => {
+    const url = socials.find((s) => s.type === type)?.url.trim() ?? "";
+    return /^https?:\/\/\S+$/i.test(url) ? url : undefined;
+  };
   const profiles = NETWORKS.flatMap((n) => {
     const url = urlOf(n.type);
     return url ? [{ ...n, url }] : [];
@@ -71,47 +75,49 @@ export default function InternContact({ id = "contact" }: { id?: string }) {
         </ul>
       )}
 
-      <ul className={styles.direct}>
-        {phone && (
-          <li>
-            <a className={styles.card} href={telHref(phone)}>
-              <span className={styles.tile}>
-                <PhoneGlyph />
-              </span>
-              <span className={styles.cardText}>
-                <span className={styles.cardLabel}>{l(copy.phone)}</span>
-                <span className={styles.cardValue}>{formatPhone(phone)}</span>
-              </span>
-            </a>
-          </li>
-        )}
-        {email && (
-          <li>
-            <a className={styles.card} href={`mailto:${email}`}>
-              <span className={styles.tile}>
-                <InternIcon name="mail" />
-              </span>
-              <span className={styles.cardText}>
-                <span className={styles.cardLabel}>{l(copy.email)}</span>
-                <span className={styles.cardValue}>{email}</span>
-              </span>
-            </a>
-          </li>
-        )}
-        {telegram && (
-          <li>
-            <a className={styles.card} href={telegram} target="_blank" rel="noopener noreferrer">
-              <span className={`${styles.tile} ${styles.tileTelegram}`}>
-                <InternIcon name="send" />
-              </span>
-              <span className={styles.cardText}>
-                <span className={styles.cardLabel}>Telegram</span>
-                <span className={styles.cardValue}>{socialHandle(telegram, true)}</span>
-              </span>
-            </a>
-          </li>
-        )}
-      </ul>
+      {(phone || email || telegram) && (
+        <ul className={styles.direct}>
+          {phone && (
+            <li>
+              <a className={styles.card} href={telHref(phone)}>
+                <span className={styles.tile}>
+                  <PhoneGlyph />
+                </span>
+                <span className={styles.cardText}>
+                  <span className={styles.cardLabel}>{l(copy.phone)}</span>
+                  <span className={styles.cardValue}>{formatPhone(phone)}</span>
+                </span>
+              </a>
+            </li>
+          )}
+          {email && (
+            <li>
+              <a className={styles.card} href={`mailto:${email}`}>
+                <span className={styles.tile}>
+                  <InternIcon name="mail" />
+                </span>
+                <span className={styles.cardText}>
+                  <span className={styles.cardLabel}>{l(copy.email)}</span>
+                  <span className={styles.cardValue}>{email}</span>
+                </span>
+              </a>
+            </li>
+          )}
+          {telegram && (
+            <li>
+              <a className={styles.card} href={telegram} target="_blank" rel="noopener noreferrer">
+                <span className={`${styles.tile} ${styles.tileTelegram}`}>
+                  <InternIcon name="send" />
+                </span>
+                <span className={styles.cardText}>
+                  <span className={styles.cardLabel}>Telegram</span>
+                  <span className={styles.cardValue}>{socialHandle(telegram, true)}</span>
+                </span>
+              </a>
+            </li>
+          )}
+        </ul>
+      )}
     </section>
   );
 }
