@@ -22,26 +22,34 @@ const archivo = Archivo({
   variable: "--font-display",
   subsets: ["latin", "latin-ext"],
   weight: ["600", "700", "800", "900"],
+  preload: false,
 });
 
 const montserrat = Montserrat({
   variable: "--font-display-cyr",
   subsets: ["latin", "cyrillic"],
   weight: ["700", "800", "900"],
+  preload: false,
 });
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
   subsets: ["latin", "latin-ext", "cyrillic"],
   weight: ["400", "500", "600", "700"],
+  preload: false,
 });
 
 const manrope = Manrope({
   variable: "--font-body",
   subsets: ["latin", "latin-ext", "cyrillic"],
   weight: ["400", "500", "600", "700", "800"],
+  preload: false,
 });
 
+// Only the redesign's two faces below are preloaded. Every preloaded file adds an entry to
+// the response's `Link` header, and the production proxy (nginx, 4 KB proxy_buffer_size)
+// answers 502 "upstream sent too big header" once the headers pass ~4 KB. The faces above
+// still load when a rule uses them; they just aren't announced in the header.
 // The redesign's faces (app/(site)/redesign/site.css: --f-display / --f-text; --f-mono reuses
 // JetBrains Mono above). Both have full Cyrillic, so Russian renders in the same type.
 const inter = Inter({

@@ -17,6 +17,7 @@ const rubik = Rubik({
   subsets: ["latin", "latin-ext", "cyrillic"],
   weight: ["500", "600", "700", "800", "900"],
   display: "swap",
+  preload: false,
 });
 
 /** The game's name — a proper noun, the same in every language. */

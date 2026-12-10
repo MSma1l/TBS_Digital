@@ -14,6 +14,7 @@ export const iqSerif = DM_Serif_Display({
   // No generated "DM Serif Display Fallback" face: it covers every code point (local Times),
   // so Cyrillic would stop there and never reach Playfair below.
   adjustFontFallback: false,
+  preload: false,
 });
 
 export const iqSerifCyr = Playfair_Display({

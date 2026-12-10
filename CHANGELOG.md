@@ -16,6 +16,18 @@ commit that makes the change. Nothing ships undocumented.
 
 ---
 
+## 2026-12-10 — Fixed: 502 pe `/intern` în producție (antete prea mari)
+
+- **Fixed — nginx din producție răspundea 502** („upstream sent too big header”) pe toate
+  paginile `/intern`. Antetul `Link` preîncărca ~33 de fișiere de font și ajungea la 5,4 KB,
+  peste limita de 4 KB a proxy-ului. Acum se preîncarcă doar Inter + Inter Tight (designul nou)
+  și Inter-ul secțiunii `/intern`; Archivo, Montserrat, Manrope, JetBrains Mono, Rubik,
+  Playfair și DM Serif au `preload: false` (se încarcă tot, doar nu mai sunt anunțate în antet).
+  Antetele au acum ~2 KB pe fiecare pagină (Acasă era 3,8 KB, aproape de limită).
+  Fișiere: `app/layout.tsx`, `components/intern/products/UltimulLocLanding.tsx`,
+  `components/intern/studio/Showcases.tsx`, `components/intern/products/iq-arena/fonts.ts`.
+  Docs: [18](docs/18-redesign-2026-12.md#intern).
+
 ## 2026-12-10 — Fixed: niciun element de contact / rețea socială fără date pe paginile publice
 
 - **Fixed — regula proprietarului:** un card de rețea, rândul Telegram, rândul de telefon sau un

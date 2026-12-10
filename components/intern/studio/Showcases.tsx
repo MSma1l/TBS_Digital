@@ -18,6 +18,7 @@ const serif = Playfair_Display({
   weight: ["700"],
   display: "swap",
   variable: "--font-intern-serif",
+  preload: false,
 });
 
 /** The order of the large cards in the design (not the shelf order). */
