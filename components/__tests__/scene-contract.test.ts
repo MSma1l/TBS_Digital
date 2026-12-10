@@ -18,7 +18,8 @@
  *      ServiceArt in the browser (next/dynamic) for the other directions, so the same pure
  *      module renders on both sides;
  *   5. lucide-react icons are named imports from the package root, and only the HUD chrome
- *      (components/hud/**) uses them: no dynamic entry point, no dist/* path, no namespace —
+ *      (components/hud/**) and the /intern product landings (components/intern/**, their own
+ *      route group, so the icons never reach the main site's bundle) use them: no dynamic entry point, no dist/* path, no namespace —
  *      each of those keeps every icon (the same bans eslint.config.mjs enforces).
  */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -328,10 +329,12 @@ describe("icons — lucide-react stays named, static and in the HUD", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("only components/hud/** uses lucide-react at runtime", () => {
+  it("only components/hud/** and the /intern landings (components/intern/**) use lucide-react at runtime", () => {
     const outside = sources.filter(
       (file) =>
-        !file.startsWith("components/hud/") && lucideImports(read(file)).some(({ typeOnly }) => !typeOnly),
+        !file.startsWith("components/hud/") &&
+        !file.startsWith("components/intern/") &&
+        lucideImports(read(file)).some(({ typeOnly }) => !typeOnly),
     );
     expect(outside).toEqual([]);
   });

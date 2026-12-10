@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { hreflangAlternates, localeUrl, LOCALES } from "@/lib/i18n/locales";
 import { directionPaths } from "@/lib/directions";
+import { INTERN_PRODUCTS } from "@/lib/intern/products";
 
 /**
  * /sitemap.xml — every public URL in each shipped language, with its complete ro/ru/en +
@@ -21,6 +22,13 @@ const PATHS: { path: string; changeFrequency: MetadataRoute.Sitemap[number]["cha
     priority: 0.8,
   })),
   { path: "/portofoliu", changeFrequency: "monthly", priority: 0.7 },
+  // The studio's own products: the showcase and one landing per product (lib/intern/products.ts).
+  { path: "/intern", changeFrequency: "monthly", priority: 0.6 },
+  ...INTERN_PRODUCTS.map(({ slug }) => ({
+    path: `/intern/${slug}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  })),
   { path: "/confidentialitate", changeFrequency: "yearly", priority: 0.4 },
   { path: "/cookies", changeFrequency: "yearly", priority: 0.4 },
 ];

@@ -1,0 +1,386 @@
+/* The "Hartă" mockup. Every length is in em: 1em = 16px while the frame is at least ~790px
+   wide, and shrinks with it below that, so a phone shows the same screen in miniature. */
+
+.fit {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.dash {
+  font-size: min(16px, calc(100cqw / 49.2));
+  display: grid;
+  grid-template-columns: 13.6em minmax(0, 1fr);
+  border-radius: 1.5em;
+  border: 1px solid #263142;
+  background: linear-gradient(180deg, #0d1522 0%, #0a101b 100%);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.02) inset,
+    0 2.5em 5em -1.5em rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+  color: #e9eef6;
+  line-height: 1.3;
+  text-align: left;
+}
+
+/* ---------- sidebar ---------- */
+
+.side {
+  border-right: 1px solid #1d2635;
+  padding: 1.05em 0.95em;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  padding: 0.1em 0.2em 0.95em;
+  font-size: 0.86em;
+  font-weight: 700;
+}
+
+.brandIcon {
+  display: grid;
+  place-items: center;
+  width: 2em;
+  height: 2em;
+  border-radius: 0.5em;
+  background: #1d3a38;
+  border: 1px solid #2a524a;
+  color: #6fd0b0;
+}
+
+.brandIcon svg {
+  width: 1.05em;
+  height: 1.05em;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18em;
+  font-size: 0.86em;
+  color: #c6cedb;
+}
+
+.nav li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  height: 2.2em;
+  padding: 0 0.7em;
+  border-radius: 0.55em;
+}
+
+.navActive {
+  background: #1d3a38;
+  color: #fff;
+  box-shadow: inset 0.16em 0 0 #5fbf9e;
+}
+
+.navIcon {
+  width: 1.1em;
+  height: 1.1em;
+  color: #8693a6;
+  stroke-width: 1.6;
+}
+
+.navActive .navIcon {
+  color: #6fd0b0;
+}
+
+.badge {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  min-width: 1.45em;
+  height: 1.45em;
+  padding: 0 0.35em;
+  border-radius: 999px;
+  background: #4a1620;
+  color: #f08a8f;
+  font-size: 0.82em;
+  font-weight: 600;
+}
+
+/* ---------- main ---------- */
+
+.main {
+  padding: 1.05em 1.1em 1.1em;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+}
+
+.search {
+  flex: 0 1 23em;
+  height: 2.05em;
+  display: flex;
+  align-items: center;
+  padding: 0 0.95em;
+  border-radius: 0.5em;
+  border: 1px solid #253043;
+  background: #111a28;
+  color: #8a96a8;
+  font-size: 0.8em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user {
+  font-size: 0.8em;
+  color: #a7b1c1;
+  white-space: nowrap;
+}
+
+.h {
+  margin-top: 1.2em;
+  font-size: 0.95em;
+  font-weight: 700;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.6em;
+  margin-top: 0.6em;
+}
+
+.stats li {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2em;
+  height: 4.6em;
+  padding: 0 0.95em;
+  border-radius: 0.65em;
+  border: 1px solid #222c3c;
+  background: #111a28;
+  min-width: 0;
+}
+
+.stats b {
+  font-size: 1.35em;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.statLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: 0.76em;
+  color: #98a3b4;
+  white-space: nowrap;
+}
+
+/* Long labels (ru "Предупреждения") end in an ellipsis instead of bleeding out of the card. */
+.statText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.statLabel svg {
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+  stroke-width: 1.6;
+}
+
+.green {
+  color: #84d3a5;
+}
+
+.red {
+  color: #e0707a;
+}
+
+.gold {
+  color: #e6be72;
+}
+
+.chips {
+  display: flex;
+  gap: 0.45em;
+  margin-top: 0.95em;
+}
+
+.chip,
+.chipOn {
+  display: inline-flex;
+  align-items: center;
+  height: 1.95em;
+  padding: 0 0.9em;
+  border-radius: 999px;
+  font-size: 0.78em;
+  border: 1px solid #2a3446;
+  color: #c7cfdb;
+}
+
+.chipOn {
+  border-color: #5fbf9e;
+  background: #5fbf9e;
+  color: #062b21;
+  font-weight: 700;
+}
+
+.floor {
+  margin-top: 0.85em;
+  font-size: 0.84em;
+}
+
+.floor span,
+.muted {
+  color: #8d99aa;
+  font-weight: 400;
+}
+
+.floor span {
+  font-size: 0.92em;
+}
+
+.rooms {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.7em;
+  margin-top: 0.6em;
+}
+
+.room {
+  padding: 0.75em 0.85em 0.85em;
+  border-radius: 0.8em;
+  border: 1px solid #222d3f;
+  background: #0f1828;
+}
+
+.roomCrit {
+  border-color: #5f2632;
+  background: linear-gradient(180deg, rgba(120, 30, 45, 0.1), rgba(15, 24, 40, 0.9) 60%);
+}
+
+.roomTitle {
+  font-size: 0.82em;
+}
+
+.roomTitle b {
+  font-weight: 700;
+}
+
+.critText {
+  color: #ee7680;
+}
+
+.devices {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0.6em;
+  margin-top: 0.6em;
+}
+
+.device {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.45em;
+  height: 3.75em;
+  padding: 0 0.85em;
+  border-radius: 0.55em;
+  border: 1px solid #222e47;
+  background: #152036;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  min-width: 0;
+}
+
+.deviceCode {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  font-size: 0.75em;
+  font-weight: 700;
+  color: #eef2f8;
+}
+
+.dot {
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: #7ccf96;
+}
+
+.deviceMetric {
+  font-size: 0.68em;
+  color: #8f9bb0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.deviceFlag {
+  position: absolute;
+  top: 0.75em;
+  right: 0.85em;
+  width: 0.95em;
+  height: 0.95em;
+  stroke-width: 1.8;
+}
+
+.warn {
+  background: #272414;
+  border-color: #8f7634;
+}
+
+.warn .dot {
+  background: #e6b84d;
+}
+
+.warn .deviceMetric,
+.warn .deviceFlag {
+  color: #e8bd57;
+  font-weight: 700;
+}
+
+.crit {
+  background: #26121d;
+  border-color: #6f2c39;
+}
+
+.crit .dot {
+  background: #ea6a74;
+}
+
+.crit .deviceMetric,
+.crit .deviceFlag {
+  color: #ef7a83;
+  font-weight: 700;
+}
+
+.idle .dot {
+  background: #6b7588;
+}
+
+/* A wide frame (the desktop design): Recepție and Birou 3 side by side, Sala IT below. */
+@container (min-width: 820px) {
+  .rooms {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .roomThree .devices {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .roomThree .devices > :last-child {
+    grid-column: 1 / -1;
+  }
+  .roomWide {
+    grid-column: 1 / -1;
+  }
+}

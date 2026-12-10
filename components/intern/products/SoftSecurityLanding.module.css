@@ -1,0 +1,481 @@
+/* Soft Security landing — dark navy page, mint accent, Inter (the /intern layout's
+   --font-intern). Desktop sizes follow the wide design; ≤1100px the 834px design; ≤640px
+   the 390px phone design. */
+
+.page {
+  --ss-bg: #0b111d;
+  --ss-card: #121a29;
+  --ss-border: #212b3b;
+  --ss-ink: #eef2f8;
+  --ss-muted: #8c98ab;
+  --ss-mint: #63c0a5;
+  --ss-mint-ink: #032a21;
+  --ss-pad: 24px;
+  /* StudioContactFooter palette */
+  --scf-card: #121a29;
+  --scf-border: #222c3c;
+  --scf-ink: #eef2f8;
+  --scf-muted: #8d99ac;
+  --scf-line: #1d2533;
+  --scf-qr: #131d33;
+  --scf-focus: #63c0a5;
+
+  min-height: 100vh;
+  background: var(--ss-bg);
+  color: var(--ss-ink);
+  font-family: var(--font-intern), "Inter", ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+.page ::selection {
+  background: var(--ss-mint);
+  color: var(--ss-mint-ink);
+}
+
+.container {
+  width: 100%;
+  max-width: calc(1200px + 2 * var(--ss-pad));
+  margin-inline: auto;
+  padding-inline: var(--ss-pad);
+}
+
+/* ---------- header ---------- */
+
+.header {
+  position: relative;
+  z-index: 20;
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 84px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
+}
+
+.logoMark {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: linear-gradient(160deg, #234540 0%, #183230 100%);
+  border: 1px solid #2c4d47;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.logoName {
+  font-size: 17.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.ctaShort {
+  display: none;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 14.5px;
+  color: #8f9bab;
+}
+
+.nav a {
+  transition: color 0.15s ease;
+}
+
+.nav a:hover {
+  color: var(--ss-ink);
+}
+
+.studio {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.studio svg {
+  width: 15px;
+  height: 15px;
+}
+
+.headerEnd {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.page a:focus-visible {
+  outline: 2px solid var(--ss-mint);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* The shared language dropdown (its own 44px pill, as in the header mockup). */
+.langSlot {
+  display: inline-flex;
+}
+
+
+/* ---------- buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-size: 14.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: filter 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btnPrimary {
+  background: var(--ss-mint);
+  color: var(--ss-mint-ink);
+}
+
+.btnPrimary:hover {
+  filter: brightness(1.07);
+}
+
+.btnGhost {
+  background: #111826;
+  border: 1px solid #283244;
+  color: var(--ss-ink);
+}
+
+.btnGhost:hover {
+  border-color: #3a4659;
+}
+
+.btnLg {
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+.btnLg.btnPrimary {
+  box-shadow: 0 12px 32px -10px rgba(99, 192, 165, 0.6);
+}
+
+/* ---------- hero ---------- */
+
+.hero {
+  position: relative;
+  padding-top: 104px;
+  text-align: center;
+}
+
+.h1 {
+  max-width: 900px;
+  margin: 0 auto;
+  font-size: clamp(38px, 3.8vw + 23px, 78px);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+
+.heroCtas {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 38px;
+}
+
+.dashStage {
+  position: relative;
+  margin-top: 64px;
+}
+
+/* The soft mint glow the design puts over the top edge of the map. */
+.dashStage::before {
+  content: "";
+  position: absolute;
+  inset: -90px 8% auto;
+  height: 220px;
+  background: radial-gradient(50% 50% at 50% 60%, rgba(99, 192, 165, 0.12), rgba(99, 192, 165, 0) 70%);
+  pointer-events: none;
+}
+
+.dashStage > * {
+  position: relative;
+}
+
+/* ---------- sections ---------- */
+
+.section {
+  padding-top: 112px;
+  scroll-margin-top: 24px;
+}
+
+.features {
+  padding-top: 116px;
+}
+
+.h2Big,
+.h2Mid,
+.ctaTitle {
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1.02;
+}
+
+.h2Big {
+  font-size: clamp(32px, 1.65vw + 27px, 52px);
+  margin-bottom: 48px;
+}
+
+.h2Mid {
+  font-size: clamp(28px, 1.3vw + 22px, 42px);
+  margin-bottom: 40px;
+}
+
+.checks {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.checks li {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  height: 51px;
+  padding: 0 16px;
+  border-radius: 11px;
+  border: 1px solid var(--ss-border);
+  background: var(--ss-card);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.checkBox {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  border-radius: 6px;
+  background: #1c3a35;
+  color: #6fd0b0;
+}
+
+.checkBox svg {
+  width: 13px;
+  height: 13px;
+  stroke-width: 2.4;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.steps li {
+  min-height: 191px;
+  padding: 29px 28px 28px;
+  border-radius: 20px;
+  border: 1px solid var(--ss-border);
+  background: var(--ss-card);
+}
+
+.stepNo {
+  display: block;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 35px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ss-mint);
+}
+
+.stepTitle {
+  margin-top: 18px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.stepBody {
+  margin-top: 6px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ss-muted);
+}
+
+.cta {
+  padding-top: 132px;
+  padding-bottom: 112px;
+  text-align: center;
+}
+
+.ctaTitle {
+  max-width: 760px;
+  margin: 0 auto 30px;
+  font-size: clamp(30px, 3.1vw + 15px, 60px);
+  text-wrap: balance;
+}
+
+/* ---------- tablet: the 834px design ---------- */
+
+@media (max-width: 1100px) {
+  .checks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .section {
+    padding-top: 96px;
+  }
+  .features {
+    padding-top: 90px;
+  }
+  .cta {
+    padding-top: 120px;
+    padding-bottom: 88px;
+  }
+  .ctaTitle {
+    max-width: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .nav {
+    gap: 22px;
+  }
+}
+
+/* ---------- phone: the 390px design ---------- */
+
+@media (max-width: 720px) {
+  .nav {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    --ss-pad: 16px;
+  }
+  .headerRow {
+    height: 68px;
+    gap: 12px;
+  }
+  .logo {
+    gap: 10px;
+  }
+  .logoName {
+    font-size: 17px;
+  }
+  .headerEnd {
+    gap: 8px;
+  }
+  .headerCta {
+    padding: 0 10px;
+    font-size: 14px;
+  }
+  .ctaFull {
+    display: none;
+  }
+  .ctaShort {
+    display: inline;
+  }
+  .hero {
+    padding-top: 80px;
+  }
+  .heroCtas {
+    margin-top: 28px;
+  }
+  .btnLg {
+    flex: 0 1 152px;
+    height: auto;
+    min-height: 48px;
+    padding: 6px 12px;
+    font-size: 15.5px;
+    line-height: 1.15;
+    white-space: normal;
+    text-align: center;
+  }
+  .dashStage {
+    margin-top: 44px;
+  }
+  .features {
+    padding-top: 72px;
+  }
+  .section {
+    padding-top: 72px;
+  }
+  .h2Big {
+    margin-bottom: 36px;
+  }
+  .h2Mid {
+    margin-bottom: 24px;
+  }
+  .checks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .checks li {
+    height: 47px;
+    padding: 0 12px;
+    gap: 12px;
+    font-size: 14px;
+  }
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .steps li {
+    min-height: 0;
+    padding: 18px 16px 18px;
+    border-radius: 16px;
+  }
+  .steps li:last-child {
+    grid-column: 1 / -1;
+  }
+  .stepNo {
+    font-size: 25px;
+  }
+  .stepTitle {
+    margin-top: 12px;
+    font-size: 16px;
+  }
+  .stepBody {
+    font-size: 13.5px;
+  }
+  .cta {
+    padding-top: 84px;
+    padding-bottom: 72px;
+  }
+  .ctaTitle {
+    margin-bottom: 26px;
+    font-size: 33px;
+  }
+  .cta .btnLg {
+    min-width: 152px;
+  }
+}
+
+@media (max-width: 380px) {
+  .logoName {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .nav a {
+    transition: none;
+  }
+}

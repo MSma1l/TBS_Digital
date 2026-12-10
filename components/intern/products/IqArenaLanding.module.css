@@ -1,0 +1,579 @@
+/* IQ-Arena landing — navy Christmas edition. Headlines in DM Serif Display (Playfair for
+   Cyrillic), text in Manrope (the root layout's --font-body). Desktop follows the wide
+   design; ≤1100px the 834px design; ≤640px the 390px phone design. */
+
+.page {
+  --iq-bg: #0c132f;
+  --iq-card: #161e43;
+  --iq-card-2: #111737;
+  --iq-border: #262f63;
+  --iq-ink: #f1f4ff;
+  --iq-muted: #a6afd2;
+  --iq-gold-a: #f1d48f;
+  --iq-gold-b: #dfb65f;
+  --iq-pad: 24px;
+  --iq-serif: var(--font-iq-serif), var(--font-iq-serif-cyr), "DM Serif Display", Georgia, serif;
+  /* StudioContactFooter palette */
+  --scf-card: #161e43;
+  --scf-border: #262f63;
+  --scf-ink: #f1f4ff;
+  --scf-muted: #a6afd2;
+  --scf-line: #1f2852;
+  --scf-qr: #0c1230;
+  --scf-qr-border: rgba(150, 165, 220, 0.3);
+  --scf-focus: #f1d48f;
+  --scf-heading-font: var(--iq-serif);
+  --scf-heading-weight: 400;
+  --scf-heading-tracking: -0.02em;
+
+  min-height: 100vh;
+  background: var(--iq-bg);
+  color: var(--iq-ink);
+  font-family: var(--font-body), "Manrope", ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+/* Russian pages set the headlines wholly in the Cyrillic face (Playfair), so a heading never
+   mixes two serifs and never drops to the browser's Times for the Cyrillic letters. */
+.page:lang(ru) {
+  --iq-serif: var(--font-iq-serif-cyr), Georgia, serif;
+}
+
+/* DM Serif Display has a single (already heavy) weight and the Cyrillic fallback only its
+   bold face: headings ask for 400 and never get a faux-bold on top. */
+.page :where(h1, h2, h3) {
+  font-synthesis: none;
+}
+
+.page ::selection {
+  background: var(--iq-gold-b);
+  color: #1d1505;
+}
+
+.page a:focus-visible {
+  outline: 2px solid var(--iq-gold-a);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.container {
+  width: 100%;
+  max-width: calc(1200px + 2 * var(--iq-pad));
+  margin-inline: auto;
+  padding-inline: var(--iq-pad);
+}
+
+/* ---------- top: lights, header, hero, hills ---------- */
+
+.top {
+  position: relative;
+  isolation: isolate;
+}
+
+.header {
+  position: relative;
+  z-index: 20;
+  padding-top: 26px;
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 60px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
+}
+
+.logoMark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: linear-gradient(180deg, var(--iq-gold-a) 0%, var(--iq-gold-b) 100%);
+  color: #2b1f06;
+  box-shadow: 0 6px 16px -6px rgba(223, 182, 95, 0.6);
+}
+
+.logoMark svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 2.2;
+}
+
+.logoName {
+  font-size: 17.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 14.5px;
+  color: #a9b2d4;
+}
+
+.nav a {
+  transition: color 0.15s ease;
+}
+
+.nav a:hover {
+  color: var(--iq-ink);
+}
+
+.studio {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.studio svg {
+  width: 15px;
+  height: 15px;
+}
+
+.hero {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 40px;
+  padding-top: 36px;
+}
+
+.h1 {
+  max-width: 560px;
+  font-family: var(--iq-serif);
+  font-weight: 400;
+  font-size: clamp(39px, 4.8vw + 13px, 84px);
+  line-height: 1.03;
+  letter-spacing: -0.015em;
+}
+
+.stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 34px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 53px;
+  min-width: 140px;
+  padding: 0 22px;
+  border-radius: 11px;
+  font-size: 16.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: filter 0.15s ease, border-color 0.15s ease;
+}
+
+.btnGold {
+  background: linear-gradient(180deg, var(--iq-gold-a) 0%, var(--iq-gold-b) 100%);
+  color: #1c1405;
+  box-shadow: 0 14px 30px -12px rgba(223, 182, 95, 0.65);
+}
+
+.btnGold:hover {
+  filter: brightness(1.05);
+}
+
+.btnDark {
+  background: #0f1533;
+  border: 1px solid #2b3568;
+  color: var(--iq-ink);
+}
+
+.btnDark:hover {
+  border-color: #45518f;
+}
+
+.phones {
+  --pw: 247px;
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--pw) * 0.09);
+  padding-top: calc(var(--pw) * 0.2);
+  margin-right: 46px;
+}
+
+.phone {
+  width: var(--pw);
+  padding: calc(var(--pw) * 0.03);
+  border-radius: calc(var(--pw) * 0.16);
+  background: #070b1e;
+  border: 1.5px solid #2c3570;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4),
+    0 30px 60px -18px rgba(0, 0, 0, 0.75);
+}
+
+.phone img {
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--pw) * 0.13);
+}
+
+.phoneHigh {
+  margin-top: calc(var(--pw) * -0.2);
+}
+
+/* The shared language dropdown (its own 44px pill, as in the header mockup). */
+.langSlot {
+  display: inline-flex;
+}
+
+
+/* ---------- steps ---------- */
+
+.steps {
+  padding-top: clamp(80px, 3.4vw + 76px, 136px);
+}
+
+.h2 {
+  max-width: 600px;
+  margin-bottom: 50px;
+  font-family: var(--iq-serif);
+  font-weight: 400;
+  font-size: clamp(34px, 1.65vw + 30px, 56px);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+
+.stepGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.step {
+  min-height: 220px;
+  padding: 29px 28px 28px;
+  border-radius: 20px;
+  background: var(--iq-card);
+  border: 1px solid var(--iq-border);
+}
+
+.plus {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 11px;
+  background: linear-gradient(180deg, var(--iq-gold-a) 0%, var(--iq-gold-b) 100%);
+  color: #1c1405;
+  box-shadow: 0 10px 22px -10px rgba(223, 182, 95, 0.6);
+}
+
+.plus svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.6;
+}
+
+.code {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 17px;
+  border-radius: 11px;
+  border: 1px solid #2c3568;
+  background: #0f1534;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+}
+
+.timer {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 53px;
+  height: 53px;
+  border-radius: 11px;
+  border: 1px solid #2c3568;
+  background: #0f1534;
+  line-height: 1.05;
+}
+
+.timer b {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.timer span {
+  font-size: 10.5px;
+  color: var(--iq-muted);
+}
+
+.stepTitle {
+  margin-top: 22px;
+  font-family: var(--iq-serif);
+  font-weight: 400;
+  font-size: 25px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.stepBody {
+  margin-top: 10px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--iq-muted);
+}
+
+/* ---------- features ---------- */
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: clamp(64px, 3.4vw + 56px, 120px);
+}
+
+.features li {
+  min-height: 99px;
+  padding: 23px 25px;
+  border-radius: 16px;
+  background: var(--iq-card-2);
+  border: 1px solid #252e5e;
+}
+
+.features h3 {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.features p {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--iq-muted);
+}
+
+/* ---------- download ---------- */
+
+.download {
+  padding-top: clamp(64px, 3.4vw + 56px, 120px);
+  padding-bottom: clamp(64px, 3.4vw + 56px, 120px);
+  scroll-margin-top: 16px;
+}
+
+.ctaCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80px 24px 66px;
+  border-radius: 29px;
+  background: var(--iq-card);
+  border: 1px solid var(--iq-border);
+  text-align: center;
+}
+
+.ctaTitle {
+  max-width: 600px;
+  font-family: var(--iq-serif);
+  font-weight: 400;
+  font-size: clamp(34px, 2.8vw + 20px, 62px);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.ctaCard .stores {
+  justify-content: center;
+  align-self: stretch;
+  margin-top: 30px;
+}
+
+/* ---------- tablet: the 834px design ---------- */
+
+@media (max-width: 1100px) {
+  .header {
+    padding-top: 32px;
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+    padding-top: 80px;
+  }
+  .h1 {
+    max-width: 760px;
+  }
+  .phones {
+    --pw: 228px;
+    justify-content: center;
+    margin-right: 0;
+    padding-top: calc(var(--pw) * 0.2);
+  }
+  .stepGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+  }
+  .stepWide {
+    grid-column: 1 / -1;
+    min-height: 196px;
+  }
+  .step {
+    min-height: 215px;
+  }
+  .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+  }
+  .h2 {
+    max-width: none;
+  }
+  .ctaTitle {
+    max-width: 640px;
+  }
+}
+
+@media (max-width: 760px) {
+  .nav {
+    display: none;
+  }
+}
+
+/* ---------- phone: the 390px design ---------- */
+
+@media (max-width: 640px) {
+  .page {
+    --iq-pad: 20px;
+  }
+  .header {
+    padding-top: 22px;
+  }
+  .headerRow {
+    height: 56px;
+  }
+  .hero {
+    padding-top: 40px;
+    gap: 36px;
+  }
+  /* The 390px design sets the hero and closing titles a size up from the fluid minimum. */
+  .h1 {
+    font-size: 41px;
+  }
+  .ctaTitle {
+    font-size: 40px;
+  }
+  .stores {
+    margin-top: 28px;
+  }
+  .btn {
+    min-width: 0;
+    flex: 0 1 144px;
+    padding: 0 14px;
+  }
+  .phones {
+    --pw: min(155px, 40vw);
+    gap: 13px;
+  }
+  .steps {
+    padding-top: 80px;
+  }
+  .h2 {
+    margin-bottom: 40px;
+  }
+  .stepGrid {
+    gap: 12px;
+  }
+  .step,
+  .stepWide {
+    min-height: 0;
+    padding: 18px 16px 18px;
+    border-radius: 16px;
+  }
+  .plus {
+    width: 37px;
+    height: 37px;
+    border-radius: 9px;
+  }
+  .plus svg {
+    width: 14px;
+    height: 14px;
+  }
+  .code {
+    height: 33px;
+    padding: 0 10px;
+    font-size: 12.5px;
+    letter-spacing: 0.16em;
+    border-radius: 9px;
+  }
+  .timer {
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+  }
+  .timer b {
+    font-size: 14px;
+  }
+  .timer span {
+    font-size: 9px;
+  }
+  .stepTitle {
+    margin-top: 14px;
+    font-size: 18px;
+  }
+  .stepBody {
+    margin-top: 6px;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .features {
+    gap: 12px;
+    margin-top: 64px;
+  }
+  .features li {
+    min-height: 0;
+    padding: 15px 15px 16px;
+    border-radius: 14px;
+  }
+  .features h3 {
+    font-size: 15px;
+  }
+  .features p {
+    font-size: 13.5px;
+  }
+  .download {
+    padding-top: 64px;
+    padding-bottom: 72px;
+  }
+  .ctaCard {
+    padding: 56px 18px 40px;
+    border-radius: 26px;
+  }
+  .ctaCard .stores {
+    margin-top: 26px;
+  }
+}
+
+@media (max-width: 360px) {
+  .logoName {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .nav a {
+    transition: none;
+  }
+}

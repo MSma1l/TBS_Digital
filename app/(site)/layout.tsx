@@ -1,11 +1,17 @@
 import { headers } from "next/headers";
-// Tailwind utilities for the first-screen components. Imported here rather than in the root
-// layout so the admin route never loads them (see the header of app/tailwind.css).
+// Tailwind utilities for the components that still use them (CookieConsent). Imported here rather
+// than in the root layout so the admin route never loads them (see the header of app/tailwind.css).
 import "../tailwind.css";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { HudChrome } from "@/components/hud/HudChrome";
-import { ScrollProgress } from "@/components/ui/ScrollProgress";
+// The redesign's design system (static prototype, ported 1:1 — class names kept). After
+// tailwind.css: unlayered, so it wins over utilities and over globals.css's same-named tokens.
+// See the "[app]" notes at the top of site.css.
+import "./redesign/site.css";
+import "./redesign/pages.css";
+import { SiteHeader } from "@/components/redesign/SiteHeader";
+import { SiteFooter } from "@/components/redesign/SiteFooter";
+import { AssistantWidget } from "@/components/redesign/AssistantWidget";
+import { RevealObserver } from "@/components/redesign/RevealObserver";
+import { REVEAL_BOOT_SCRIPT } from "@/lib/redesign/revealBoot";
 import { CookieConsent } from "@/components/ui/CookieConsent";
 import { AnalyticsPixel } from "@/components/ui/AnalyticsPixel";
 
@@ -22,27 +28,34 @@ export default async function SiteLayout({
 
   return (
     <>
-      {/* The service illustrations are hidden until the stage decides it will NOT draw
-          (components/scene/art/ServiceArt.module.css): the drawing is the fallback, not a
-          preamble. With no JavaScript there is no stage and no decision — `data-renderer` stays
-          at the server's `pending` for ever — so this <noscript> style, which is only applied
-          when scripting is off, shows them unconditionally. `[data-shape-art]` is the stable
-          hook; the class itself is hashed by the CSS module. */}
+      {/* Without JavaScript nothing reveals `.reveal` content (RevealObserver) and the legacy
+          service art never hears from its stage, so this style — applied only when scripting
+          is off — shows them unconditionally. */}
       <noscript>
-        <style>{`[data-shape-art]{opacity:1!important}[data-loading]{display:none!important}`}</style>
+        <style>{`.reveal{opacity:1!important;transform:none!important}[data-shape-art]{opacity:1!important}[data-loading]{display:none!important}`}</style>
       </noscript>
-      <ScrollProgress />
-      <Navbar />
+      {/* Skip link, header and the phone/tablet menu sheet. */}
+      <SiteHeader />
       {children}
-      <Footer />
-      {/* The HUD chrome (components/hud/HudChrome.tsx): the Ghid TBS guide, and later the rail
-          and the OS layer. Nothing is server-rendered; its parts load only after an answered
-          cookie banner, the visitor's first interaction and an idle slot. After
-          the footer in the DOM, so its tab stops come after the page's own. */}
-      <HudChrome />
+      <SiteFooter />
+      {/* Asistent TBS — after the footer in the DOM, so its tab stops come after the page's. */}
+      <AssistantWidget />
+      {/* `.reveal` on scroll: this nonced inline script starts it as soon as the page's HTML is
+          parsed (no blank first screen while React hydrates); RevealObserver continues it for
+          every page and client navigation, and sets the .lite / .tab-hidden root classes. The
+          browser hides a nonce from the DOM, hence suppressHydrationWarning. */}
+      <script
+        nonce={nonce}
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: REVEAL_BOOT_SCRIPT }}
+      />
+      <RevealObserver />
       {/* GDPR / Legea 133 consent bar — shown until the visitor chooses. It records the
-          choice (localStorage + cookie) and broadcasts it to the pixel below. */}
-      <CookieConsent />
+          choice (localStorage + cookie) and broadcasts it to the pixel below. `.cookie-fit`
+          (display: contents) restyles it in the redesign's tokens — see the end of site.css. */}
+      <div className="cookie-fit">
+        <CookieConsent />
+      </div>
       {/* Analytics pixel, GATED on consent. It renders the statistica.tbs.md <script>
           ONLY after the visitor accepts analytics cookies — before that no t.js request
           and no tracking beacon fires. Mounted here (not the root layout) so it never

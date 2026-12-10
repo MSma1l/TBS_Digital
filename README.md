@@ -60,6 +60,7 @@ All project documentation lives in [`docs/`](./docs). Start here:
 | [15 — Security Skills](./docs/15-security-skills.md) | Per-topic security skills (validation, XSS, SQLi, auth, rate-limit, pentest) |
 | [16 — i18n & SEO](./docs/16-i18n-seo.md) | RO/RU/EN, localized content, per-language URLs, hreflang/sitemap/JSON-LD, the 3D stage and SEO, cookie consent + analytics |
 | [17 — CRM Lead Intake](./docs/17-crm.md) | Pushing every new lead into Nexa CRM: setup, env vars, signed contract, outbox + retries, admin badge/re-send |
+| [18 — Redesign 2026-12 + /intern](./docs/18-redesign-2026-12.md) | The new public design (prototype CSS, page wrappers, chrome, data mapping, calculator) and the studio's product pages at `/intern` |
 | [tools/site-demo](./tools/site-demo/README.md) | How the portfolio screen's interactive demos are captured from the live sites: the pages, the hotspots, writes blocked, the alignment proof |
 
 See [`CHANGELOG.md`](./CHANGELOG.md) for the running record of every change, and

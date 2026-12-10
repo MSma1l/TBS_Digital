@@ -180,11 +180,17 @@ defaults, `siteContent` for anything the admin edits, `i18n` for anything the vi
 
 ## Routing
 
+> **2026-12-10 redesign:** `/`, `/portofoliu` and `/servicii/<slug>` render the new design
+> (`components/redesign/**`, prototype CSS in `app/(site)/redesign/`), and the site layout
+> mounts the new header, footer and assistant. The interior stage described below is no longer
+> mounted by any page, but its code is kept. See [18 — Redesign 2026-12](./18-redesign-2026-12.md).
+
 | Route | What |
 |-------|------|
 | `/` · `/ru` · `/en` | The landing page in Romanian / Russian / English. `/ru` and `/en` are rewrites onto the same route; the language comes from the `x-locale` header ([16](./16-i18n-seo.md)). |
 | `/portofoliu` | The portfolio — one project at a time on a big screen, and under it one labelled pixel per project as the navigation (arrows, keys, swipe), a service filter, pages and a search by name once there are more projects than one row holds, "Vreau un proiect similar" for the project on the screen and the service pages' close ([05](./05-page-sections.md#portfolio--portofoliu)). Prefixable with `/ru`, `/en`; its title and description follow the language (`generateMetadata`, `lib/i18n/requestLocale.ts`). |
 | `/confidentialitate`, `/cookies` | Legal pages (also prefixable with `/ru`, `/en`). |
+| `/intern`, `/intern/<product>` | The studio's own products ("Think & Build Studio"): a showcase and six landings (crowe-portal, imobiliar, soft-security, iq-arena, ultimul-loc, atelier), in the `app/(intern)` route group with its own chrome ([18](./18-redesign-2026-12.md#intern)). Prefixable with `/ru`, `/en`. |
 | `/admin-tbs-digital` | The login-gated admin panel. `noindex, nofollow`, outside the `(site)` chrome. |
 | `/robots.txt`, `/sitemap.xml`, `/opengraph-image`, `/twitter-image` | Generated metadata routes. |
 

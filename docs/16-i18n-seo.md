@@ -105,6 +105,15 @@ The key was first written that way and shortened after review.
 
 Removed: `hero.scrollHint` (it belonged to the deleted hero emblem).
 
+### The December 2026 redesign keeps its copy in content modules
+
+The new pages add **no catalog keys**. Every string is a `{ ro, ru, en }` field in a module
+owned by its page group: `lib/redesign/copy/{chrome,home,portfolio,services}.ts` and
+`lib/intern/copy/{studio,crowe-portal,imobiliar,soft-security,iq-arena,ultimul-loc,atelier}.ts`.
+Romanian is verbatim from the approved designs. The `/intern` pages are in the sitemap with
+full hreflang clusters (`app/sitemap.ts` reads `lib/intern/products.ts`). See
+[18](./18-redesign-2026-12.md).
+
 ### The interior redesign (2026-09-17) adds no keys
 
 No catalog key was added or removed, and no visitor copy was written into a component:

@@ -38,8 +38,8 @@ export const THEME_COOKIE = "tbs_theme";
  * with `--bg` in both palettes.
  */
 export const THEME_COLOR: Record<Theme, string> = {
-  light: "#f4f7ff",
-  dark: "#101422",
+  light: "#f4f3ef",
+  dark: "#0d0e11",
 };
 
 /** One year, like the language cookie. */

@@ -1,0 +1,28 @@
+/* Home-only additions on top of the prototype stylesheet (app/(site)/redesign/site.css). */
+
+/* A team member with a photo: the photo fills the monogram tile (no initials over it). */
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  z-index: 1;
+}
+
+/* The request's error line, under the fields and above the dock. */
+.formError {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--brand);
+}
+
+/* Old in-page target kept for links that still point at #estimare. */
+.anchor {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

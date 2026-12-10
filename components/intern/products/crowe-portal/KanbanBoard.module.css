@@ -1,0 +1,287 @@
+/* The hero board, drawn at 784 px (the design frame) and zoomed by --board-zoom. */
+
+.fit {
+  --board-zoom: 1;
+  width: 100%;
+  overflow: hidden;
+  border-radius: calc(18px * var(--board-zoom));
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.55);
+}
+
+@media (max-width: 1240px) {
+  .fit {
+    --board-zoom: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .fit {
+    --board-zoom: 0.44;
+  }
+}
+
+.board {
+  width: 784px;
+  zoom: var(--board-zoom);
+  background: #f3f4f6;
+  color: #1b2333;
+  font-size: 11.5px;
+  line-height: 1.25;
+  overflow: hidden;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 38px;
+  padding: 0 14px 0 14px;
+  background: #fff;
+  border-bottom: 1px solid #e4e6ea;
+}
+
+.tm {
+  padding: 4px 8px 3px;
+  border-radius: 6px;
+  background: #fcefcf;
+  box-shadow: inset 0 -2px 0 #eabb4f;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.toolLinks {
+  display: flex;
+  gap: 14px;
+  color: #5b6170;
+  font-size: 11.5px;
+}
+
+.toolLinks span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.body {
+  padding: 12px 14px 14px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.title {
+  margin-right: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 21px;
+  padding: 0 9px;
+  border: 1px solid #e0e3e8;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 11px;
+}
+
+.tabOn {
+  background: #172437;
+  border-color: #172437;
+  color: #fff;
+  font-weight: 600;
+}
+
+.tabOn b {
+  padding: 0 4px;
+  border-radius: 5px;
+  background: #eaba4b;
+  color: #172437;
+  font-size: 10px;
+}
+
+.newBtn {
+  margin-left: auto;
+  padding: 5px 9px;
+  border-radius: 5px;
+  background: #172437;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.col {
+  padding: 8px 7px 7px;
+  border: 1px solid #e3e5e9;
+  border-top: 3px solid var(--col);
+  border-radius: 9px;
+  background: #fff;
+}
+
+.gray {
+  --col: #a7abb3;
+}
+
+.amber {
+  --col: #e9ab3c;
+}
+
+.blue {
+  --col: #4f80de;
+}
+
+.violet {
+  --col: #8762e3;
+}
+
+.colHead {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 3px 7px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--col);
+}
+
+.count {
+  padding: 0 5px;
+  border-radius: 5px;
+  background: #eef0f3;
+  color: #5b6170;
+  font-weight: 600;
+}
+
+.card {
+  padding: 8px 9px 8px;
+  border: 1px solid var(--cb);
+  border-radius: 8px;
+  background: var(--cbg);
+}
+
+.card + .card {
+  margin-top: 7px;
+}
+
+.plain {
+  --cbg: #fff;
+  --cb: #e1e4e8;
+}
+
+.cream {
+  --cbg: #fef8ec;
+  --cb: #f3e2b9;
+}
+
+.teal {
+  --cbg: #ecf7f3;
+  --cb: #c5e5d8;
+}
+
+.sky {
+  --cbg: #edf4fc;
+  --cb: #c8dbf4;
+}
+
+.lilac {
+  --cbg: #f0eefb;
+  --cb: #d8d0f4;
+}
+
+.cardId {
+  color: #6b7080;
+  font-size: 10.5px;
+}
+
+.cardId code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #6b7080;
+}
+
+.prioRow {
+  display: flex;
+  justify-content: flex-end;
+  margin: 2px 0 1px;
+}
+
+.prio {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #f6dda5;
+  color: #7a5410;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.person {
+  color: #6b7080;
+  font-size: 11.5px;
+}
+
+.company {
+  margin-top: 1px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  color: #6b7080;
+  font-size: 11px;
+}
+
+.meta svg + svg,
+.meta svg:nth-of-type(2) {
+  margin-left: 4px;
+}
+
+.canClose {
+  margin-top: 4px;
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: #fdf1c6;
+  color: #7a5410;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.owner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 11.5px;
+}
+
+.owner i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #d3d8e2;
+}

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { cookies, headers } from "next/headers";
-import { Archivo, JetBrains_Mono, Manrope, Montserrat } from "next/font/google";
+import { Archivo, Inter, Inter_Tight, JetBrains_Mono, Manrope, Montserrat } from "next/font/google";
 import "./globals.css";
 import { SiteContentProvider } from "@/lib/siteContent";
 import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
@@ -40,6 +40,20 @@ const manrope = Manrope({
   variable: "--font-body",
   subsets: ["latin", "latin-ext", "cyrillic"],
   weight: ["400", "500", "600", "700", "800"],
+});
+
+// The redesign's faces (app/(site)/redesign/site.css: --f-display / --f-text; --f-mono reuses
+// JetBrains Mono above). Both have full Cyrillic, so Russian renders in the same type.
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin", "latin-ext", "cyrillic"],
+  weight: ["400", "500", "600"],
+});
+
+// Variable (no `weight`): the design sets 650 as well as 600 and 700.
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
+  subsets: ["latin", "latin-ext", "cyrillic"],
 });
 
 // The content and URL locales of the request: lib/i18n/requestLocale.ts (shared with pages
@@ -190,12 +204,15 @@ export default async function RootLayout({
     <html
       lang={locale}
       data-theme={theme}
-      className={`${archivo.variable} ${montserrat.variable} ${jetbrainsMono.variable} ${manrope.variable}`}
+      className={`${archivo.variable} ${montserrat.variable} ${jetbrainsMono.variable} ${manrope.variable} ${inter.variable} ${interTight.variable}`}
     >
       <body>
         <script
           type="application/ld+json"
           nonce={nonce}
+          // Browsers hide a nonce from the DOM after parsing, so the client sees nonce="" and
+          // React would report a hydration mismatch on this attribute alone.
+          suppressHydrationWarning
           // JSON-LD is a non-executable data block, but `<` is escaped defensively so a
           // future catalog value can never terminate this script element.
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}

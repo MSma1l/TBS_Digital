@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Portfolio } from "@/components/sections/Portfolio";
+import { PortfolioView } from "@/components/redesign/portfolio/PortfolioView";
 import { OG_LOCALE, localeUrl, type Locale } from "@/lib/i18n/locales";
 import { resolveContentLocale, resolveUrlLocale } from "@/lib/i18n/requestLocale";
 
@@ -49,15 +49,16 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * /portofoliu — the whole portfolio, one pixel per project (components/sections/Portfolio.tsx).
- * It took the list off the footer, which had grown a row per project: the footer's PORTOFOLIU
- * column now links here. Like `/servicii/<slug>`, the slug is not translated — `/ru/portofoliu`
- * and `/en/portofoliu` are this same route behind a language prefix (docs/16-i18n-seo.md).
+ * /portofoliu — the whole portfolio in the redesign (components/redesign/portfolio/*, prototype
+ * portofoliu.html): category chips, a featured viewer, the grid of every project and a CTA band.
+ * The project list is the live content store, so the admin's list is what renders. Like
+ * `/servicii/<slug>`, the slug is not translated — `/ru/portofoliu` and `/en/portofoliu` are this
+ * same route behind a language prefix (docs/16-i18n-seo.md).
  */
 export default function PortfolioPage() {
   return (
-    <main>
-      <Portfolio />
+    <main id="main">
+      <PortfolioView />
     </main>
   );
 }

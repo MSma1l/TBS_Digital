@@ -1,0 +1,484 @@
+/* Contact block + studio footer of the product landings. The landing sets the palette:
+   --sc-heading (font of "Contactează-ne"), --sc-surface, --sc-border, --sc-ink, --sc-muted,
+   --sc-line, --sc-accent (the "&" of the wordmark), --sc-accent-deep (its extrusion). */
+.root {
+  --sc-heading: inherit;
+  --sc-surface: #1a1713;
+  --sc-border: #2f2a22;
+  --sc-ink: #f3ecdd;
+  --sc-muted: #a9a090;
+  --sc-line: #2a2620;
+  --sc-accent: #e8a64a;
+  --sc-accent-deep: #9a6420;
+  --sc-qr-bg: #0c0b09;
+  color: var(--sc-ink);
+  font-family: var(--font-intern), "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ---------- Contactează-ne ---------- */
+.contact {
+  border-top: 1px solid var(--sc-line);
+  padding: 136px 36px 135px;
+}
+
+.title {
+  font-family: var(--sc-heading);
+  font-size: 60px;
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-align: center;
+  margin-bottom: 78px;
+}
+
+.socials {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 1178px;
+  margin: 0 auto;
+}
+
+.social {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 42px 20px 42px;
+  border-radius: 36px;
+  border: 1px solid var(--sc-border);
+  background: var(--sc-surface);
+}
+
+.socialIcon {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 20px;
+  color: #fff;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  margin-bottom: 22px;
+}
+
+.socialIcon svg {
+  width: 34px;
+  height: 34px;
+}
+
+.glyphText {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.social[data-network="linkedin"] .socialIcon {
+  background: linear-gradient(180deg, #3a7be0, #2559b5);
+}
+.social[data-network="instagram"] .socialIcon {
+  background: linear-gradient(160deg, #f1934a 0%, #e0466e 50%, #9b3fc2 100%);
+}
+.social[data-network="facebook"] .socialIcon {
+  background: linear-gradient(180deg, #4a8df7, #2f6ee6);
+}
+
+.socialName {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.socialHandle {
+  font-size: 22px;
+  color: var(--sc-muted);
+  margin-top: 4px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.qr {
+  display: grid;
+  place-items: center;
+  width: 228px;
+  max-width: 100%;
+  aspect-ratio: 1;
+  margin: 22px 0 22px;
+  border-radius: 24px;
+  border: 1.5px dashed color-mix(in srgb, var(--sc-muted) 40%, transparent);
+  background: var(--sc-qr-bg);
+  color: var(--sc-muted);
+  font-size: 18px;
+  padding: 8px;
+}
+
+.follow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 184px;
+  height: 66px;
+  padding: 0 24px;
+  border-radius: 14px;
+  color: #fff;
+  font-size: 21px;
+  font-weight: 600;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+.social[data-network="linkedin"] .follow {
+  background: #2d6bd0;
+}
+.social[data-network="instagram"] .follow {
+  background: #b8407e;
+}
+.social[data-network="facebook"] .follow {
+  background: #3a7af0;
+}
+a.follow:hover {
+  filter: brightness(1.12);
+}
+a.follow:focus-visible,
+.row:focus-visible,
+.footMail:focus-visible,
+.footNav a:focus-visible,
+.footBottom a:focus-visible {
+  outline: 2px solid var(--sc-ink);
+  outline-offset: 3px;
+}
+
+/* phone / e-mail / Telegram */
+.rows {
+  display: grid;
+  gap: 22px;
+  max-width: 840px;
+  margin: 22px auto 0;
+}
+
+.rowsGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 1178px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 146px;
+  padding: 24px 24px;
+  border-radius: 28px;
+  border: 1px solid var(--sc-border);
+  background: var(--sc-surface);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+  transition: border-color 0.15s ease;
+}
+a.row:hover {
+  border-color: color-mix(in srgb, var(--sc-ink) 30%, transparent);
+}
+
+.tile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  color: #f3f1ec;
+  background: linear-gradient(180deg, #2b2b2f, #111114);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.tile svg {
+  width: 28px;
+  height: 28px;
+}
+.tileTelegram {
+  background: linear-gradient(180deg, #6fb8f0, #3d8fd8);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.3), 0 10px 24px rgba(77, 155, 225, 0.35);
+}
+
+.rowText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.rowLabel {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.rowValue {
+  font-size: 20px;
+  color: var(--sc-muted);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- footer ---------- */
+.footer {
+  border-top: 1px solid var(--sc-line);
+  padding: 84px 36px 52px;
+}
+
+.footTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  flex-wrap: wrap;
+  max-width: 1178px;
+  margin: 0 auto;
+}
+
+.footMail {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.footMail .tile {
+  width: 66px;
+  height: 66px;
+}
+
+.footNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 30px;
+  font-size: 21px;
+}
+.footNav a,
+.footBottom a {
+  color: var(--sc-muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  transition: color 0.15s ease;
+}
+.footNav a:hover,
+.footBottom a:hover {
+  color: var(--sc-ink);
+}
+
+.brand {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 100px 0 80px;
+}
+.brand::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 46%;
+  height: 40%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(70, 80, 160, 0.22), transparent);
+  pointer-events: none;
+}
+
+.wordmark {
+  position: relative;
+  font-size: 132px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.065em;
+  white-space: nowrap;
+  color: var(--sc-ink);
+  text-shadow:
+    0 1px 0 #d6cfc2,
+    0 2px 0 #c7c0b3,
+    0 3px 0 #b8b1a4,
+    0 4px 0 #a9a296,
+    0 5px 0 #9a9488,
+    0 6px 0 #8b857a,
+    0 8px 4px rgba(0, 0, 0, 0.45),
+    0 18px 26px rgba(0, 0, 0, 0.55);
+}
+.amp {
+  color: var(--sc-accent);
+  text-shadow:
+    0 1px 0 color-mix(in srgb, var(--sc-accent) 80%, #000),
+    0 2px 0 color-mix(in srgb, var(--sc-accent) 72%, #000),
+    0 3px 0 color-mix(in srgb, var(--sc-accent) 64%, #000),
+    0 4px 0 color-mix(in srgb, var(--sc-accent) 58%, #000),
+    0 5px 0 var(--sc-accent-deep),
+    0 6px 0 var(--sc-accent-deep),
+    0 8px 4px rgba(0, 0, 0, 0.45),
+    0 18px 26px rgba(0, 0, 0, 0.55);
+}
+
+.studio {
+  position: relative;
+  margin-top: 40px;
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--sc-muted);
+  padding-left: 0.42em;
+}
+
+.footBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  max-width: 1178px;
+  margin: 0 auto;
+  padding-top: 52px;
+  border-top: 1px solid var(--sc-line);
+  font-size: 20px;
+  color: var(--sc-muted);
+}
+
+/* 761px+ is zoomed by the host page (UL / Atelier), so these narrow-width rules are phones only. */
+@media (max-width: 760px) {
+  .wordmark {
+    font-size: 11vw;
+  }
+}
+
+@media (max-width: 760px) {
+  .rowsGrid {
+    grid-template-columns: 1fr;
+    max-width: 840px;
+  }
+}
+
+@media (max-width: 640px) {
+  .contact {
+    padding: 64px 20px 64px;
+  }
+  .title {
+    font-size: 34px;
+    margin-bottom: 36px;
+  }
+  .socials {
+    gap: 8px;
+  }
+  .social {
+    padding: 14px 8px 14px;
+    border-radius: 18px;
+  }
+  .socialIcon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+  .socialIcon svg {
+    width: 20px;
+    height: 20px;
+  }
+  .glyphText {
+    font-size: 15px;
+  }
+  .socialName {
+    font-size: 16px;
+  }
+  .socialHandle {
+    font-size: 11.5px;
+    margin-top: 2px;
+  }
+  .qr {
+    width: 86px;
+    margin: 12px 0;
+    border-radius: 12px;
+    font-size: 10px;
+  }
+  .follow {
+    min-width: 0;
+    width: 100%;
+    height: 44px;
+    padding: 0 4px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  .rows {
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .row {
+    min-height: 56px;
+    padding: 10px 14px;
+    gap: 12px;
+    border-radius: 14px;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+  }
+  .tile {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+  .tile svg {
+    width: 18px;
+    height: 18px;
+  }
+  .rowLabel {
+    font-size: 16px;
+  }
+  .rowValue {
+    font-size: 14px;
+  }
+  .footer {
+    padding: 40px 20px 40px;
+  }
+  .footTop {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+  }
+  .footMail {
+    font-size: 22px;
+    gap: 14px;
+  }
+  .footMail .tile {
+    width: 44px;
+    height: 44px;
+  }
+  .footNav {
+    gap: 22px 20px;
+    font-size: 14px;
+  }
+  .brand {
+    margin: 60px 0 50px;
+  }
+  .wordmark {
+    font-size: clamp(34px, 10.5vw, 56px);
+    text-shadow:
+      0 1px 0 #c7c0b3,
+      0 2px 0 #a9a296,
+      0 3px 0 #8b857a,
+      0 6px 10px rgba(0, 0, 0, 0.55);
+  }
+  .amp {
+    text-shadow:
+      0 1px 0 color-mix(in srgb, var(--sc-accent) 75%, #000),
+      0 2px 0 color-mix(in srgb, var(--sc-accent) 62%, #000),
+      0 3px 0 var(--sc-accent-deep),
+      0 6px 10px rgba(0, 0, 0, 0.55);
+  }
+  .studio {
+    margin-top: 20px;
+    font-size: 17px;
+  }
+  .footBottom {
+    padding-top: 36px;
+    font-size: 13px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 370px) {
+  .footBottom {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+}

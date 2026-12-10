@@ -1,0 +1,505 @@
+/* Contact band + footer shared by the product landings. Sizes follow the design
+   (833 px desktop frame, 390 px mobile frame). */
+
+.root {
+  --cf-bg: #e6f1e9;
+  --cf-card: #ffffff;
+  --cf-border: #d6e2da;
+  --cf-text: #1d2125;
+  --cf-muted: #5d6762;
+  --cf-qr-bg: #f5faf6;
+  --cf-qr-border: #9fbcaa;
+  --cf-link: #45544d;
+  --cf-line: #d3dfd7;
+  --cf-card-shadow: 0 14px 30px -18px rgba(40, 80, 60, 0.35);
+  --cf-row-edge: #cfe0d5;
+  --cf-wm: #24282d;
+  --cf-wm-1: #3b4046;
+  --cf-wm-2: #4b5157;
+  --cf-wm-3: #5b6167;
+  --cf-amp: #3e7d5e;
+  --cf-amp-1: #2f6649;
+  --cf-amp-2: #28583f;
+  --cf-glow: rgba(70, 90, 120, 0.22);
+  background: var(--cf-bg);
+  color: var(--cf-text);
+}
+
+.dark {
+  --cf-bg: #172437;
+  --cf-card: #1f2a42;
+  --cf-border: #2a3651;
+  --cf-text: #ffffff;
+  --cf-muted: #a7b1c4;
+  --cf-qr-bg: #19233a;
+  --cf-qr-border: #3d4a66;
+  --cf-link: #c4cbd8;
+  --cf-line: #2a3650;
+  --cf-card-shadow: 0 16px 30px -18px rgba(0, 0, 0, 0.6);
+  --cf-row-edge: #141d2e;
+  --cf-wm: #ffffff;
+  --cf-wm-1: #d9dbe1;
+  --cf-wm-2: #c2c5cd;
+  --cf-wm-3: #a6aab4;
+  --cf-amp: #eaba4b;
+  --cf-amp-1: #c99a33;
+  --cf-amp-2: #a87d24;
+  --cf-glow: rgba(80, 110, 190, 0.28);
+}
+
+.green {
+  /* defaults above */
+}
+
+.wrap {
+  width: min(100% - 48px, 1200px);
+  margin-inline: auto;
+}
+
+.contact {
+  padding: 80px 0 76px;
+  border-top: 1px solid var(--cf-line);
+}
+
+.root .title {
+  margin: 0 0 40px;
+  text-align: center;
+  font-size: clamp(34px, 5.4vw, 56px);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+}
+
+.socials,
+.direct,
+.products {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.socials {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 21px;
+}
+
+.social {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 14px 29px;
+  background: var(--cf-card);
+  border: 1px solid var(--cf-border);
+  border-radius: 26px;
+  box-shadow: var(--cf-card-shadow);
+  text-align: center;
+}
+
+.tile {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 13px;
+  color: #fff;
+}
+
+.glyphText {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.linkedin {
+  background: linear-gradient(180deg, #2f73d0, #2659b0);
+  box-shadow: 0 4px 0 #1f4b93, 0 8px 14px -6px rgba(0, 0, 0, 0.45);
+}
+
+.instagram {
+  background: linear-gradient(200deg, #e8834a 0%, #d8456f 55%, #9a3fb1 100%);
+  box-shadow: 0 4px 0 #7c3192, 0 8px 14px -6px rgba(0, 0, 0, 0.45);
+}
+
+.facebook {
+  background: linear-gradient(180deg, #4a8af2, #2f6ce0);
+  box-shadow: 0 4px 0 #2556b5, 0 8px 14px -6px rgba(0, 0, 0, 0.45);
+}
+
+.root .socialName {
+  margin: 18px 0 2px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.root .handle {
+  margin: 0;
+  font-size: 15px;
+  color: var(--cf-muted);
+}
+
+.root .follow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 11px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+a.follow:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.follow[aria-disabled="true"] {
+  cursor: default;
+}
+
+.root .f_linkedin {
+  background: #2d66c3;
+}
+
+.root .f_instagram {
+  background: #b6407e;
+}
+
+.root .f_facebook {
+  background: #3a77ea;
+}
+
+.direct {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 23px;
+}
+
+.root .row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  height: 100%;
+  min-height: 96px;
+  padding: 0 16px;
+  background: var(--cf-card);
+  border: 1px solid var(--cf-border);
+  border-radius: 16px;
+  box-shadow: 0 5px 0 var(--cf-row-edge), var(--cf-card-shadow);
+  color: inherit;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+a.row:hover {
+  border-color: var(--cf-qr-border);
+}
+
+.row strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.rowValue {
+  display: block;
+  font-size: 14px;
+  color: var(--cf-muted);
+}
+
+.rowIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 44px;
+  border-radius: 10px;
+  color: #fff;
+}
+
+.black {
+  background: linear-gradient(180deg, #2a2a2c, #0c0c0d);
+  box-shadow: 0 3px 0 #000, 0 8px 14px -6px rgba(0, 0, 0, 0.5);
+}
+
+.telegram {
+  background: linear-gradient(180deg, #7cc3f2, #3d8fd6);
+  box-shadow: 0 3px 0 #2c6ea8, 0 8px 14px -6px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- footer ---------- */
+
+.footer {
+  border-top: 1px solid var(--cf-line);
+  padding: 56px 0 40px;
+}
+
+.footTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  flex-wrap: wrap;
+}
+
+.footMail {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.mailTile {
+  width: 44px;
+  height: 46px;
+  border-radius: 12px;
+}
+
+.products {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
+.products a,
+.bottom a {
+  color: var(--cf-link);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.products a:hover,
+.bottom a:hover {
+  color: var(--cf-text);
+}
+
+.wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 64px 0 56px;
+}
+
+.wmText {
+  font-size: clamp(48px, 11.6vw, 132px);
+  font-weight: 900;
+  letter-spacing: -0.065em;
+  line-height: 1;
+  color: var(--cf-wm);
+  white-space: nowrap;
+  text-shadow:
+    0 1px 0 var(--cf-wm-1),
+    0 2px 0 var(--cf-wm-1),
+    0 3px 0 var(--cf-wm-2),
+    0 4px 0 var(--cf-wm-2),
+    0 5px 0 var(--cf-wm-3),
+    0 6px 0 var(--cf-wm-3),
+    0 10px 14px rgba(0, 0, 0, 0.28),
+    0 18px 40px var(--cf-glow);
+}
+
+.amp {
+  color: var(--cf-amp);
+  text-shadow:
+    0 1px 0 var(--cf-amp-1),
+    0 2px 0 var(--cf-amp-1),
+    0 3px 0 var(--cf-amp-2),
+    0 4px 0 var(--cf-amp-2),
+    0 5px 0 var(--cf-amp-2),
+    0 6px 0 var(--cf-amp-2),
+    0 10px 14px rgba(0, 0, 0, 0.28);
+}
+
+.studio {
+  margin-top: 22px;
+  padding-left: 0.5em;
+  font-size: clamp(16px, 2.6vw, 22px);
+  font-weight: 500;
+  letter-spacing: 0.5em;
+  color: var(--cf-link);
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  padding-top: 30px;
+  border-top: 1px solid var(--cf-line);
+  font-size: 14px;
+  color: var(--cf-link);
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    width: min(100% - 40px, 1200px);
+  }
+
+  .contact {
+    padding: 64px 0 60px;
+  }
+
+  .root .title {
+    margin-bottom: 30px;
+  }
+
+  .socials {
+    gap: 9px;
+  }
+
+  .social {
+    padding: 14px 7px 14px;
+    border-radius: 18px;
+  }
+
+  .tile {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+
+  .tile svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .glyphText {
+    font-size: 13px;
+  }
+
+  .root .socialName {
+    margin-top: 12px;
+    font-size: 15px;
+  }
+
+  .root .handle {
+    font-size: 11px;
+  }
+
+  .root .follow {
+    min-height: 44px;
+    width: 100%;
+    padding: 0 6px;
+    font-size: 12px;
+  }
+
+  .direct {
+    grid-template-columns: 1fr;
+    gap: 9px;
+    margin-top: 13px;
+  }
+
+  .root .row {
+    min-height: 72px;
+    padding: 0 14px;
+  }
+
+  .rowIcon {
+    width: 36px;
+    height: 38px;
+  }
+
+  .footer {
+    padding: 46px 0 40px;
+  }
+
+  .footTop {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+  }
+
+  .products {
+    gap: 22px 20px;
+  }
+
+  .wordmark {
+    margin: 56px 0 56px;
+  }
+
+  .wmText {
+    font-size: clamp(34px, 10.5vw, 56px);
+    letter-spacing: -0.07em;
+  }
+
+  .studio {
+    margin-top: 16px;
+    font-size: 15px;
+  }
+
+  .bottom {
+    font-size: 13px;
+  }
+
+  .bottom a {
+    font-size: 13px;
+  }
+}
+
+.socials[data-count="1"] {
+  grid-template-columns: minmax(0, 320px);
+  justify-content: center;
+}
+
+.socials[data-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 320px));
+  justify-content: center;
+}
+
+.socials .follow {
+  margin-top: 18px;
+}
+
+.wordmark {
+  color: inherit;
+  text-decoration: none;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.follow:focus-visible,
+.row:focus-visible,
+.footMail:focus-visible,
+.wordmark:focus-visible,
+.products a:focus-visible,
+.bottom a:focus-visible {
+  outline: 2px solid var(--cf-amp);
+  outline-offset: 3px;
+}
+
+/* Phone / email / Telegram share the row evenly, however many the admin has set. */
+.direct {
+  display: flex;
+}
+
+.direct > li {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .direct {
+    flex-direction: column;
+  }
+}

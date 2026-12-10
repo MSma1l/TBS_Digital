@@ -2,10 +2,12 @@ import { describe, expect, it } from "vitest";
 import robots from "../robots";
 import sitemap from "../sitemap";
 import { directionPaths } from "@/lib/directions";
+import { INTERN_PRODUCTS } from "@/lib/intern/products";
 import { hreflangAlternates, localeUrl, LOCALES, SITE_URL } from "@/lib/i18n/locales";
 
 const STATIC_PATHS = ["/", "/portofoliu", "/confidentialitate", "/cookies"];
-const PUBLIC_PATHS = ["/", ...directionPaths(), ...STATIC_PATHS.slice(1)];
+const INTERN_PATHS = ["/intern", ...INTERN_PRODUCTS.map(({ slug }) => `/intern/${slug}`)];
+const PUBLIC_PATHS = ["/", ...directionPaths(), ...STATIC_PATHS.slice(1), ...INTERN_PATHS];
 
 describe("search-engine routes", () => {
   it("lists every public locale URL with a complete reciprocal hreflang cluster", () => {

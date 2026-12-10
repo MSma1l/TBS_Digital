@@ -1,0 +1,405 @@
+/* Module cards of the Crowe Portal landing. */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card {
+  min-width: 0;
+  padding: 27px 26px 30px;
+  background: #fff;
+  border: 1px solid #e6e8ec;
+  border-radius: 24px;
+  box-shadow: 0 18px 36px -24px rgba(23, 36, 55, 0.25);
+}
+
+.grid .h3 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+  color: #172033;
+}
+
+.grid .p {
+  margin: 6px 0 0;
+  font-size: 16px;
+  line-height: 1.45;
+  color: #62666f;
+}
+
+/* ---------- shared table look ---------- */
+
+.table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid #e3e5e9;
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 11.5px;
+  color: #1b2333;
+}
+
+.table th,
+.table td {
+  padding: 0 10px;
+  height: 30px;
+  text-align: left;
+  vertical-align: middle;
+  border-top: 1px solid #eceef1;
+}
+
+.table thead th {
+  border-top: 0;
+  font-weight: 500;
+}
+
+.table tbody th {
+  font-weight: 700;
+}
+
+.muted {
+  color: #6b7080;
+}
+
+.mono {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-weight: 600;
+}
+
+.strong {
+  font-weight: 700;
+}
+
+/* Clienți */
+.clients thead th {
+  background: #f3f4f6;
+  color: #62666f;
+}
+
+.rowOk {
+  background: #e9f3ec;
+}
+
+.rowOver {
+  background: #f8e5e5;
+}
+
+.hours {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.track {
+  position: relative;
+  width: 60px;
+  height: 4px;
+  border-radius: 4px;
+  background: #e3e5e9;
+}
+
+.fill,
+.fillOver {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 4px;
+  background: #549776;
+}
+
+.fillOver {
+  background: #ca595b;
+}
+
+/* Fin Model */
+.fin {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 11px;
+}
+
+.fin thead th {
+  height: 42px;
+  background: #e1ebf7;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.fin tbody th {
+  font-family: var(--font-intern-inter), system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 11.5px;
+}
+
+.finKey {
+  width: 26px;
+  padding: 0 !important;
+  text-align: center !important;
+  background: #f3f4f6;
+  color: #6b7080;
+  border-right: 1px solid #e3e5e9;
+}
+
+.finHi th,
+.finHi td:not(.finKey) {
+  background: #fdf6cc;
+}
+
+.rate {
+  font-style: italic;
+  font-weight: 700;
+}
+
+.num {
+  font-weight: 600;
+}
+
+.diff {
+  color: #3f8a5a;
+  font-weight: 600;
+}
+
+.finTotal th,
+.finTotal td {
+  border-top: 2px solid #1b2333;
+  font-weight: 700;
+}
+
+.finTotal th {
+  font-weight: 700 !important;
+}
+
+/* Rapoarte / Raportul meu — dark header */
+.dark thead th {
+  height: 40px;
+  background: #1b2333;
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.salesGroup th,
+.salesGroup td {
+  background: #efcb6a;
+  font-weight: 700;
+}
+
+.salesSub th,
+.salesSub td {
+  color: #6b7080;
+  font-weight: 400 !important;
+}
+
+.sales tbody tr:nth-child(3) th,
+.sales tbody tr:nth-child(3) td {
+  border-top: 3px solid #e9bf55;
+}
+
+.grid .days {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.days li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 0 3px;
+  border-radius: 6px;
+  background: #eceef1;
+  color: #4b5262;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.days small {
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.days .dayOn {
+  background: #1b2333;
+  color: #fff;
+}
+
+.time {
+  margin-top: 10px;
+}
+
+.time th,
+.time td {
+  padding: 0 8px;
+  white-space: nowrap;
+}
+
+/* Bibliotecă */
+.library {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 20px;
+  align-items: start;
+}
+
+.grid .tree {
+  margin: 0;
+  padding: 10px 8px 10px 9px;
+  list-style: none;
+  border: 1px solid #e3e5e9;
+  border-radius: 10px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: #1b2333;
+}
+
+.tree li,
+.tiles li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tree svg,
+.tiles svg {
+  flex: none;
+  color: #d29b35;
+}
+
+.lv1 {
+  padding-left: 8px;
+}
+
+.lv2 {
+  padding-left: 18px;
+}
+
+.grid .tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tiles li {
+  min-height: 43px;
+  padding: 0 8px;
+  border: 1px solid #e3e5e9;
+  border-radius: 8px;
+  font-size: 11.5px;
+  line-height: 1.1;
+}
+
+/* Asistent AI */
+.ai {
+  background: #182538;
+  border-color: #182538;
+}
+
+.ai .h3 {
+  color: #fff;
+}
+
+.ai .p {
+  color: #a8b1c2;
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.grid .q,
+.grid .a {
+  margin: 0;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  line-height: 1.25;
+  border-radius: 10px;
+}
+
+.grid .q {
+  align-self: flex-end;
+  max-width: 88%;
+  background: #eaba4b;
+  color: #1b2333;
+  font-weight: 600;
+}
+
+.grid .a {
+  align-self: flex-start;
+  max-width: 88%;
+  background: #252e43;
+  color: #fff;
+  border-radius: 10px 10px 10px 0;
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .clients th,
+  .clients td {
+    padding: 0 7px;
+  }
+
+  .track {
+    width: 44px;
+  }
+
+  .desktopOnly {
+    display: none;
+  }
+
+  .card {
+    padding: 27px 26px 40px;
+  }
+
+  .grid .p {
+    font-size: 15px;
+  }
+}
+
+/* Compact cells: the mock-up tables must hold one line per row at the 833 px frame. */
+.fin th,
+.fin td,
+.sales th,
+.sales td {
+  padding: 0 7px;
+}
+
+.fin tbody th,
+.fin td,
+.sales tbody th,
+.sales tbody td,
+.clients tbody th,
+.clients td {
+  white-space: nowrap;
+}
+
+.time th,
+.time td {
+  padding: 0 6px;
+  font-size: 11px;
+}
+
+.time th:first-child,
+.time td:first-child {
+  padding-left: 10px;
+}

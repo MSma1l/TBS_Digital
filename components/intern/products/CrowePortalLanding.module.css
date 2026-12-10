@@ -1,0 +1,522 @@
+/* Crowe Portal landing — sizes from the design's 833 px desktop / 390 px mobile frames. */
+
+.page {
+  --navy: #172437;
+  --navy-2: #1f2b43;
+  --gold: #eaba4b;
+  --ink: #172033;
+  --muted: #62666f;
+  background: #f3f4f6;
+  color: var(--ink);
+  font-family: var(--font-intern), "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page :where(h1, h2, h3, p) {
+  margin: 0;
+}
+
+.wrap {
+  width: min(100% - 48px, 1200px);
+  margin-inline: auto;
+}
+
+/* ---------- header + hero (navy band) ---------- */
+
+.heroBand {
+  background: linear-gradient(180deg, var(--navy) 0%, var(--navy) 72%, #111a2b 100%);
+  color: #fff;
+}
+
+.header {
+  padding: 20px 0;
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.page .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin-right: auto;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 14px;
+}
+
+.nav a {
+  color: #aeb7c8;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.nav a:hover {
+  color: #fff;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.headerEnd {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.page .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 43px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.page .gold {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.gold:hover {
+  background: #f0c55d;
+}
+
+.page .big {
+  min-height: 49px;
+  padding: 0 22px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 11px;
+}
+
+.heroCtas .gold {
+  box-shadow: 0 12px 26px -10px rgba(234, 186, 75, 0.55);
+}
+
+.page .ghost {
+  background: var(--navy-2);
+  color: #fff;
+  border: 1px solid #2c3954;
+}
+
+.ghost:hover {
+  background: #26334f;
+}
+
+.hero {
+  padding: 90px 0 52px;
+  text-align: center;
+}
+
+.page .h1 {
+  font-size: clamp(36px, 6.6vw, 84px);
+  font-weight: 800;
+  letter-spacing: -0.065em;
+  line-height: 1.04;
+}
+
+.heroCtas {
+  display: flex;
+  justify-content: center;
+  gap: 13px;
+  margin-top: 36px;
+}
+
+.board {
+  margin-top: 65px;
+  text-align: left;
+}
+
+/* ---------- light sections ---------- */
+
+.light {
+  display: block;
+}
+
+.page .h2 {
+  font-size: clamp(30px, 4.9vw, 58px);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+  color: var(--ink);
+}
+
+.center {
+  text-align: center;
+}
+
+.page .onDark {
+  color: #fff;
+}
+
+.modules {
+  padding-top: 77px;
+}
+
+.page .lead {
+  max-width: 590px;
+  margin-top: 12px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.modules .lead + * {
+  margin-top: 52px;
+}
+
+.tools {
+  padding-top: 78px;
+}
+
+.chipsViewport {
+  margin-top: 40px;
+}
+
+.chipsTrack {
+  display: block;
+}
+
+.page .chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 11px;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 24px;
+  list-style: none;
+}
+
+.page .chipsEcho {
+  display: none;
+}
+
+.page .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 43px;
+  padding: 0 15px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 0 #e2e4e8, 0 10px 18px -12px rgba(23, 36, 55, 0.35);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.rolesSection {
+  padding-top: 78px;
+}
+
+.roles {
+  padding: 46px 44px 46px;
+  border: 1px solid #f1e2a8;
+  border-radius: 24px;
+  background: #fcf5dd;
+}
+
+.page .rolesText {
+  max-width: 700px;
+  margin-top: 18px;
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: #5b4b22;
+}
+
+.page .previewStrip {
+  margin-top: 26px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: #f8eab4;
+  font-size: 13px;
+  color: #4a3d1a;
+}
+
+.previewStrip strong {
+  color: #2a2410;
+}
+
+.roleChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.role {
+  display: inline-flex;
+  align-items: center;
+  min-height: 33px;
+  padding: 0 14px;
+  border: 1px solid #efe0a9;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+button.role:hover {
+  border-color: var(--gold);
+}
+
+.roleAdmin {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+  cursor: default;
+}
+
+.roleOn {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.finalSection {
+  padding: 78px 0 78px;
+}
+
+.final {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  padding: 64px 24px 64px;
+  border-radius: 26px;
+  background: #182538;
+  text-align: center;
+}
+
+.page a:focus-visible,
+.page button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ---------- tablet ---------- */
+
+@media (max-width: 900px) {
+  .nav {
+    gap: 14px;
+  }
+}
+
+/* ---------- phone ---------- */
+
+@media (max-width: 640px) {
+  .wrap {
+    width: min(100% - 40px, 1200px);
+  }
+
+  .header {
+    padding: 14px 0;
+  }
+
+  .headerRow {
+    gap: 10px;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .page .brand {
+    font-size: 15px;
+    gap: 10px;
+  }
+
+  .headerEnd {
+    gap: 10px;
+  }
+
+  .page .headerCta {
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+
+  .hero {
+    padding: 44px 0 80px;
+  }
+
+  .page .h1 {
+    font-size: clamp(28px, 8.7vw, 38px);
+    letter-spacing: -0.065em;
+  }
+
+  .heroCtas {
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .heroCtas .big {
+    flex: 1 1 0;
+    max-width: 155px;
+    padding: 0 10px;
+  }
+
+  .board {
+    margin-top: 40px;
+  }
+
+  .modules {
+    padding-top: 66px;
+  }
+
+  .page .h2 {
+    font-size: clamp(24px, 7.4vw, 32px);
+    letter-spacing: -0.06em;
+  }
+
+  .page .lead {
+    margin-top: 12px;
+    font-size: 17px;
+  }
+
+  .modules .lead + * {
+    margin-top: 38px;
+  }
+
+  .tools {
+    padding-top: 80px;
+  }
+
+  .chipsViewport {
+    margin-top: 28px;
+    overflow: hidden;
+    padding-bottom: 8px;
+  }
+
+  .chipsTrack {
+    display: flex;
+    width: max-content;
+    animation: crowe-marquee 38s linear infinite;
+  }
+
+  .page .chips {
+    flex-wrap: nowrap;
+    max-width: none;
+    margin: 0;
+    padding: 0 13px 0 0;
+    gap: 13px;
+  }
+
+  .page .chipsEcho {
+    display: flex;
+  }
+
+  .page .chip {
+    font-size: 14px;
+    padding: 0 14px;
+  }
+
+  .rolesSection {
+    padding-top: 72px;
+  }
+
+  .roles {
+    padding: 26px 24px 26px;
+    border-radius: 22px;
+  }
+
+  .page .rolesText {
+    margin-top: 14px;
+    font-size: 16px;
+  }
+
+  .page .previewStrip {
+    margin-top: 22px;
+  }
+
+  .finalSection {
+    padding: 64px 0;
+  }
+
+  .final {
+    gap: 28px;
+    padding: 44px 24px 44px;
+    border-radius: 26px;
+  }
+}
+
+@keyframes crowe-marquee {
+  from {
+    transform: translateX(-12%);
+  }
+  to {
+    transform: translateX(-62%);
+  }
+}
+
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .chipsViewport {
+    overflow-x: auto;
+  }
+
+  .chipsTrack {
+    animation: none;
+    padding-left: 20px;
+  }
+
+  .page .chipsEcho {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page .btn,
+  .role {
+    transition: none;
+  }
+
+  .btn:hover {
+    transform: none;
+  }
+}
+
+/* Phone: the closing CTA title is set a size up from the section headings, as in the 390px design. */
+@media (max-width: 640px) {
+  .page .final .h2 {
+    font-size: clamp(28px, 8.5vw, 34px);
+  }
+}

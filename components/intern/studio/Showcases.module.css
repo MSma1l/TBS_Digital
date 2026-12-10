@@ -1,0 +1,955 @@
+/* "Produse Interne": six large product cards. Mock-ups are sized in `em` so each scales as one
+   piece: its font-size is the only thing that changes with the viewport. */
+
+.section {
+  padding-top: 150px;
+}
+
+.title {
+  max-width: 1250px;
+  margin: 0 auto 60px;
+  padding: 0 36px;
+  font-size: clamp(36px, 4.7vw, 58px);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 0 30px;
+}
+
+/* ---------- card shell ---------- */
+
+.card {
+  --fg: #fff;
+  --pill-bg: rgba(255, 255, 255, 0.07);
+  --pill-fg: #e9b44c;
+  --btn-bg: #ebb84a;
+  --btn-fg: #1b1c22;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 48px;
+  padding: 78px 78px 0;
+  color: var(--fg);
+  background: #1a2238;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.icon {
+  flex: none;
+  width: 84px;
+  height: auto;
+  filter: drop-shadow(0 14px 12px rgba(0, 0, 0, 0.3));
+}
+
+.names {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.name {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+.kicker {
+  display: inline-block;
+  padding: 3px 14px 4px;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  color: var(--pill-fg);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.headline {
+  margin-top: 32px;
+  font-size: clamp(30px, 3.6vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+  max-width: 1000px;
+}
+
+.cta {
+  margin-top: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 68px;
+  padding: 0 30px;
+  border-radius: 14px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: 22px;
+  font-weight: 700;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.cta:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.cta:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+
+.visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+/* ---------- per product palettes ---------- */
+
+.card[data-product="crowe-portal"] {
+  background:
+    radial-gradient(560px 420px at 70% 45%, rgba(152, 128, 60, 0.28), transparent 70%),
+    linear-gradient(160deg, #1c2643 0%, #1d2232 60%, #1a2033 100%);
+}
+
+.card[data-product="imobiliar"] {
+  --fg: #16161a;
+  --pill-bg: #cfe6d8;
+  --pill-fg: #2f6d4c;
+  --btn-bg: #3f8763;
+  --btn-fg: #fff;
+  background: #e4f1ea;
+  padding: 66px 66px 32px;
+}
+
+.card[data-product="soft-security"] {
+  --pill-bg: #133430;
+  --pill-fg: #6fdcb9;
+  --btn-bg: #62caa8;
+  --btn-fg: #0b1a17;
+  background:
+    radial-gradient(700px 300px at 50% 100%, rgba(30, 80, 90, 0.35), transparent 70%),
+    #0a121f;
+  padding: 66px 66px 60px;
+}
+
+.card[data-product="atelier"] {
+  --pill-bg: #1f2b1b;
+  --pill-fg: #a9e290;
+  --btn-bg: #a7e08d;
+  --btn-fg: #10140e;
+  background:
+    radial-gradient(600px 420px at 70% 40%, rgba(80, 110, 60, 0.3), transparent 70%),
+    #121312;
+}
+
+.card[data-product="iq-arena"] {
+  --pill-bg: #1a2453;
+  --pill-fg: #f0c35a;
+  --btn-bg: linear-gradient(180deg, #f6d585, #dcab4c);
+  --btn-fg: #1a1a22;
+  background: #0a1330;
+  padding: 66px 66px 50px;
+}
+
+.card[data-product="ultimul-loc"] {
+  --pill-bg: #2a2419;
+  --pill-fg: #f3b65e;
+  --btn-bg: linear-gradient(180deg, #fdc673, #eb9e43);
+  --btn-fg: #1a1208;
+  background:
+    radial-gradient(260px 200px at 5% 10%, rgba(140, 40, 40, 0.35), transparent 70%),
+    #0e0d0b;
+  padding: 66px 66px 50px;
+}
+
+.card[data-product="crowe-portal"] .headline {
+  font-size: clamp(30px, 3.9vw, 48px);
+}
+
+.card[data-product="atelier"] .headline {
+  font-size: clamp(30px, 3.8vw, 47px);
+}
+
+.card[data-product="iq-arena"] .headline {
+  font-size: clamp(30px, 4vw, 50px);
+  font-family: var(--font-intern-serif), Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.card[data-product="iq-arena"] .cta,
+.card[data-product="ultimul-loc"] .cta {
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.15), 0 4px 0 #a8742a;
+}
+
+.card[data-product="ultimul-loc"] .headline {
+  font-family: var(--font-display), var(--font-display-cyr), "Arial Black", sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(22px, 3.9vw, 48px);
+  letter-spacing: 0.01em;
+  color: #ffc96a;
+  text-shadow: 0 0 22px rgba(255, 170, 60, 0.55);
+}
+
+.card[data-product="ultimul-loc"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 16px;
+  background: repeating-linear-gradient(-45deg, #d6923a 0 18px, #111 18px 36px);
+}
+
+/* IQ-Arena's string of lights */
+.garland {
+  position: absolute;
+  inset: 22px 0 auto;
+  height: 20px;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 44px;
+  border-top: 2px solid #26336a;
+  margin-top: 0;
+}
+
+.garland i {
+  width: 10px;
+  height: 15px;
+  margin-top: -2px;
+  border-radius: 5px;
+  background: #e0484f;
+}
+
+.garland i:nth-child(4n + 2) {
+  background: #4caf63;
+}
+.garland i:nth-child(4n + 3) {
+  background: #f2c54b;
+}
+.garland i:nth-child(4n + 4) {
+  background: #4a7cf0;
+}
+
+.phones {
+  width: min(100%, 650px);
+  height: auto;
+  /* The crops carry the card's own ground; their edges are faded into it. */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
+    linear-gradient(to bottom, transparent, #000 4%, #000 90%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
+    linear-gradient(to bottom, transparent, #000 4%, #000 90%, transparent);
+  mask-composite: intersect;
+}
+
+.card[data-product="ultimul-loc"] .phones {
+  width: min(100%, 733px);
+  margin-top: -10px;
+}
+
+/* Phone layout only (see the 760px block): two upright screens instead of the composite. */
+.phonePair {
+  display: none;
+}
+
+.pairPhone {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.pairPhone img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.phonePairFramed .pairPhone {
+  padding: 3.5%;
+  border-radius: 22px;
+  background: #070b1e;
+  border: 1.5px solid #2c3570;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.4),
+    0 22px 44px -16px rgba(0, 0, 0, 0.75);
+}
+
+.phonePairFramed .pairPhone img {
+  border-radius: 17px;
+}
+
+/* ---------- Crowe Portal board ---------- */
+
+.crowe {
+  font-size: min(16px, calc((100vw - 64px) / 63.6));
+  width: 63.6em;
+  height: 31em;
+  margin: 7em -2.4em 0 -5.2em;
+  display: flex;
+  border-radius: 1.3em 1.3em 0 0;
+  overflow: hidden;
+  background: #eef0f4;
+  color: #16161a;
+  box-shadow: 0 2em 4em rgba(0, 0, 0, 0.45);
+  transform: perspective(160em) rotateY(-3deg) rotateZ(-0.6deg);
+  transform-origin: 0 100%;
+}
+
+.croweSide {
+  flex: 0 0 13.2em;
+  padding: 1.6em 0.6em;
+  background: #1b2541;
+  color: #e5e8f0;
+}
+
+.croweLogo {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0 0.7em 1.6em;
+  font-weight: 700;
+  font-size: 1em;
+}
+
+.croweLogo svg {
+  width: 1.3em;
+  height: 1.3em;
+}
+
+.croweSide li {
+  padding: 0.55em 0.75em;
+  margin-bottom: 0.35em;
+  border-radius: 0.45em;
+  font-size: 1em;
+}
+
+.croweSide li.croweActive {
+  background: #ebb84a;
+  color: #1b1c22;
+  font-weight: 600;
+}
+
+.croweMain {
+  flex: 1;
+  padding: 1.4em 1.3em;
+  min-width: 0;
+}
+
+.croweTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.15em;
+}
+
+.croweNew {
+  padding: 0.3em 0.9em;
+  border-radius: 0.5em;
+  background: #1b2541;
+  color: #fff;
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+.croweCols {
+  margin-top: 1.4em;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8em;
+}
+
+.croweCol {
+  min-height: 11.2em;
+  padding: 0.8em 0.6em;
+  border-radius: 0.6em;
+  background: #fff;
+  border-top: 0.22em solid var(--tone);
+  --tone: #e7a83b;
+}
+
+.croweCol[data-tone="blue"] {
+  --tone: #5a87e0;
+}
+.croweCol[data-tone="violet"] {
+  --tone: #9b6ee6;
+}
+
+.croweColHead {
+  font-weight: 700;
+  font-size: 1em;
+  margin-bottom: 0.6em;
+}
+
+.croweColHead span {
+  color: #8a8a93;
+  font-weight: 600;
+}
+
+.croweTask {
+  margin-bottom: 0.6em;
+  padding: 0.55em 0.7em;
+  border-radius: 0.5em;
+  border: 1px solid rgba(20, 20, 24, 0.08);
+  background: #fff7ea;
+  font-weight: 700;
+  font-size: 1em;
+  line-height: 1.25;
+}
+
+.croweTask small {
+  display: block;
+  font-size: 0.78em;
+  font-weight: 500;
+  color: #75757e;
+  letter-spacing: 0.02em;
+}
+
+.croweTask em {
+  display: inline-block;
+  margin-top: 0.4em;
+  padding: 0.15em 0.6em;
+  border-radius: 0.4em;
+  background: #fbefb5;
+  color: #5b4a12;
+  font-style: normal;
+  font-size: 0.82em;
+  font-weight: 600;
+}
+
+.croweTask[data-tone="teal"] {
+  background: #edf5f7;
+}
+.croweTask[data-tone="blue"] {
+  background: #eef2fb;
+}
+.croweTask[data-tone="violet"] {
+  background: #f2eefc;
+}
+
+/* ---------- Imobiliar listings ---------- */
+
+.imob {
+  font-size: min(16px, calc((100vw - 80px) / 43.3));
+  width: 43.3em;
+  margin-top: 0.5em;
+  color: #16161a;
+}
+
+.imobBar {
+  display: flex;
+  gap: 0.75em;
+  padding: 0.75em;
+  border-radius: 1.2em;
+  background: #fff;
+  box-shadow: 0 1.2em 2em -1.4em rgba(40, 80, 60, 0.35);
+  font-size: 1.15em;
+  font-weight: 500;
+}
+
+.imobBar span {
+  padding: 0.55em 1.1em;
+  border-radius: 0.7em;
+  background: #f1f1ef;
+}
+
+.imobBar .imobOn {
+  background: #3f8763;
+  color: #fff;
+  font-weight: 600;
+}
+
+.imobCards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2em;
+  margin-top: 1.1em;
+  align-items: start;
+}
+
+.imobCard {
+  border-radius: 1.4em;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 2em 2.6em -1.6em rgba(30, 70, 50, 0.4);
+  transform: rotate(-0.8deg);
+}
+
+.imobCardAlt {
+  margin-top: 1.7em;
+  transform: rotate(0.6deg);
+}
+
+.imobArt {
+  position: relative;
+  height: 13.2em;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: #c6ddcf;
+}
+
+.imobArt[data-tone="sand"] {
+  background: #e6dfca;
+}
+
+.imobBadge {
+  position: absolute;
+  top: 0.8em;
+  left: 0.8em;
+  padding: 0.25em 0.7em;
+  border-radius: 0.45em;
+  background: #fff;
+  font-size: 1em;
+  font-weight: 600;
+}
+
+.imobHouse {
+  width: 8.8em;
+}
+
+.imobBlock {
+  width: 5.8em;
+}
+
+.imobInfo {
+  display: flex;
+  flex-direction: column;
+  padding: 1.1em 1.2em 1.2em;
+  font-size: 1.2em;
+  line-height: 1.3;
+}
+
+.imobInfo strong {
+  font-weight: 800;
+}
+
+.imobInfo span {
+  color: #55555c;
+}
+
+/* ---------- Soft Security device map ---------- */
+
+.sec {
+  font-size: min(16px, calc((100vw - 80px) / 47.5));
+  width: 47.5em;
+  padding: 1.3em;
+  border-radius: 2em;
+  border: 1px solid #25324a;
+  background: linear-gradient(180deg, #111c31, #0e1828);
+  box-shadow: 0 2.4em 4em rgba(0, 0, 0, 0.45);
+}
+
+.secStats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9em;
+}
+
+.secStats > div {
+  display: flex;
+  flex-direction: column;
+  padding: 0.9em 1em;
+  border-radius: 0.9em;
+  border: 1px solid #25324a;
+  background: #15213a;
+  color: #9aa6bd;
+  font-size: 1.05em;
+}
+
+.secStats strong {
+  font-size: 2em;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.secStats [data-tone="ok"] strong {
+  color: #5fd08a;
+}
+.secStats [data-tone="bad"] strong {
+  color: #ef6b6b;
+}
+
+.secGroup {
+  margin-top: 1em;
+  padding: 1em;
+  border-radius: 1.1em;
+  border: 1px solid #6b2a38;
+  background: #121a2c;
+}
+
+.secGroupHead {
+  font-size: 1.1em;
+  font-weight: 600;
+  color: #e5e9f2;
+  margin-bottom: 0.8em;
+}
+
+.secGroupHead span {
+  color: #ef6b6b;
+  font-weight: 500;
+}
+
+.secDevices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9em;
+}
+
+.secDevices > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  padding: 0.9em 1em;
+  border-radius: 0.7em;
+  border: 1px solid #25324a;
+  background: #172440;
+  font-family: var(--font-mono), ui-monospace, Menlo, monospace;
+  font-size: 1em;
+}
+
+.secDevices b {
+  color: #e8ecf4;
+  font-weight: 600;
+}
+
+.secDevices b::before {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-right: 0.6em;
+  border-radius: 50%;
+  vertical-align: 0.12em;
+  background: var(--dot, #5fd08a);
+}
+
+.secDevices span {
+  color: #8f9bb2;
+}
+
+.secDevices [data-tone="bad"] {
+  --dot: #ef6b6b;
+  background: #2a1520;
+  border-color: #6b2a38;
+}
+.secDevices [data-tone="bad"] span {
+  color: #ef6b6b;
+}
+.secDevices [data-tone="warn"] {
+  --dot: #f0b84a;
+}
+.secDevices [data-tone="warn"] span {
+  color: #f0b84a;
+}
+
+/* ---------- Atelier window ---------- */
+
+.atelier {
+  font-size: min(16px, calc((100vw - 64px) / 66.9));
+  width: 66.9em;
+  height: 35em;
+  margin: 7.5em -1em -2em -4.5em;
+  border-radius: 1.3em;
+  border: 1px solid #2c2d2c;
+  background: #141414;
+  color: #e9e9e6;
+  overflow: hidden;
+  box-shadow: 0 2.4em 4em rgba(0, 0, 0, 0.5);
+  transform: perspective(160em) rotateY(-2.5deg) rotateZ(-0.5deg);
+}
+
+.atelierBar {
+  display: flex;
+  gap: 0.5em;
+  padding: 0.9em 1em;
+  background: #0d0d0d;
+  border-bottom: 1px solid #2c2d2c;
+}
+
+.atelierBar i {
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 50%;
+  background: #ec6a5e;
+}
+.atelierBar i:nth-child(2) {
+  background: #f4bf4f;
+}
+.atelierBar i:nth-child(3) {
+  background: #61c554;
+}
+
+.atelierBody {
+  display: flex;
+  height: 100%;
+}
+
+.atelierSide {
+  flex: 0 0 15em;
+  padding: 1.2em 0.7em;
+  border-right: 1px solid #2c2d2c;
+  font-size: 1.05em;
+}
+
+.atelierLogo {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0 0.6em 1.2em;
+  font-weight: 700;
+}
+
+.atelierLogo svg {
+  width: 1.2em;
+  height: 1.2em;
+  color: #a7e08d;
+}
+
+.atelierSide li {
+  padding: 0.5em 0.7em;
+  margin-bottom: 0.3em;
+  border-radius: 0.5em;
+  color: #a5a5a1;
+}
+
+.atelierSide li.atelierActive {
+  background: #222322;
+  color: #f2f2ee;
+}
+
+.atelierChat {
+  flex: 1;
+  padding: 1.2em 1.5em;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9em;
+  font-size: 1.1em;
+}
+
+.atelierChat code {
+  font-family: var(--font-mono), ui-monospace, Menlo, monospace;
+  color: #a7e08d;
+  font-weight: 600;
+}
+
+.atelierUser {
+  align-self: flex-end;
+  padding: 0.6em 1em;
+  border-radius: 0.6em;
+  border: 1px solid #333;
+  background: #1e1f1e;
+}
+
+.atelierTool {
+  padding: 0.35em 0.8em;
+  border-radius: 0.4em;
+  border: 1px solid #2f302f;
+  background: #1c1d1c;
+  color: #a5a5a1;
+  font-family: var(--font-mono), ui-monospace, Menlo, monospace;
+  font-size: 0.92em;
+}
+
+/* ---------- mobile ---------- */
+
+@media (max-width: 760px) {
+  .section {
+    padding-top: 70px;
+  }
+  .title {
+    padding: 0 20px;
+    margin-bottom: 28px;
+    font-size: 34px;
+  }
+  .stack {
+    padding: 0 20px;
+    gap: 20px;
+  }
+  .card {
+    border-radius: 28px;
+    padding: 24px 24px 0;
+  }
+  .card[data-product="imobiliar"] {
+    padding: 28px 20px 10px;
+  }
+  .card[data-product="soft-security"],
+  .card[data-product="iq-arena"],
+  .card[data-product="ultimul-loc"] {
+    padding: 30px 20px 20px;
+  }
+  .card[data-product="imobiliar"] .head,
+  .card[data-product="imobiliar"] .headline,
+  .card[data-product="imobiliar"] .cta,
+  .card[data-product="soft-security"] .head,
+  .card[data-product="soft-security"] .headline,
+  .card[data-product="soft-security"] .cta,
+  .card[data-product="iq-arena"] .head,
+  .card[data-product="iq-arena"] .headline,
+  .card[data-product="iq-arena"] .cta,
+  .card[data-product="ultimul-loc"] .head,
+  .card[data-product="ultimul-loc"] .headline,
+  .card[data-product="ultimul-loc"] .cta {
+    margin-left: 4px;
+  }
+  .head {
+    gap: 14px;
+  }
+  .icon {
+    width: 48px;
+  }
+  .name {
+    font-size: 21px;
+  }
+  .kicker {
+    font-size: 12px;
+    padding: 2px 10px 3px;
+  }
+  .headline {
+    margin-top: 18px;
+    font-size: clamp(26px, 7.6vw, 32px);
+  }
+  .card[data-product="crowe-portal"] .headline {
+    font-size: clamp(26px, 8.2vw, 32px);
+  }
+  .card[data-product="atelier"] .headline {
+    font-size: clamp(26px, 7.6vw, 32px);
+  }
+  .card[data-product="iq-arena"] .headline {
+    font-size: clamp(28px, 8.7vw, 34px);
+  }
+  .card[data-product="ultimul-loc"] .headline {
+    font-size: clamp(22px, 7vw, 30px);
+  }
+  .cta {
+    margin-top: 18px;
+    height: 46px;
+    padding: 0 20px;
+    font-size: 15.5px;
+    border-radius: 11px;
+  }
+  .visual {
+    margin-top: 22px;
+  }
+  .crowe {
+    font-size: calc((100vw - 80px) / 63.6);
+    margin: 0 0 1.6em;
+    height: 30em;
+    border-radius: 1em;
+    transform: none;
+  }
+  .card[data-product="crowe-portal"],
+  .card[data-product="atelier"] {
+    padding-bottom: 0;
+  }
+  .atelier {
+    font-size: calc((100vw - 80px) / 66.9);
+    margin: 0 0 7em;
+    transform: none;
+  }
+  .garland {
+    padding: 0 16px;
+    inset: 14px 0 auto;
+  }
+  .garland i {
+    width: 7px;
+    height: 11px;
+  }
+  .card[data-product="ultimul-loc"]::before {
+    height: 10px;
+  }
+  /* Imobiliar: the 390px design re-lays the listings at a readable size instead of
+     shrinking the desktop mock (chips ~14px, cards ~150px wide, 100px photos). */
+  .imob {
+    width: 100%;
+    font-size: 12px;
+  }
+  .imobBar {
+    gap: 8px;
+    padding: 7px;
+  }
+  .imobBar span {
+    padding: 7px 10px;
+    white-space: nowrap;
+  }
+  .imobCards {
+    gap: 14px;
+  }
+  .imobArt {
+    height: 8.4em;
+  }
+  .imobHouse {
+    width: 5.8em;
+  }
+  .imobBlock {
+    width: 3.9em;
+  }
+  .imobInfo {
+    padding: 0.8em 1em 0.9em;
+    font-size: 1.12em;
+  }
+  .phones {
+    display: none;
+  }
+  /* The design lets the two phones run almost to the card's edge. */
+  .phonePair {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: calc(100% + 16px);
+    margin: 0 -8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta {
+    transition: none;
+  }
+}
+
+/* Desktop: the studio page is zoomed (StudioPage.module.css), so the vw-fluid sizes are
+   pinned to their 1250px values here. */
+@media (min-width: 761px) {
+  .title {
+    font-size: 58px;
+  }
+  .headline {
+    font-size: 44px;
+  }
+  .card[data-product="crowe-portal"] .headline {
+    font-size: 48px;
+  }
+  .card[data-product="atelier"] .headline {
+    font-size: 47px;
+  }
+  .card[data-product="iq-arena"] .headline {
+    font-size: 50px;
+  }
+  .card[data-product="ultimul-loc"] .headline {
+    font-size: 48px;
+  }
+  .crowe,
+  .imob,
+  .sec,
+  .atelier {
+    font-size: 16px;
+  }
+}

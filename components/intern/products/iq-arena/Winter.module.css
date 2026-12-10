@@ -1,0 +1,118 @@
+/* String lights, snowfall and hills of the IQ-Arena hero. Every loop honours
+   prefers-reduced-motion and is paused by the page while the hero is off-screen
+   ([data-motion="paused"] on an ancestor). */
+
+.lights {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 40px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.lights::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 22px;
+  height: 1px;
+  background: #282f57;
+}
+
+.bulb {
+  position: absolute;
+  top: 17px;
+  left: var(--x);
+  width: 7px;
+  height: 11px;
+  margin-left: -3.5px;
+  border-radius: 45% 45% 50% 50% / 40% 40% 60% 60%;
+  background: var(--c);
+  box-shadow: 0 0 8px 1px color-mix(in srgb, var(--c) 55%, transparent);
+  animation: twinkle 2.4s ease-in-out var(--d) infinite;
+}
+
+.red {
+  --c: #d75152;
+}
+
+.green {
+  --c: #65a45e;
+}
+
+.gold {
+  --c: #e5cb6a;
+}
+
+.blue {
+  --c: #4b77f2;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    filter: brightness(1.1);
+  }
+  50% {
+    opacity: 0.55;
+    filter: brightness(0.8);
+  }
+}
+
+.snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flake {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: var(--s);
+  animation: fall var(--dur) linear var(--delay) infinite;
+}
+
+.flake::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: rgba(196, 205, 236, var(--a));
+}
+
+@keyframes fall {
+  from {
+    transform: translate3d(0, -100%, 0);
+  }
+  to {
+    transform: translate3d(var(--drift), 0, 0);
+  }
+}
+
+[data-motion="paused"] .bulb,
+[data-motion="paused"] .flake {
+  animation-play-state: paused;
+}
+
+.hills {
+  display: block;
+  width: 100%;
+  height: clamp(58px, 6vw + 36px, 118px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb {
+    animation: none;
+  }
+  .flake {
+    animation: none;
+    transform: translateY(calc(var(--y) - 100%));
+  }
+}

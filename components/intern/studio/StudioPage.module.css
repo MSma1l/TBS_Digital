@@ -1,0 +1,692 @@
+/* /intern studio page. Desktop values are read off the 1251px-wide design; the mobile block
+   follows the 390px design. */
+
+.page {
+  --ink: #16161a;
+  --muted: #5f5f66;
+  --paper: #f5f4f0;
+  --shelf: #efece6;
+  color: var(--ink);
+}
+
+/* ---------- header ---------- */
+
+.header {
+  padding: 30px 0 0;
+}
+
+.bar {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 0 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 11px;
+  background: #16161a;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+}
+
+.brandName {
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  height: 66px;
+  padding: 0 24px;
+  border-radius: 13px;
+  background: #16161a;
+  color: #fff;
+  font-size: 21px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.cta:hover {
+  background: #2c2c33;
+}
+
+.chipsWrap {
+  margin-top: 34px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chipsWrap::-webkit-scrollbar {
+  display: none;
+}
+
+.chips {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  padding: 0 36px 14px;
+}
+
+/* Line the first chip up with the 1250px column ("%" = the scroller's width, which stays
+   right under the desktop zoom below, where vw would not). */
+@media (min-width: 761px) {
+  .chips {
+    padding-left: max(36px, calc(50% - 589px));
+  }
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 66px;
+  padding: 0 24px 0 12px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid rgba(20, 20, 24, 0.07);
+  box-shadow: 0 4px 0 #e4e1da, 0 10px 18px -12px rgba(20, 20, 24, 0.25);
+  font-size: 21px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: transform 0.15s ease;
+}
+
+.chip:hover {
+  transform: translateY(-1px);
+}
+
+.chipIcon {
+  width: 40px;
+  height: auto;
+}
+
+/* ---------- hero ---------- */
+
+.hero {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 170px 36px 88px;
+  text-align: center;
+}
+
+.heroTitle {
+  font-size: clamp(44px, 7.1vw, 89px);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.heroActions {
+  margin-top: 56px;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.btnPrimary,
+.btnSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 72px;
+  padding: 0 33px;
+  border-radius: 14px;
+  font-size: 22px;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btnPrimary {
+  background: #16161a;
+  color: #fff;
+}
+
+.btnPrimary:hover {
+  background: #2c2c33;
+}
+
+.btnSecondary {
+  background: #fff;
+  border: 1px solid rgba(20, 20, 24, 0.12);
+}
+
+.btnSecondary:hover {
+  border-color: rgba(20, 20, 24, 0.3);
+}
+
+/* ---------- shelf ---------- */
+
+.shelf {
+  max-width: 1178px;
+  margin: 0 auto;
+  padding: 40px 42px 42px;
+  border-radius: 40px;
+  background: #fff;
+  border: 1px solid rgba(20, 20, 24, 0.07);
+  box-shadow: 0 16px 0 #e9e6df, 0 60px 70px -40px rgba(20, 20, 24, 0.25);
+  scroll-margin-top: 24px;
+}
+
+.shelfHead {
+  display: flex;
+  justify-content: space-between;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 26px;
+}
+
+.shelfGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 22px;
+}
+
+.shelfItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 14px 26px;
+  border-radius: 30px;
+  background: linear-gradient(180deg, #f1efea, #ece9e3);
+  border: 1px solid rgba(20, 20, 24, 0.04);
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.shelfItem:hover {
+  transform: translateY(-3px);
+}
+
+.shelfItem:hover .shelfIcon {
+  transform: translateY(-4px) rotate(-2deg);
+}
+
+.shelfIcon {
+  width: 135px;
+  height: auto;
+  filter: drop-shadow(0 22px 14px rgba(20, 20, 24, 0.22));
+  transition: transform 0.25s ease;
+}
+
+.shelfName {
+  margin-top: 34px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.shelfTag {
+  margin-top: 12px;
+  font-size: 19px;
+  color: var(--muted);
+}
+
+/* ---------- features ---------- */
+
+.features {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 150px 36px 136px;
+}
+
+.sectionTitle {
+  font-size: clamp(34px, 4.7vw, 58px);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  margin-bottom: 64px;
+}
+
+.featureGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.feature {
+  padding: 42px 42px 44px;
+  border-radius: 32px;
+  background: #fff;
+  border: 1px solid rgba(20, 20, 24, 0.07);
+  box-shadow: 0 30px 50px -36px rgba(20, 20, 24, 0.3);
+}
+
+.featureIcon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  color: #fff;
+  background: linear-gradient(180deg, #2b2b30, #101013);
+  box-shadow: inset 0 -5px 0 rgba(255, 255, 255, 0.05), 0 12px 18px -8px rgba(0, 0, 0, 0.45);
+}
+
+.featureIcon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.featureTitle {
+  margin-top: 22px;
+  font-size: 29px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.featureText {
+  margin-top: 16px;
+  font-size: 22px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* ---------- services ---------- */
+
+.services {
+  background:
+    radial-gradient(900px 360px at 50% 0%, rgba(70, 76, 120, 0.35), transparent 70%),
+    #121318;
+  color: #fff;
+}
+
+.servicesInner {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 130px 36px 128px;
+}
+
+.servicesTitle {
+  text-align: center;
+  font-size: clamp(36px, 4.8vw, 60px);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1.08;
+  margin-bottom: 82px;
+}
+
+.serviceGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 28px;
+}
+
+.service {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-height: 170px;
+  padding: 26px 26px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #2a2c35, #22242b);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 10px 0 #0c0d10, 0 30px 40px -24px rgba(0, 0, 0, 0.6);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.service:hover {
+  transform: translateY(-2px);
+}
+
+.serviceIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  color: #1b1c22;
+  background: var(--tone, #e9b04a);
+  box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.12), 0 10px 18px -6px var(--tone, #e9b04a);
+}
+
+.serviceIcon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.serviceIcon[data-tone="amber"] {
+  --tone: #eeae45;
+}
+.serviceIcon[data-tone="mint"] {
+  --tone: #8fdcb3;
+}
+.serviceIcon[data-tone="periwinkle"] {
+  --tone: #9aa2fb;
+}
+.serviceIcon[data-tone="sky"] {
+  --tone: #77b8f0;
+}
+.serviceIcon[data-tone="sand"] {
+  --tone: #f0cc72;
+}
+.serviceIcon[data-tone="coral"] {
+  --tone: #ec8c6d;
+}
+.serviceIcon[data-tone="lilac"] {
+  --tone: #b7a0f2;
+}
+
+.serviceText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.serviceTitle {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.serviceSub {
+  font-size: 19.5px;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.page a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* ---------- tablet ---------- */
+
+@media (max-width: 1100px) {
+  .shelf {
+    margin: 0 24px;
+  }
+}
+
+/* ---------- mobile (390px design) ---------- */
+
+@media (max-width: 760px) {
+  .header {
+    padding-top: 14px;
+  }
+  .bar {
+    padding: 0 20px;
+    gap: 10px;
+  }
+  .brand {
+    gap: 8px;
+  }
+  .logo {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    font-size: 11px;
+  }
+  .brandName {
+    font-size: 14.5px;
+    line-height: 1.12;
+    /* "Think & Build" / "Studio" — two lines, as in the design, never three. */
+    white-space: nowrap;
+  }
+  .brandStudio {
+    display: block;
+  }
+  .actions {
+    gap: 10px;
+  }
+  .cta {
+    height: 44px;
+    padding: 0 12px;
+    border-radius: 10px;
+    font-size: 14px;
+  }
+  .chipsWrap {
+    margin-top: 16px;
+  }
+  .chips {
+    gap: 10px;
+    padding: 0 20px 10px;
+  }
+  .chip {
+    height: 44px;
+    padding: 0 16px 0 8px;
+    gap: 8px;
+    font-size: 14.5px;
+    box-shadow: 0 3px 0 #e4e1da, 0 8px 14px -10px rgba(20, 20, 24, 0.25);
+  }
+  .chipIcon {
+    width: 26px;
+  }
+  .hero {
+    padding: 82px 20px 50px;
+  }
+  .heroTitle {
+    font-size: clamp(36px, 11.4vw, 48px);
+    line-height: 1.02;
+  }
+  .heroActions {
+    margin-top: 40px;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .btnPrimary,
+  .btnSecondary {
+    height: 46px;
+    padding: 0 22px;
+    font-size: 15px;
+    border-radius: 10px;
+  }
+  .btnPrimary {
+    min-width: 150px;
+  }
+  .shelf {
+    margin: 0 20px;
+    padding: 22px 0 32px 0;
+    border-radius: 26px;
+    box-shadow: 0 10px 0 #e9e6df, 0 40px 50px -30px rgba(20, 20, 24, 0.25);
+    overflow: hidden;
+  }
+  .shelfHead {
+    padding: 0 18px;
+    font-size: 12px;
+    margin-bottom: 16px;
+  }
+  .shelfGrid {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 0 0 4px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .shelfGrid::-webkit-scrollbar {
+    display: none;
+  }
+  .shelfGrid > li {
+    flex: 0 0 120px;
+    scroll-snap-align: start;
+  }
+  .shelfItem {
+    padding: 10px 6px 14px;
+    border-radius: 16px;
+  }
+  .shelfIcon {
+    width: 58px;
+    filter: drop-shadow(0 10px 7px rgba(20, 20, 24, 0.22));
+  }
+  .shelfName {
+    margin-top: 14px;
+    font-size: 13.5px;
+  }
+  .shelfTag {
+    margin-top: 4px;
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+  .features {
+    padding: 70px 20px 70px;
+  }
+  .sectionTitle {
+    margin-bottom: 28px;
+    /* One line at 390, as in the design ("Pentru cei atenți la detalii."). */
+    font-size: clamp(26px, 7.7vw, 34px);
+  }
+  .featureGrid {
+    gap: 12px;
+  }
+  .feature {
+    padding: 16px 14px 18px;
+    border-radius: 20px;
+  }
+  .featureIcon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+  .featureIcon svg {
+    width: 18px;
+    height: 18px;
+  }
+  .featureTitle {
+    margin-top: 12px;
+    font-size: 16px;
+  }
+  .featureText {
+    margin-top: 8px;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+  .servicesInner {
+    padding: 80px 20px 64px;
+  }
+  .servicesTitle {
+    margin-bottom: 30px;
+    font-size: clamp(30px, 8.8vw, 40px);
+  }
+  .serviceGrid {
+    gap: 14px 12px;
+  }
+  .service {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    min-height: 0;
+    height: 100%;
+    padding: 14px 14px 18px;
+    border-radius: 18px;
+    box-shadow: 0 6px 0 #0c0d10, 0 18px 24px -16px rgba(0, 0, 0, 0.6);
+  }
+  .serviceIcon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+  .serviceIcon svg {
+    width: 17px;
+    height: 17px;
+  }
+  .serviceTitle {
+    font-size: 15.5px;
+  }
+  .serviceSub {
+    font-size: 13px;
+  }
+  .serviceGrid > li {
+    display: flex;
+  }
+  .serviceGrid > li > .service {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip,
+  .shelfItem,
+  .shelfIcon,
+  .service {
+    transition: none;
+  }
+}
+
+/* ---------- desktop scale ----------
+   The desktop values in this file, Showcases, InternContact and InternFooter are read 1:1 off
+   the 1251px-wide design image, which is the 834px viewport at 1.5x. Zooming the page renders
+   it at the design's own scale (0.667 at 834 = the PDF exactly) and grows it gently on wider
+   screens (the wide A4 layout keeps the chrome small, so it only reaches 1:1 at 1500px).
+   Under zoom, vw would be scaled twice, so the fluid sizes are pinned to their 1250px values. */
+@media (min-width: 761px) {
+  .page {
+    zoom: 0.667;
+  }
+  /* The shared language pill is un-zoomed: the same 44px pill as on every /intern page. */
+  .actions > :first-child {
+    zoom: 1.5;
+  }
+  .heroTitle {
+    font-size: 89px;
+  }
+  .sectionTitle {
+    font-size: 58px;
+  }
+  .servicesTitle {
+    font-size: 60px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .page {
+    zoom: 0.75;
+  }
+  .actions > :first-child {
+    zoom: 1.333;
+  }
+}
+
+@media (min-width: 1200px) {
+  .page {
+    zoom: 0.85;
+  }
+  .actions > :first-child {
+    zoom: 1.176;
+  }
+}
+
+@media (min-width: 1500px) {
+  .page {
+    zoom: 1;
+  }
+  .actions > :first-child {
+    zoom: 1;
+  }
+}

@@ -2,13 +2,11 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { directionHref, directions } from "@/lib/directions";
-import { DirectionPage } from "@/components/sections/DirectionPage";
-import { SceneStage } from "@/components/scene/SceneStage";
-import { ServiceArt } from "@/components/scene/art/ServiceArt";
+import { ServicePage } from "@/components/redesign/services/ServicePage";
 import { OG_LOCALE, localeUrl, SITE_URL } from "@/lib/i18n/locales";
 import { messages } from "@/lib/i18n/messages";
 import { resolveContentLocale, resolveUrlLocale } from "@/lib/i18n/requestLocale";
-import { SCENE_SHAPES, type SceneShape } from "@/lib/scene";
+import { isServicePageSlug } from "@/lib/redesign/copy/services";
 import { solutions } from "@/lib/solutions";
 
 export function generateStaticParams() {
@@ -58,20 +56,13 @@ export async function generateMetadata({
 }
 
 /**
- * A direction page, wrapped in the SAME interior stage the home page uses: one WebGL canvas on
- * a sticky layer, drawing this direction's model into the host the hero opens with. The stage
- * is mounted HERE and not inside `DirectionPage`, exactly as `app/(site)/page.tsx` does it —
- * the stage is the page's shell, not one of its sections, and mounting it in the route keeps
- * `DirectionPage` a plain client section that still renders on its own (its tests do).
+ * A service page in the redesign: the prototype's servicii/<slug>.html, laid out by
+ * `ServicePage` (components/redesign/services) from lib/redesign/copy/services.ts, with the
+ * price and projects read from the admin-editable site content. The route still owns what is
+ * not the visitor's copy: metadata above, the Service JSON-LD below, the five static params.
  *
- * `modelArt` is the static twin (`components/scene/art/ServiceArt.tsx`), server-rendered here
- * so the drawing ships in the HTML: it is what a device without the scene keeps, and what the
- * canvas crossfades from once `data-renderer="webgl"` (ServiceArt.module.css). Which model the
- * canvas draws is NOT decided here — `DirectionPage` writes the slug into the scene's input
- * store and the world reads that index every frame (`lib/scene.ts`).
- *
- * Only the five shipped directions have a drawing; `generateStaticParams` + `dynamicParams`
- * already pin the route to them, so the guard is a type narrowing, not a branch we expect.
+ * `generateStaticParams` + `dynamicParams` already pin the route to the five slugs, so the
+ * guard is a type narrowing, not a branch we expect.
  */
 export default async function SolutionPage({
   params,
@@ -80,8 +71,7 @@ export default async function SolutionPage({
 }) {
   const { slug } = await params;
   const dir = directions.find((d) => d.slug === slug);
-  if (!dir) notFound();
-  const shape = (SCENE_SHAPES as readonly string[]).includes(slug) ? (slug as SceneShape) : null;
+  if (!dir || !isServicePageSlug(slug)) notFound();
   const locale = await resolveContentLocale();
   const urlLocale = await resolveUrlLocale();
   const name = messages[locale][dir.labelKey] || messages.ro[dir.labelKey];
@@ -105,15 +95,13 @@ export default async function SolutionPage({
     availableLanguage: ["ro", "ru", "en"],
   };
   return (
-    <main>
+    <main id="main">
       <script
         type="application/ld+json"
         nonce={nonce}
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <SceneStage>
-        <DirectionPage slug={slug} modelArt={shape ? <ServiceArt shape={shape} /> : null} />
-      </SceneStage>
+      <ServicePage slug={slug} />
     </main>
   );
 }

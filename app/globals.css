@@ -488,12 +488,14 @@ html {
    pseudo-element is scoped to the root, so every inner scroller (the request dialog's body, the
    burger menu, the chat log, Work's phone band) keeps its own. Below 861px, where there is no
    rail, the native bar stays exactly as it was. */
+/* Not on the redesigned public pages (2026-12): they have no fibre rail, so they keep the
+   native bar (`.site-header` is the redesign's header, rendered by app/(site)/layout.tsx). */
 @media (min-width: 861px) {
-  html {
+  html:not(:has(.site-header)) {
     scrollbar-width: none;
   }
 
-  html::-webkit-scrollbar {
+  html:not(:has(.site-header))::-webkit-scrollbar {
     width: 0;
     height: 0;
   }

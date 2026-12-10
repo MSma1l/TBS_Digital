@@ -16,6 +16,34 @@ commit that makes the change. Nothing ships undocumented.
 
 ---
 
+## 2026-12-10 — Changed: redesign complet al site-ului + Added: paginile produselor la `/intern`
+
+- **Changed — designul nou pe tot site-ul public** (prototipul „TBS Digital — redesign tbs.md”
+  + adaptarea mobilă din `sheet.jpg`): Acasă, `/portofoliu` și cele 5 pagini `/servicii/*`.
+  CSS-ul prototipului e în `app/(site)/redesign/{site,pages}.css` (aceleași clase), paginile în
+  `components/redesign/{home,portfolio,services}/**`, textele `{ro,ru,en}` în
+  `lib/redesign/copy/*.ts`. Fonturi noi prin next/font: Inter + Inter Tight (+ JetBrains Mono).
+- **Changed — antet, meniu mobil, footer, asistent** noi (`components/redesign/*`), în locul
+  Navbar / Footer / HudChrome / ScrollProgress în `app/(site)/layout.tsx` (fișierele vechi rămân,
+  nemontate). Tema închisă merge pe același `data-theme` + cookie; `THEME_COLOR` →
+  `#f4f3ef` / `#0d0e11`. Footer-ul rămâne fără text de prezentare.
+- **Changed — datele reale peste tot:** prețuri, proiecte, echipă, parteneri, contacte și rețele
+  din `useSiteContent()`. Calculatorul `#oferta` trimite cereri reale la `POST /api/contact`, cu
+  aceeași validare și consimțământ. „Cere ofertă” duce la `/#oferta`.
+- **Added — `/intern`** („Think & Build Studio”) și 6 landing-uri: `/intern/crowe-portal`,
+  `/intern/imobiliar`, `/intern/soft-security`, `/intern/iq-arena`, `/intern/ultimul-loc`,
+  `/intern/atelier` (după „Landing pages produse.pdf”), fiecare și cu `/ru`, `/en`. Grup de rute
+  `app/(intern)`, registrul `lib/intern/products.ts`, componente în `components/intern/**`,
+  imagini în `public/intern/**`. Sunt incluse în `app/sitemap.ts`, cu hreflang.
+- Rețelele sociale apar doar când au URL în admin: fără placeholder-e „[Pagina firmei]” sau
+  coduri QR goale. CTA-urile fără URL real („Cere un demo”, „Descarcă pentru Mac”, magazinele
+  IQ-Arena) sunt mailto către office@tbs.md.
+- Scenele 3D (`components/scene/**`, `components/three/**`) și secțiunile vechi nu au fost
+  șterse, doar nu mai sunt montate. Teste: 8 fișiere noi (`redesign-*`, `intern-*`);
+  `seo-routes` și `scene-contract` actualizate (lucide permis în `components/intern/**`).
+  Docs: [18 — Redesign 2026-12](docs/18-redesign-2026-12.md), [03](docs/03-architecture.md#routing),
+  [16](docs/16-i18n-seo.md), README.
+
 ## 2026-11-11 — Added: graful de cod graphify pentru asistentul AI
 
 - **Added — [graphify](https://github.com/Graphify-Labs/graphify)** (`graphifyy` 0.9.106, instalat cu

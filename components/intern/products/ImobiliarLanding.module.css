@@ -1,0 +1,628 @@
+/* Imobiliar landing — sizes from the design's 833 px desktop / 390 px mobile frames. */
+
+.page {
+  --green: #3e7d5e;
+  --green-ink: #2f6b4c;
+  --bg: #f6f5f1;
+  --ink: #1f2022;
+  --muted: #6b6d70;
+  --line: #e6e4dd;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-intern), "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page :where(h1, h2, h3, p, ul) {
+  margin: 0;
+}
+
+.page :where(ul) {
+  padding: 0;
+  list-style: none;
+}
+
+.wrap {
+  width: min(100% - 48px, 1200px);
+  margin-inline: auto;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- header ---------- */
+
+.header {
+  padding: 20px 0;
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.page .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  background: var(--green);
+  color: #fff;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.nav a {
+  color: #55585d;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.nav a:hover {
+  color: var(--ink);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.headerEnd {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.page .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 43px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.page .green {
+  background: var(--green);
+  color: #fff;
+}
+
+.green:hover {
+  background: #366f53;
+}
+
+.page .white {
+  min-height: 47px;
+  padding: 0 22px;
+  border-radius: 11px;
+  background: #fff;
+  color: var(--green-ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* ---------- hero ---------- */
+
+.hero {
+  padding: 56px 0 0;
+}
+
+.page .h1 {
+  font-size: clamp(36px, 6.3vw, 80px);
+  font-weight: 800;
+  letter-spacing: -0.065em;
+  line-height: 1.04;
+  text-align: center;
+}
+
+.search {
+  display: grid;
+  grid-template-columns: 1.11fr 1.11fr 1fr 1fr;
+  gap: 8px;
+  margin-top: 40px;
+  padding: 10px;
+  border: 1px solid #e7e5de;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 30px 50px -30px rgba(40, 45, 40, 0.3);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 65px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: #f5f4f0;
+  cursor: text;
+}
+
+.field:focus-within {
+  box-shadow: inset 0 0 0 2px rgba(62, 125, 94, 0.45);
+}
+
+.fieldLabel {
+  font-size: 12px;
+  color: #616368;
+}
+
+.control {
+  width: 100%;
+  margin-top: 2px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  outline: none;
+  appearance: none;
+}
+
+.control::placeholder {
+  color: #8d8f93;
+  font-weight: 500;
+}
+
+.selectWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.selectWrap select {
+  padding-right: 24px;
+  cursor: pointer;
+}
+
+.selectWrap svg {
+  position: absolute;
+  right: 0;
+  pointer-events: none;
+  color: #3b3d41;
+}
+
+.page .searchBtn {
+  grid-column: 1;
+  justify-self: start;
+  min-height: 55px;
+  padding: 0 26px;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+.listingsViewport {
+  margin-top: 48px;
+}
+
+.page .listings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.listing {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 160px;
+  font-size: 14px;
+  color: #45474b;
+}
+
+.sage {
+  background: #dee9e1;
+}
+
+.sand {
+  background: #e4e1d8;
+}
+
+.mist {
+  background: #dce3eb;
+}
+
+.badge {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 3px 9px;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.listingBody {
+  padding: 14px 16px 16px;
+}
+
+.page .price {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.page .desc {
+  margin-top: 2px;
+  font-size: 14.5px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.page .empty {
+  padding: 32px 16px;
+  border: 1px dashed #cfccc2;
+  border-radius: 16px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ---------- why ---------- */
+
+.why {
+  padding-top: 104px;
+}
+
+.page .h2 {
+  font-size: clamp(30px, 3.9vw, 50px);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+  color: var(--ink);
+}
+
+.page .onGreen {
+  color: #fff;
+}
+
+.compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+  margin-top: 46px;
+}
+
+.side {
+  padding: 26px 32px 34px;
+  border-radius: 18px;
+}
+
+.side li {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.groups {
+  background: #ecebe6;
+}
+
+.groups li {
+  color: #4d4f53;
+}
+
+.ours {
+  border: 1px solid #dfe6e0;
+  background: #fff;
+}
+
+.page .sideTitle {
+  margin-bottom: 18px !important;
+  font-size: 17px;
+  font-weight: 600;
+  color: #5a5c60;
+}
+
+.ours .sideTitle {
+  color: var(--green-ink);
+}
+
+.page .figs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+  margin-top: 78px;
+}
+
+.fig {
+  padding: 28px 27px 30px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+}
+
+.figAccent {
+  border-color: #d5e5da;
+  background: #e8f1ea;
+}
+
+.figLabel {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #5f6166;
+}
+
+.figAccent .figLabel {
+  color: var(--green-ink);
+}
+
+.page .figTitle {
+  margin-top: 14px !important;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.page .figText {
+  margin-top: 14px !important;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.figAccent .figText {
+  color: var(--green-ink);
+}
+
+/* ---------- final CTA ---------- */
+
+.finalSection {
+  padding: 80px 0 80px;
+}
+
+.final {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  padding: 50px 24px 48px;
+  border-radius: 26px;
+  background: var(--green);
+  text-align: center;
+}
+
+.page a:focus-visible,
+.page button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.final a:focus-visible {
+  outline-color: #fff;
+}
+
+/* ---------- tablet ---------- */
+
+@media (max-width: 900px) {
+  .nav {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 760px) {
+  .nav {
+    display: none;
+  }
+}
+
+/* ---------- phone ---------- */
+
+@media (max-width: 640px) {
+  .wrap {
+    width: min(100% - 40px, 1200px);
+  }
+
+  .header {
+    padding: 14px 0;
+  }
+
+  .headerRow {
+    gap: 10px;
+  }
+
+  .headerEnd {
+    gap: 10px;
+  }
+
+  .page .headerCta {
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 14px;
+    /* A longer label (ru "Разместить бесплатно") breaks onto two lines instead of
+       pushing the button off the screen. */
+    max-width: 150px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.1;
+  }
+
+  .hero {
+    padding-top: 50px;
+  }
+
+  .page .h1 {
+    font-size: clamp(30px, 9.2vw, 40px);
+    letter-spacing: -0.065em;
+  }
+
+  .search {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 40px;
+    padding: 10px;
+  }
+
+  .fDeal,
+  .fRegion {
+    grid-column: 1 / -1;
+  }
+
+  .field {
+    min-height: 62px;
+  }
+
+  .page .searchBtn {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+  }
+
+  .listingsViewport {
+    margin: 52px -20px 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    scrollbar-width: none;
+  }
+
+  .listingsViewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .page .listings {
+    display: flex;
+    gap: 15px;
+    width: max-content;
+    padding: 0 20px;
+  }
+
+  .listing {
+    flex: none;
+    width: 288px;
+    scroll-snap-align: start;
+  }
+
+  .photo {
+    height: 120px;
+  }
+
+  .page .empty {
+    margin: 0 20px;
+  }
+
+  .why {
+    padding-top: 90px;
+  }
+
+  .page .h2 {
+    font-size: clamp(26px, 8vw, 32px);
+    letter-spacing: -0.06em;
+  }
+
+  .compare {
+    grid-template-columns: 1fr;
+    gap: 17px;
+    margin-top: 32px;
+  }
+
+  .side {
+    padding: 22px 24px 26px;
+  }
+
+  .page .sideTitle {
+    margin-bottom: 14px !important;
+  }
+
+  .page .figs {
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+    margin-top: 72px;
+  }
+
+  .fig {
+    padding: 20px 14px 18px;
+  }
+
+  .fig:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  .page .figTitle {
+    margin-top: 10px !important;
+    font-size: 15.5px;
+  }
+
+  .page .figText {
+    margin-top: 8px !important;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+
+  .finalSection {
+    padding: 72px 0;
+  }
+
+  .final {
+    gap: 30px;
+    padding: 46px 24px 46px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page .btn {
+    transition: none;
+  }
+
+  .btn:hover {
+    transform: none;
+  }
+}
+
+/* Phone: the closing CTA title is set a size up from the section headings, as in the 390px design. */
+@media (max-width: 640px) {
+  .page .final .h2 {
+    font-size: clamp(28px, 8.5vw, 34px);
+  }
+}
