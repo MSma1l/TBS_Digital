@@ -137,9 +137,10 @@ describe("redesign home — calculator", () => {
   it("submits a validated, trimmed payload with consent and the choices", async () => {
     submit.mockResolvedValue(undefined);
     render(<Calculator />);
+    // the "what to check first" question is gone from the form
+    expect(screen.queryByRole("group", { name: /verifici/ })).toBeNull();
     fireEvent.click(screen.getByRole("radio", { name: /Aplicație mobilă/ }));
     fireEvent.click(screen.getByRole("checkbox", { name: "SEO" }));
-    fireEvent.click(screen.getByRole("radio", { name: "Dacă există cerere" }));
     fireEvent.change(screen.getByLabelText("Nume și companie"), { target: { value: "  Ana Pop, SRL  " } });
     fireEvent.change(screen.getByLabelText("Email"), { target: { value: " ana@example.com " } });
     fireEvent.change(screen.getByLabelText(/Telefon/), { target: { value: "+373 60 000 000" } });
@@ -152,7 +153,7 @@ describe("redesign home — calculator", () => {
       name: "Ana Pop, SRL",
       email: "ana@example.com",
       phone: "+373 60 000 000",
-      message: "O aplicație de rezervări\n\nOpțiuni: SEO\n\nVerificăm întâi: Dacă există cerere",
+      message: "O aplicație de rezervări\n\nOpțiuni: SEO",
       project: "Aplicație mobilă",
       estimate: priceOf("mobile"),
       consent: true,

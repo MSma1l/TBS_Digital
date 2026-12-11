@@ -62,6 +62,9 @@ services:
       # CRM lead intake (docs/17-crm.md). Both empty => the CRM push is off.
       CRM_LEADS_URL: ${CRM_LEADS_URL:-}
       CRM_LEADS_SECRET: ${CRM_LEADS_SECRET:-}
+      # Site chat assistant: empty key => FAQ answers only (no Claude API calls).
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ASSISTANT_MODEL: ${ASSISTANT_MODEL:-claude-opus-5-5}
     volumes:
       # Persist the JSON stand-in / SQLite fallback across restarts.
       - backend_data:/app/data

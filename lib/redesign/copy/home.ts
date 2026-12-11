@@ -313,7 +313,6 @@ export const APPROACH = {
       "We start from your problem, not from a feature list.",
     ),
   },
-  /** Shared with the calculator's "Ce vrei să verifici întâi?" choices. */
   questions: [
     L("Unde pierdem clienți", "Где мы теряем клиентов", "Where we lose customers"),
     L("Ce proces merită automatizat", "Какой процесс стоит автоматизировать", "Which process is worth automating"),
@@ -432,7 +431,6 @@ export const CALC = {
   ),
   legendType: L("Tip proiect", "Тип проекта", "Project type"),
   legendOptions: L("Opțiuni care contează", "Важные опции", "Options that matter"),
-  legendVerify: L("Ce vrei să verifici întâi?", "Что хотите проверить сначала?", "What do you want to check first?"),
   options: [
     L("Design premium", "Премиум-дизайн", "Premium design"),
     L("Integrări & API", "Интеграции и API", "Integrations & API"),
@@ -456,7 +454,6 @@ export const CALC = {
   summaryTitle: L("Estimare de pornire", "Стартовая оценка", "Starting estimate"),
   sumType: L("Tip proiect", "Тип проекта", "Project type"),
   sumOptions: L("Opțiuni", "Опции", "Options"),
-  sumVerify: L("Verificăm întâi", "Проверяем сначала", "We check first"),
   note: L(
     "Prețul exact îl primești în plan, în cel mult o zi lucrătoare.",
     "Точную цену вы получите в плане, не позже чем через рабочий день.",
@@ -507,7 +504,6 @@ export const CALC = {
   reset: L("Completează din nou", "Заполнить заново", "Fill in again"),
   /* Lines of the message that travels with the lead. */
   msgOptions: L("Opțiuni", "Опции", "Options"),
-  msgVerify: L("Verificăm întâi", "Проверяем сначала", "Check first"),
 };
 
 /* ---------- Partners ---------- */

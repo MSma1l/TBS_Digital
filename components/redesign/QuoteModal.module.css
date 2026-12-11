@@ -1,0 +1,177 @@
+/* The header's "Cere ofertă" dialog (QuoteModal.tsx). Field/consent/success styling comes from the
+   prototype classes in app/(site)/redesign/site.css; this file only lays out the dialog itself.
+   Colours are the theme variables, so light and dark mode follow [data-theme] on <html>. */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90; /* above the sticky header (60), menu sheet (55) and assistant (80) */
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(17, 19, 24, 0.45);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  animation: fadeIn 200ms ease both;
+}
+:global(:root[data-theme="dark"]) .overlay {
+  background: rgba(0, 0, 0, 0.62);
+}
+
+.panel {
+  position: relative;
+  width: min(520px, 100%);
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 28px;
+  border-radius: var(--r-card, 24px);
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
+  animation: popIn 240ms var(--ease-out, ease) both;
+}
+.panel:focus {
+  outline: none;
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+.title {
+  margin: 0;
+}
+.close {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  margin: -8px -8px 0 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background-color var(--dur-1, 150ms) ease, color var(--dur-1, 150ms) ease;
+}
+.close svg {
+  width: 16px;
+  height: 16px;
+}
+.close:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .close:hover {
+    background: var(--paper);
+    color: var(--ink);
+  }
+}
+
+.panel .form {
+  gap: 20px;
+}
+.intro {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.full {
+  grid-column: 1 / -1;
+}
+
+.panel .select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 44px;
+  cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%),
+    linear-gradient(135deg, var(--ink-2) 50%, transparent 50%);
+  background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%;
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+}
+
+.formError {
+  display: grid;
+  gap: 4px;
+  font-size: 0.875rem;
+  color: #c81e33;
+}
+.formError p {
+  margin: 0;
+}
+.formError a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:global(:root[data-theme="dark"]) .formError {
+  color: #ff7a88;
+}
+
+.panel .submit {
+  justify-self: stretch;
+  justify-content: center;
+}
+
+.success {
+  margin-top: 8px;
+}
+
+/* phones: a full-width bottom sheet */
+@media (max-width: 640px) {
+  .overlay {
+    place-items: end stretch;
+    padding: 0;
+  }
+  .panel {
+    width: 100%;
+    max-height: 92dvh;
+    padding: 22px 20px max(20px, env(safe-area-inset-bottom, 0px));
+    border-radius: 24px 24px 0 0;
+    border-bottom: 0;
+    animation-name: sheetIn;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .panel .select {
+    font-size: max(16px, 1rem); /* no iOS zoom on focus */
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+@keyframes sheetIn {
+  from {
+    transform: translateY(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .panel {
+    animation: none;
+  }
+}

@@ -16,6 +16,8 @@ os.environ["TELEGRAM_ENABLED"] = "false"
 # Same for the CRM push (app/crm): off unless a test switches it on explicitly.
 os.environ["CRM_LEADS_URL"] = ""
 os.environ["CRM_LEADS_SECRET"] = ""
+# And the chat assistant's Claude API: FAQ engine unless a test mocks the client.
+os.environ["ANTHROPIC_API_KEY"] = ""
 # Keep tests hermetic and deterministic: never treat the suite as production,
 # and disable request rate limiting so repeated calls don't hit 429.
 os.environ["ENVIRONMENT"] = "development"

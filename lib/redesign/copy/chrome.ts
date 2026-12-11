@@ -69,16 +69,32 @@ export const CHROME = {
   /* assistant */
   assistantName: L("Asistent TBS", "Ассистент TBS", "TBS Assistant"),
   assistantSub: L(
-    "Răspunsuri rapide despre servicii",
-    "Быстрые ответы об услугах",
-    "Quick answers about our services",
+    "Întreabă orice despre servicii, prețuri și termene",
+    "Спросите что угодно об услугах, ценах и сроках",
+    "Ask anything about services, prices and timelines",
   ),
   assistantOpen: L("Deschide Asistent TBS", "Открыть ассистента TBS", "Open the TBS Assistant"),
   assistantClose: L("Închide asistentul", "Закрыть ассистента", "Close the assistant"),
   assistantHello: L(
-    "Bună! Sunt asistentul TBS. Alege o întrebare de mai jos.",
-    "Здравствуйте! Я ассистент TBS. Выберите вопрос ниже.",
-    "Hi! I'm the TBS assistant. Pick a question below.",
+    "Bună! Scrie-mi întrebarea ta despre site-uri, aplicații, prețuri sau termene.",
+    "Здравствуйте! Напишите свой вопрос о сайтах, приложениях, ценах или сроках.",
+    "Hi! Type your question about websites, apps, prices or timelines.",
+  ),
+  assistantSuggestions: L("Întrebări frecvente", "Частые вопросы", "Common questions"),
+  assistantInput: L("Scrie întrebarea ta…", "Напишите свой вопрос…", "Type your question…"),
+  assistantInputLabel: L("Întrebarea ta", "Ваш вопрос", "Your question"),
+  assistantSend: L("Trimite", "Отправить", "Send"),
+  assistantTyping: L("Asistentul scrie…", "Ассистент печатает…", "The assistant is typing…"),
+  assistantRateLimited: L(
+    "Prea multe mesaje, încearcă peste un minut.",
+    "Слишком много сообщений, попробуйте через минуту.",
+    "Too many messages, please try again in a minute.",
+  ),
+  /** Followed by the e-mail link. */
+  assistantFailed: L(
+    "Nu am putut răspunde acum. Încearcă din nou sau scrie-ne la",
+    "Сейчас не получилось ответить. Попробуйте ещё раз или напишите нам на",
+    "I couldn't answer right now. Try again or write to us at",
   ),
   /** Followed by the e-mail link. */
   assistantFoot: L(
@@ -180,55 +196,9 @@ export function formatPhone(value: string): string {
   return m ? `+373 ${m[1]} ${m[2]} ${m[3]}` : value.trim();
 }
 
-/** Canned assistant Q&A. `a` receives the live prices (number per service id, if known). */
-export type AssistantPrices = Partial<Record<"site" | "automation" | "crm" | "mobile" | "shop", number>>;
-
-export const ASSISTANT_QA: ReadonlyArray<{
-  q: LocalizedText;
-  a: (p: AssistantPrices) => LocalizedText;
-}> = [
-  {
-    q: L(
-      "Cât costă un site sau o aplicație?",
-      "Сколько стоит сайт или приложение?",
-      "How much does a website or an app cost?",
-    ),
-    a: (p) => {
-      const n = (k: keyof AssistantPrices, fallback: number) => p[k] ?? fallback;
-      const site = n("site", 150);
-      const auto = n("automation", 150);
-      const crm = n("crm", 450);
-      const mob = n("mobile", 500);
-      const shop = n("shop", 550);
-      return L(
-        `Prețurile pornesc de la: site / prezentare ${site}€, automatizare cu AI ${auto}€, CRM la comandă ${crm}€, aplicație mobilă ${mob}€, magazin online ${shop}€. Prețul exact îl primești în plan.`,
-        `Цены начинаются от: сайт / презентация ${site}€, автоматизация с ИИ ${auto}€, CRM под заказ ${crm}€, мобильное приложение ${mob}€, интернет-магазин ${shop}€. Точную цену вы получите в плане.`,
-        `Prices start at: website / presentation site ${site}€, AI automation ${auto}€, custom CRM ${crm}€, mobile app ${mob}€, online store ${shop}€. You get the exact price in the plan.`,
-      );
-    },
-  },
-  {
-    q: L(
-      "În cât timp primesc planul și prețul?",
-      "Когда я получу план и цену?",
-      "How soon do I get the plan and the price?",
-    ),
-    a: () =>
-      L(
-        "În cel mult o zi lucrătoare după ce ne spui ideea — prin formularul de pe pagină sau la office@tbs.md.",
-        "Не позже чем через один рабочий день после того, как вы расскажете идею — через форму на странице или на office@tbs.md.",
-        "Within one working day at most after you tell us the idea — through the form on the page or at office@tbs.md.",
-      ),
-  },
-  {
-    q: L("Ce înseamnă un MVP?", "Что такое MVP?", "What is an MVP?"),
-    a: (p) => {
-      const site = p.site ?? 150;
-      return L(
-        `Prima versiune a produsului, doar cu ce e necesar pentru un test real cu clienți. Vezi ce funcționează înainte să investești mult. Pornește de la ${site}€.`,
-        `Первая версия продукта — только то, что нужно для реального теста с клиентами. Вы видите, что работает, прежде чем вкладывать много. От ${site}€.`,
-        `The first version of the product, with only what a real test with customers needs. You see what works before you invest a lot. From ${site}€.`,
-      );
-    },
-  },
+/** Suggested first questions in the assistant chat; tapping one sends it as the visitor's message. */
+export const ASSISTANT_SUGGESTIONS: ReadonlyArray<LocalizedText> = [
+  L("Cât costă un site sau o aplicație?", "Сколько стоит сайт или приложение?", "How much does a website or an app cost?"),
+  L("În cât timp primesc planul și prețul?", "Когда я получу план и цену?", "How soon do I get the plan and the price?"),
+  L("Ce înseamnă un MVP?", "Что такое MVP?", "What is an MVP?"),
 ];

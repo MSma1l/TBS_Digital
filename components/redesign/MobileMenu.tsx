@@ -20,11 +20,14 @@ export function MobileMenu({
   open,
   prices,
   onNavigate,
+  onQuote,
   ref,
 }: {
   open: boolean;
   prices: Record<ServiceSlug, string>;
   onNavigate: () => void;
+  /** The "Cere ofertă" CTA: SiteHeader closes the sheet and opens the quote dialog. */
+  onQuote: () => void;
   ref?: Ref<HTMLDivElement>;
 }) {
   const l = useLoc();
@@ -88,9 +91,9 @@ export function MobileMenu({
         <Clock />
       </div>
       <div className="mobile-menu__cta" style={row(SERVICE_NAV.length + company.length + 1)}>
-        <ChromeLink className="btn btn--primary" href="/#oferta">
+        <button className="btn btn--primary" type="button" aria-haspopup="dialog" onClick={onQuote}>
           {l(CHROME.cta)} <ArrowIcon />
-        </ChromeLink>
+        </button>
       </div>
     </div>
   );

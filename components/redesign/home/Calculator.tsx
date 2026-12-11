@@ -8,7 +8,7 @@ import { useLoc } from "@/lib/i18n/content";
 import { useT } from "@/lib/i18n/LanguageProvider";
 import { useSiteContent } from "@/lib/siteContent";
 import { LIMITS, isEmail, validateText } from "@/lib/validation";
-import { APPROACH, CALC, PROJECT_TYPES, type ProjectTypeValue } from "@/lib/redesign/copy/home";
+import { CALC, PROJECT_TYPES, type ProjectTypeValue } from "@/lib/redesign/copy/home";
 import { useProjectTypes } from "./prices";
 import { fill, prefersReducedMotion, useLocalePath } from "./shared";
 import styles from "./home.module.css";
@@ -33,7 +33,7 @@ function initialTip(params: URLSearchParams | null): ProjectTypeValue {
   return (dir && DIRECTION_TO_TIP[dir]) || "site";
 }
 
-/** Room left in the message for the options/verify lines the form appends to the details. */
+/** Room left in the message for the options line the form appends to the details. */
 const DETAILS_MAX = LIMITS.message - 600;
 
 type Field = "name" | "email" | "phone" | "details" | "consent";
@@ -71,8 +71,7 @@ function useCountTo(target: number): number {
 }
 
 /**
- * #oferta — the quote calculator. Project type (with the admin's prices), options and "what to
- * check first" drive a live "de la X€" summary (and the phone dock); the contact fields are
+ * #oferta — the quote calculator. Project type (with the admin's prices) and options drive a live "de la X€" summary (and the phone dock); the contact fields are
  * validated with the site's shared rules (lib/validation — the same the API enforces) and the
  * request goes to the real `submitContact()` (POST /api/contact) with the consent flag.
  */
@@ -87,7 +86,6 @@ export function Calculator() {
 
   const [tip, setTip] = useState<ProjectTypeValue>(() => initialTip(params));
   const [opts, setOpts] = useState<number[]>([]);
-  const [verify, setVerify] = useState<number | null>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -104,7 +102,6 @@ export function Calculator() {
   const type = types.find((x) => x.value === tip) ?? types[0];
   const shown = useCountTo(type.amount);
   const optLabels = opts.map((i) => l(CALC.options[i]));
-  const verifyLabel = verify === null ? "" : l(APPROACH.questions[verify]);
 
   useEffect(() => {
     if (status === "sent") successRef.current?.focus();
@@ -149,7 +146,6 @@ export function Calculator() {
     [
       details.trim(),
       optLabels.length ? `${l(CALC.msgOptions)}: ${optLabels.join(", ")}` : "",
-      verifyLabel ? `${l(CALC.msgVerify)}: ${verifyLabel}` : "",
     ]
       .filter(Boolean)
       .join("\n\n");
@@ -190,7 +186,6 @@ export function Calculator() {
   const reset = () => {
     setTip("site");
     setOpts([]);
-    setVerify(null);
     setName("");
     setEmail("");
     setPhone("");
@@ -255,23 +250,6 @@ export function Calculator() {
                         onChange={() => toggleOpt(i)}
                       />
                       <span>{l(o)}</span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-              <fieldset className="fieldset">
-                <legend>{l(CALC.legendVerify)}</legend>
-                <div className="checks">
-                  {APPROACH.questions.map((q, i) => (
-                    <label className="check check--radio" key={i}>
-                      <input
-                        type="radio"
-                        name="verificare"
-                        value={l(q)}
-                        checked={verify === i}
-                        onChange={() => setVerify(i)}
-                      />
-                      <span>{l(q)}</span>
                     </label>
                   ))}
                 </div>
@@ -467,10 +445,6 @@ export function Calculator() {
                 <li>
                   <span>{l(CALC.sumOptions)}</span>
                   <span>{optLabels.length ? optLabels.join(", ") : "—"}</span>
-                </li>
-                <li>
-                  <span>{l(CALC.sumVerify)}</span>
-                  <span>{verifyLabel || "—"}</span>
                 </li>
               </ul>
               <p className="calc__note">{l(CALC.note)}</p>

@@ -11,6 +11,7 @@ import { CaretIcon, ServiceIcon } from "@/components/redesign/icons";
 import { ChromeLink, useChromeLocation } from "@/components/redesign/chrome/ChromeLink";
 import { Clock, LangSwitch, ThemeButton, useServicePrices } from "@/components/redesign/chrome/controls";
 import { MOBILE_MENU_ID, MobileMenu } from "@/components/redesign/MobileMenu";
+import { QuoteModal } from "@/components/redesign/QuoteModal";
 
 /** Elements made inert behind the open menu sheet (prototype `outside()`). */
 const OUTSIDE = "main, .site-footer, .assistant, .skip-link";
@@ -127,10 +128,14 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [dropdown, setDropdown] = useState<DropdownId | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [quoteOpen, setQuoteOpen] = useState(false);
 
   const headerRef = useRef<HTMLElement | null>(null);
   const navRef = useRef<HTMLElement | null>(null);
   const burgerRef = useRef<HTMLButtonElement | null>(null);
+  const ctaRef = useRef<HTMLButtonElement | null>(null);
+  /** Where focus goes when the quote dialog closes: the header CTA, or the burger after the menu CTA. */
+  const quoteReturnRef = useRef<HTMLElement | null>(null);
   const menuRef = useRef<HTMLDivElement | null>(null);
   const lockedRef = useRef(false);
   const focusBurgerOnClose = useRef(false);
@@ -160,6 +165,14 @@ export function SiteHeader() {
     focusBurgerOnClose.current = focusBurger;
     setMenuOpen(false);
   }, []);
+
+  /* "Cere ofertă": one quote dialog for the header button and the menu sheet's CTA */
+  const openQuote = useCallback((returnTo: HTMLElement | null) => {
+    quoteReturnRef.current = returnTo;
+    setDropdown(null);
+    setQuoteOpen(true);
+  }, []);
+  const closeQuote = useCallback(() => setQuoteOpen(false), []);
 
   /* menu sheet: root class, inert page, scroll lock, focus */
   useEffect(() => {
@@ -247,12 +260,13 @@ export function SiteHeader() {
     };
   }, [menuOpen, closeMenu]);
 
-  /* a client navigation closes the menu and any dropdown (state adjusted during render) */
+  /* a client navigation closes the menu, any dropdown and the quote dialog (state adjusted during render) */
   const [lastPath, setLastPath] = useState(pathname);
   if (pathname !== lastPath) {
     setLastPath(pathname);
     setMenuOpen(false);
     setDropdown(null);
+    setQuoteOpen(false);
   }
 
   const skipToMain = () => {
@@ -337,9 +351,15 @@ export function SiteHeader() {
             <Clock labelled />
             <LangSwitch />
             <ThemeButton />
-            <ChromeLink className="btn btn--primary btn--sm" href="/#oferta">
+            <button
+              ref={ctaRef}
+              className="btn btn--primary btn--sm"
+              type="button"
+              aria-haspopup="dialog"
+              onClick={() => openQuote(ctaRef.current)}
+            >
               {l(CHROME.cta)}
-            </ChromeLink>
+            </button>
             <button
               ref={burgerRef}
               className="menu-toggle"
@@ -357,7 +377,18 @@ export function SiteHeader() {
           </div>
         </div>
       </header>
-      <MobileMenu ref={menuRef} open={menuOpen} prices={prices} onNavigate={() => closeMenu()} />
+      <MobileMenu
+        ref={menuRef}
+        open={menuOpen}
+        prices={prices}
+        onNavigate={() => closeMenu()}
+        onQuote={() => {
+          // the sheet (and its CTA) goes inert; focus comes back to the burger instead
+          closeMenu();
+          openQuote(burgerRef.current);
+        }}
+      />
+      {quoteOpen && <QuoteModal onClose={closeQuote} returnFocusTo={quoteReturnRef} />}
     </>
   );
 }

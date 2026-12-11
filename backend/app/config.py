@@ -113,9 +113,19 @@ class Settings(BaseSettings):
     crm_leads_url: str = ""  # full endpoint: https://…/api/v1/integrations/<id>/leads
     crm_leads_secret: str = ""  # HMAC key — a secret: .env only, never logged
 
-    @field_validator("crm_leads_url", "crm_leads_secret", mode="before")
+    # --- Site chat assistant (app/assistant, POST /api/assistant) ------------------
+    # With a key the assistant answers through the Claude API; without one (or when the
+    # API fails) it answers from the deterministic FAQ matcher. An empty key is a valid
+    # production setup, so the prod guard below deliberately does not require it.
+    anthropic_api_key: str = ""  # a secret: .env only, never logged
+    assistant_model: str = "claude-opus-5-5"
+
+    @field_validator(
+        "crm_leads_url", "crm_leads_secret", "anthropic_api_key", "assistant_model",
+        mode="before",
+    )
     @classmethod
-    def _strip_crm_values(cls, value: object) -> object:
+    def _strip_pasted_values(cls, value: object) -> object:
         # A value pasted into .env easily picks up a trailing space or newline, which
         # would silently break the HMAC (or the URL) — trim it.
         return value.strip() if isinstance(value, str) else value
@@ -133,6 +143,11 @@ class Settings(BaseSettings):
     def crm_is_enabled(self) -> bool:
         """True only when the CRM push should run (endpoint + secret both present)."""
         return bool(self.crm_leads_url) and bool(self.crm_leads_secret)
+
+    @property
+    def assistant_ai_enabled(self) -> bool:
+        """True when the chat assistant should call the Claude API (a key is set)."""
+        return bool(self.anthropic_api_key) and bool(self.assistant_model)
 
     @property
     def is_production(self) -> bool:

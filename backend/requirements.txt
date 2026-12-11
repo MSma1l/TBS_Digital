@@ -20,3 +20,6 @@ psycopg[binary]>=3.1
 # stored at 5 MB, (b) strips EXIF/GPS metadata, and (c) lets us reject decompression
 # bombs by inspecting the header's pixel count before decoding.
 Pillow>=10.0
+# Claude API client for the site chat assistant (app/assistant). Used only when
+# ANTHROPIC_API_KEY is set; otherwise the assistant answers from its FAQ engine.
+anthropic>=0.125,<1  # tested on 0.x; 1.x has breaking changes

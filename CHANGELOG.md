@@ -16,6 +16,28 @@ commit that makes the change. Nothing ships undocumented.
 
 ---
 
+## 2026-12-12 — Changed: formular „Cere ofertă” în modal, asistent cu chat real
+
+- **Removed — întrebarea „Ce vrei să verifici întâi?”** din calculatorul de pe Acasă, cu
+  textele ei (`legendVerify`, `msgVerify`, `sumVerify`).
+  Fișiere: `components/redesign/home/Calculator.tsx`, `lib/redesign/copy/home.ts`.
+- **Changed — „Cere ofertă” din header și meniul mobil deschide un formular în fereastră**
+  (`QuoteModal`), în loc să ducă la calculator. Trimite prin același `submitContact()`.
+  Fișiere: `components/redesign/{QuoteModal.tsx,QuoteModal.module.css,SiteHeader.tsx,MobileMenu.tsx}`,
+  `lib/redesign/copy/quote.ts`.
+- **Added — asistentul răspunde la întrebări scrise liber.**
+  - Backend: `POST /api/assistant` cu Claude, dacă e setat `ANTHROPIC_API_KEY`. Fără cheie
+    sau la eroare răspunde un FAQ pe cuvinte cheie, cu prețurile și contactele reale.
+  - Limite: 20 de mesaje pe minut, 200 pe zi, 64 KB.
+  - Frontend: widget-ul e acum un chat cu câmp de text și sugestii.
+  - Fișiere: `backend/app/assistant/*`, `backend/app/routers/assistant.py`,
+    `backend/app/{config,schemas,main}.py`, `backend/requirements.txt` (`anthropic<1`),
+    `docker-compose.yml`, `backend/.env.example`, `components/redesign/AssistantWidget.tsx`,
+    `lib/api.ts` (`askAssistant`), `lib/redesign/copy/chrome.ts`, `app/(site)/redesign/site.css`.
+- **Teste:** `redesign-quote-modal`, `assistant-widget`, `backend/tests/test_assistant.py`;
+  au fost actualizate `redesign-home` și `redesign-chrome`.
+- Docs: [18](docs/18-redesign-2026-12.md).
+
 ## 2026-12-11 — Added: coduri QR editabile din admin
 
 - **Added — coduri QR administrabile.** Tab-ul **Contact** din `/admin-tbs-digital` are acum

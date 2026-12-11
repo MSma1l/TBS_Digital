@@ -7,6 +7,7 @@ store. Keep them in sync if the frontend shape changes.
 """
 
 import html
+import re
 from typing import Annotated, List, Literal
 
 from pydantic import AfterValidator, BaseModel, EmailStr, Field, StrictBool, model_validator
@@ -291,3 +292,57 @@ class UploadResponse(BaseModel):
     """Where the stored file is served from, e.g. ``/api/uploads/<uuid>.png``."""
 
     url: str
+
+
+# --- site chat assistant (POST /api/assistant) ---
+# How much of the conversation the assistant looks at: the last N turns. A longer history
+# is accepted (and trimmed) up to ASSISTANT_MAX_INCOMING, so a widget that sends its whole
+# transcript keeps working; beyond that it is a 422 (the body-size cap bounds it too).
+ASSISTANT_HISTORY = 10
+ASSISTANT_MAX_INCOMING = 50
+ASSISTANT_MESSAGE_MAX = 1000
+
+AssistantLocale = Literal["ro", "ru", "en"]
+
+# An HTML/XML tag (``<script>``, ``</b>``, ``<!-- ``, ``<img src=x onerror=…>``) or a
+# dangerous URL scheme. A visitor's chat question has no business carrying either, so it is
+# rejected outright (422) rather than forwarded to the model. A bare "<" ("buget < 500€")
+# is still fine — only something shaped like a tag matches.
+_MARKUP_RE = re.compile(r"<\s*[/!?]?\s*[A-Za-z][^>]*>|<!--", re.S)
+# ``data:`` only in its URL shape (``data:text/html,…``): Romanian "data: 12 mai" is a date.
+_SCHEME_RE = re.compile(r"\b(?:javascript|vbscript)\s*:|\bdata:[\w.+-]+/[\w.+-]+", re.I)
+
+
+class AssistantMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    # Trimmed, control characters rejected, non-empty, at most 1000 chars.
+    content: text(ASSISTANT_MESSAGE_MAX, required=True)
+
+    @model_validator(mode="after")
+    def _no_markup_from_visitor(self) -> "AssistantMessage":
+        # Only the visitor's own turns are checked: an "assistant" turn is our earlier
+        # reply echoed back, and failing the whole chat over it would help nobody.
+        if self.role == "user" and (
+            _MARKUP_RE.search(self.content) or _SCHEME_RE.search(self.content)
+        ):
+            raise ValueError("message must not contain markup or script links")
+        return self
+
+
+class AssistantRequest(BaseModel):
+    locale: AssistantLocale = "ro"
+    messages: List[AssistantMessage] = Field(
+        min_length=1, max_length=ASSISTANT_MAX_INCOMING
+    )
+
+    @model_validator(mode="after")
+    def _last_from_user_and_trim(self) -> "AssistantRequest":
+        if self.messages[-1].role != "user":
+            raise ValueError("the last message must be from the user")
+        self.messages = self.messages[-ASSISTANT_HISTORY:]
+        return self
+
+
+class AssistantReply(BaseModel):
+    reply: str
+    source: Literal["ai", "faq"]

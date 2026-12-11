@@ -26,9 +26,18 @@ MAX_BODY_BYTES = 1_000_000  # 1 MB
 MAX_UPLOAD_BODY_BYTES = 10_000_000  # 10 MB
 UPLOAD_PATH = "/api/admin/uploads"
 
+# The public chat endpoint takes at most a few short messages (schemas.AssistantRequest:
+# 1000 chars each, history trimmed to the last 10), so its ceiling is far tighter.
+MAX_ASSISTANT_BODY_BYTES = 64_000  # 64 KB
+ASSISTANT_PATH = "/api/assistant"
+
 
 def _body_limit_for(path: str) -> int:
-    return MAX_UPLOAD_BODY_BYTES if path.startswith(UPLOAD_PATH) else MAX_BODY_BYTES
+    if path.startswith(UPLOAD_PATH):
+        return MAX_UPLOAD_BODY_BYTES
+    if path.startswith(ASSISTANT_PATH):
+        return MAX_ASSISTANT_BODY_BYTES
+    return MAX_BODY_BYTES
 
 
 def _client_ip(request: Request) -> str:
@@ -63,7 +72,7 @@ limiter = Limiter(key_func=_client_ip, enabled=settings.rate_limit_enabled)
 limiter.enabled = settings.rate_limit_enabled
 
 from .db import create_db_and_tables  # noqa: E402
-from .routers import auth, contact, content, uploads  # noqa: E402
+from .routers import assistant, auth, contact, content, uploads  # noqa: E402
 from .seed import seed_database  # noqa: E402
 from .telegram.worker import run_worker  # noqa: E402
 from .crm.worker import run_worker as run_crm_worker  # noqa: E402
@@ -259,6 +268,7 @@ app.include_router(auth.router)
 app.include_router(content.router)
 app.include_router(contact.router)
 app.include_router(uploads.router)
+app.include_router(assistant.router)
 
 # Serve the uploaded partner logos. They live under DATA_DIR (a persistent volume), and
 # only ever hold raster images the upload endpoint has already vetted by magic bytes.

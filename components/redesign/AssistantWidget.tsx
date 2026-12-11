@@ -1,14 +1,20 @@
 "use client";
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useLoc } from "@/lib/i18n/content";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { useSiteContent } from "@/lib/siteContent";
 import { lockScroll, unlockScroll } from "@/lib/redesign/scrollLock";
-import { ASSISTANT_QA, CHROME, type AssistantPrices } from "@/lib/redesign/copy/chrome";
+import { ASSISTANT_SUGGESTIONS, CHROME } from "@/lib/redesign/copy/chrome";
 import { CloseIcon } from "@/components/redesign/icons";
+import { ApiError, askAssistant, type AssistantMessage } from "@/lib/api";
 
-const CONTACT_EMAIL = "office@tbs.md";
+/** Fallback when the admin content has no e-mail contact. */
+const OFFICE_EMAIL = "office@tbs.md";
 const SHEET_MQ = "(max-width: 720px)";
+/** The API keeps at most this many turns of context, each at most MAX_CHARS long. */
+const MAX_TURNS = 10;
+const MAX_CHARS = 1000;
 
 /** The glossy red orb (prototype `orb()`); gradient ids are made unique per instance. */
 function Orb() {
@@ -56,17 +62,85 @@ function Orb() {
   );
 }
 
-type Msg = { key: number; kind: "q" | "a"; i: number };
-
-/** First number in a price label ("de la 150€" → 150). */
-const euros = (s: string | undefined) => {
-  const m = s ? /(\d[\d\s.]*)/.exec(s) : null;
-  const n = m ? Number(m[1].replace(/[\s.]/g, "")) : NaN;
-  return Number.isFinite(n) && n > 0 ? n : undefined;
-};
+/** A chat line. `error` lines are shown to the visitor but never sent back to the API. */
+type Turn = { key: number; kind: "user" | "assistant"; text: string };
+type Msg =
+  | (Turn & { kind: "user" })
+  | (Turn & { kind: "assistant" })
+  | { key: number; kind: "error"; reason: "rate" | "failed" };
 
 /**
- * "Asistent TBS" (prototype site.js `assistant`): a floating button + panel with canned answers.
+ * The context sent with a question: the last MAX_TURNS user/assistant turns, starting with the
+ * visitor and without a question that never got an answer (a failed send followed by a retry).
+ */
+function chatHistory(msgs: Msg[]): AssistantMessage[] {
+  const turns = msgs.filter((m): m is Turn => m.kind !== "error");
+  const kept = turns.filter((m, i) => m.kind === "assistant" || i === turns.length - 1 || turns[i + 1].kind === "assistant");
+  const recent = kept.slice(-MAX_TURNS);
+  while (recent.length && recent[0].kind === "assistant") recent.shift();
+  return recent.map((m) => ({ role: m.kind, content: m.text.slice(0, MAX_CHARS) }));
+}
+
+/** http(s) links and e-mail addresses in a reply; everything else stays plain text. */
+const LINK_RE = /(https?:\/\/[^\s<>"']+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g;
+
+/**
+ * Renders a reply as text (React escapes it; line breaks are kept by `white-space: pre-wrap`).
+ * Only http(s) URLs and e-mail addresses become links, built here — never markup from the reply.
+ */
+function ReplyText({ text }: { text: string }) {
+  const out: ReactNode[] = [];
+  let last = 0;
+  for (const m of text.matchAll(LINK_RE)) {
+    let raw = m[0];
+    const trail = /[.,;:!?)\]]+$/.exec(raw)?.[0] ?? "";
+    raw = raw.slice(0, raw.length - trail.length);
+    const at = m.index ?? 0;
+    if (!raw) continue;
+    out.push(text.slice(last, at));
+    const isUrl = /^https?:\/\//i.test(raw);
+    out.push(
+      isUrl ? (
+        <a key={at} href={raw} target="_blank" rel="noopener noreferrer">
+          {raw}
+        </a>
+      ) : (
+        <a key={at} href={`mailto:${raw}`}>
+          {raw}
+        </a>
+      ),
+    );
+    last = at + raw.length;
+  }
+  out.push(text.slice(last));
+  return (
+    <>
+      {out.map((n, i) => (
+        <Fragment key={i}>{n}</Fragment>
+      ))}
+    </>
+  );
+}
+
+function SendIcon() {
+  return (
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <path
+        d="M10 16V4M5 9l5-5 5 5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+/**
+ * "Asistent TBS": a floating button + a small chat that answers the visitor's typed questions
+ * through `POST /api/assistant` (AI, or the server's FAQ fallback). The conversation lives in
+ * state only — kept while the page is open, gone on reload.
  * Desktop: a panel above the button. Phones (≤720px): a bottom sheet over a scrim, swipe-down to
  * dismiss, page scroll locked while open. It waits off-screen on the first screen of long pages
  * and, on touch layouts (<1024px), tucks into the gutter while scrolling and whenever it would
@@ -74,12 +148,18 @@ const euros = (s: string | undefined) => {
  */
 export function AssistantWidget() {
   const l = useLoc();
-  const { services } = useSiteContent();
+  const { locale } = useLanguage();
+  const { contacts } = useSiteContent();
+  const email = contacts.find((c) => c.type === "email")?.value.trim() || OFFICE_EMAIL;
 
   const [open, setOpen] = useState(false);
   const [waiting, setWaiting] = useState(true);
   const [tucked, setTucked] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([]);
+  const [draft, setDraft] = useState("");
+  const [sending, setSending] = useState(false);
+  /** The latest reply/error text, mirrored into a polite live region (user bubbles stay silent). */
+  const [announce, setAnnounce] = useState("");
 
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const fabRef = useRef<HTMLButtonElement | null>(null);
@@ -87,15 +167,11 @@ export function AssistantWidget() {
   const bodyRef = useRef<HTMLDivElement | null>(null);
   const lockedRef = useRef(false);
   const openRef = useRef(false);
+  const inputRef = useRef<HTMLTextAreaElement | null>(null);
   const msgKey = useRef(0);
-  const timers = useRef<number[]>([]);
-
-  const prices = useMemo<AssistantPrices>(() => {
-    const p = (id: string) => euros(services.find((s) => s.id === id)?.price.ro);
-    return { site: p("site"), automation: p("automation"), crm: p("crm"), mobile: p("mobile"), shop: p("shop") };
-  }, [services]);
-
-  const reduce = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const msgsRef = useRef<Msg[]>([]);
+  const sendingRef = useRef(false);
+  const mountedRef = useRef(true);
 
   const set = useCallback((next: boolean) => {
     if (next) setTucked(false);
@@ -113,24 +189,50 @@ export function AssistantWidget() {
     }
     if (panelRef.current) panelRef.current.style.transform = "";
     if (open) {
-      const t = window.setTimeout(
-        () => wrapRef.current?.querySelector<HTMLElement>(".assistant__q")?.focus({ preventScroll: true }),
-        60,
-      );
+      // Desktop: straight into the input. Phones: a chip or the close button, so the on-screen
+      // keyboard does not jump up over the sheet before the visitor chooses to type.
+      const t = window.setTimeout(() => {
+        const wrap = wrapRef.current;
+        const target = window.matchMedia(SHEET_MQ).matches
+          ? (wrap?.querySelector<HTMLElement>(".assistant__q") ?? wrap?.querySelector<HTMLElement>(".assistant__close"))
+          : inputRef.current;
+        target?.focus({ preventScroll: true });
+      }, 60);
       return () => window.clearTimeout(t);
     }
   }, [open]);
 
-  useEffect(
-    () => () => {
-      timers.current.forEach((t) => window.clearTimeout(t));
+  /* phones: keep the sheet above the on-screen keyboard (iOS ignores interactive-widget) */
+  useEffect(() => {
+    const vv = window.visualViewport;
+    const wrap = wrapRef.current;
+    if (!open || !vv || !wrap) return;
+    const fit = () => {
+      const kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+      wrap.style.setProperty("--assistant-kb", `${Math.round(kb)}px`);
+      wrap.style.setProperty("--assistant-vh", `${Math.round(vv.height)}px`);
+    };
+    fit();
+    vv.addEventListener("resize", fit);
+    vv.addEventListener("scroll", fit);
+    return () => {
+      vv.removeEventListener("resize", fit);
+      vv.removeEventListener("scroll", fit);
+      wrap.style.removeProperty("--assistant-kb");
+      wrap.style.removeProperty("--assistant-vh");
+    };
+  }, [open]);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
       if (lockedRef.current) {
         lockedRef.current = false;
         unlockScroll();
       }
-    },
-    [],
-  );
+    };
+  }, []);
 
   const closeAndFocus = useCallback(() => {
     set(false);
@@ -144,7 +246,9 @@ export function AssistantWidget() {
       if (e.key === "Escape") closeAndFocus();
     };
     const onClick = (e: MouseEvent) => {
-      if (!wrapRef.current?.contains(e.target as Node)) set(false);
+      // The path is fixed at dispatch: a suggestion chip has already left the DOM by now.
+      const wrap = wrapRef.current;
+      if (wrap && !e.composedPath().includes(wrap)) set(false);
     };
     document.addEventListener("keydown", onKey);
     document.addEventListener("click", onClick);
@@ -248,20 +352,74 @@ export function AssistantWidget() {
     if (s.dy > 70) closeAndFocus();
   };
 
-  /* keep the newest message in view */
+  /* keep the newest message (or the typing dots) in view */
   useEffect(() => {
+    msgsRef.current = msgs;
     const body = bodyRef.current;
     if (body) body.scrollTop = body.scrollHeight;
-  }, [msgs]);
+  }, [msgs, sending]);
 
-  const ask = (i: number) => {
-    setMsgs((m) => [...m, { key: ++msgKey.current, kind: "q", i }]);
-    const t = window.setTimeout(
-      () => setMsgs((m) => [...m, { key: ++msgKey.current, kind: "a", i }]),
-      reduce() ? 0 : 280,
-    );
-    timers.current.push(t);
+  const push = (m: Msg) => {
+    const next = [...msgsRef.current, m];
+    msgsRef.current = next;
+    setMsgs(next);
   };
+
+  /** Grow the textarea with its content, up to ~4 lines (CSS max-height), then scroll inside. */
+  const fitInput = () => {
+    const el = inputRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${el.scrollHeight}px`;
+  };
+
+  const send = async (raw: string) => {
+    const text = raw.trim().slice(0, MAX_CHARS);
+    if (!text || sendingRef.current) return;
+    sendingRef.current = true;
+    push({ key: ++msgKey.current, kind: "user", text });
+    setDraft("");
+    window.requestAnimationFrame(fitInput);
+    setSending(true);
+    let reply: Msg;
+    try {
+      const res = await askAssistant(locale, chatHistory(msgsRef.current));
+      const answer = typeof res?.reply === "string" ? res.reply.trim() : "";
+      reply = answer
+        ? { key: ++msgKey.current, kind: "assistant", text: answer }
+        : { key: ++msgKey.current, kind: "error", reason: "failed" };
+    } catch (err) {
+      const rate = err instanceof ApiError && err.status === 429;
+      reply = { key: ++msgKey.current, kind: "error", reason: rate ? "rate" : "failed" };
+    }
+    sendingRef.current = false;
+    if (!mountedRef.current) return;
+    push(reply);
+    setSending(false);
+    setAnnounce(
+      reply.kind === "assistant"
+        ? reply.text
+        : reply.kind === "error" && reply.reason === "rate"
+          ? l(CHROME.assistantRateLimited)
+          : `${l(CHROME.assistantFailed)} ${email}.`,
+    );
+  };
+
+  const onChip = (q: string) => {
+    void send(q);
+    // the chips leave with the first message: give focus a place to land
+    if (window.matchMedia(SHEET_MQ).matches) bodyRef.current?.focus({ preventScroll: true });
+    else inputRef.current?.focus({ preventScroll: true });
+  };
+
+  const onKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key !== "Enter" || e.shiftKey || e.nativeEvent.isComposing) return;
+    e.preventDefault();
+    void send(draft);
+  };
+
+  const started = msgs.some((m) => m.kind === "user");
+  const canSend = !sending && draft.trim().length > 0;
 
   const cls = `assistant${open ? " is-open" : ""}${waiting && !open ? " is-waiting" : ""}${
     tucked && !open ? " is-tucked" : ""
@@ -299,30 +457,78 @@ export function AssistantWidget() {
             <CloseIcon />
           </button>
         </div>
-        <div ref={bodyRef} className="assistant__body" aria-live="polite">
+        <div ref={bodyRef} className="assistant__body" tabIndex={-1}>
           <div className="assistant__msg">{l(CHROME.assistantHello)}</div>
-          {msgs.map((m) => {
-            const qa = ASSISTANT_QA[m.i];
-            return m.kind === "q" ? (
+          {msgs.map((m) =>
+            m.kind === "user" ? (
               <div key={m.key} className="assistant__msg assistant__msg--me">
-                {l(qa.q)}
+                {m.text}
+              </div>
+            ) : m.kind === "assistant" ? (
+              <div key={m.key} className="assistant__msg">
+                <ReplyText text={m.text} />
               </div>
             ) : (
-              <div key={m.key} className="assistant__msg">
-                {l(qa.a(prices))}
+              <div key={m.key} className="assistant__msg assistant__msg--error">
+                {m.reason === "rate" ? (
+                  l(CHROME.assistantRateLimited)
+                ) : (
+                  <>
+                    {l(CHROME.assistantFailed)} <a href={`mailto:${email}`}>{email}</a>.
+                  </>
+                )}
               </div>
-            );
-          })}
+            ),
+          )}
+          {sending && (
+            <div className="assistant__msg assistant__typing" role="status">
+              <span className="sr-only">{l(CHROME.assistantTyping)}</span>
+              <i aria-hidden="true" />
+              <i aria-hidden="true" />
+              <i aria-hidden="true" />
+            </div>
+          )}
         </div>
-        <div className="assistant__qs">
-          {ASSISTANT_QA.map((qa, i) => (
-            <button key={i} className="assistant__q" type="button" onClick={() => ask(i)}>
-              {l(qa.q)}
-            </button>
-          ))}
+        <div className="sr-only" aria-live="polite" aria-atomic="true">
+          {announce}
         </div>
+        {!started && (
+          <div className="assistant__qs" role="group" aria-label={l(CHROME.assistantSuggestions)}>
+            {ASSISTANT_SUGGESTIONS.map((q, i) => (
+              <button key={i} className="assistant__q" type="button" onClick={() => onChip(l(q))}>
+                {l(q)}
+              </button>
+            ))}
+          </div>
+        )}
+        <form
+          className="assistant__form"
+          onSubmit={(e) => {
+            e.preventDefault();
+            void send(draft);
+          }}
+        >
+          <textarea
+            ref={inputRef}
+            className="assistant__input"
+            rows={1}
+            maxLength={MAX_CHARS}
+            value={draft}
+            placeholder={l(CHROME.assistantInput)}
+            aria-label={l(CHROME.assistantInputLabel)}
+            enterKeyHint="send"
+            onChange={(e) => {
+              setDraft(e.target.value);
+              fitInput();
+            }}
+            onKeyDown={onKeyDown}
+          />
+          <button className="assistant__send" type="submit" aria-label={l(CHROME.assistantSend)} disabled={!canSend}>
+            <SendIcon />
+          </button>
+        </form>
         <div className="assistant__foot">
-          {l(CHROME.assistantFoot)} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+          {l(CHROME.assistantFoot)} <a href={`mailto:${email}`}>{email}</a>.
         </div>
       </div>
       <button

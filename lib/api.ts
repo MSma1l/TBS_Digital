@@ -98,6 +98,11 @@ export type LoginResponse = { access_token: string; token_type: string };
 export type AdminInfo = { username: string };
 export type UploadResponse = { url: string };
 
+/** One turn of the site assistant chat (`POST /api/assistant`). */
+export type AssistantMessage = { role: "user" | "assistant"; content: string };
+/** `source` says whether the AI answered or the server fell back to its FAQ. */
+export type AssistantReply = { reply: string; source: "ai" | "faq" };
+
 /**
  * Resolve a stored image reference to a URL the browser can load.
  *
@@ -237,6 +242,21 @@ export function uploadCapture(file: File, token: string): Promise<string> {
 /** POST /api/contact — public. Stores a contact-form submission. */
 export function submitContact(payload: ContactSubmission): Promise<void> {
   return request<void>("/api/contact", { method: "POST", body: payload });
+}
+
+/**
+ * POST /api/assistant — public. Sends the recent chat (last item is the visitor's
+ * question; at most 10 turns of ≤1000 chars, enforced by the API with a 422) and
+ * returns the assistant's plain-text reply. 429 when the visitor is rate limited.
+ */
+export function askAssistant(
+  locale: "ro" | "ru" | "en",
+  messages: AssistantMessage[],
+): Promise<AssistantReply> {
+  return request<AssistantReply>("/api/assistant", {
+    method: "POST",
+    body: { locale, messages },
+  });
 }
 
 /** POST /api/auth/login — public. Returns the bearer token on success. */

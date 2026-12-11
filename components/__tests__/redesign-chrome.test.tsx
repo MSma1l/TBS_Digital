@@ -5,9 +5,9 @@
  *      (on /ru every internal link keeps the /ru prefix; on Home section links are anchors);
  *   2. mobile menu: burger opens it, the page behind is inert + scroll-locked, Escape closes
  *      it and hands focus back to the burger;
- *   3. footer: real contacts (e-mail, formatted phone, address) and the legal links;
- *   4. assistant: canned answers, no prototype "demo" notes, a real mailto;
- *   5. scroll lock is reference-counted; reveal marks `.reveal` elements, also late ones.
+ *   3. footer: real contacts (e-mail, formatted phone, address) and the legal links
+ *      (the assistant chat has its own file: assistant-widget.test.tsx);
+ *   4. scroll lock is reference-counted; reveal marks `.reveal` elements, also late ones.
  */
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
@@ -20,7 +20,6 @@ vi.mock("next/navigation", () => ({
 
 import { SiteHeader } from "@/components/redesign/SiteHeader";
 import { SiteFooter } from "@/components/redesign/SiteFooter";
-import { AssistantWidget } from "@/components/redesign/AssistantWidget";
 import { RevealObserver } from "@/components/redesign/RevealObserver";
 import { ServiceIcon, ArrowIcon } from "@/components/redesign/icons";
 import { lockScroll, unlockScroll, __resetScrollLock } from "@/lib/redesign/scrollLock";
@@ -46,7 +45,12 @@ describe("SiteHeader", () => {
     expect(within(nav).getByRole("link", { name: /Brand & UI/ })).toHaveTextContent("—");
     // Home: section links are plain in-page anchors
     expect(within(nav).getByRole("link", { name: "Despre" })).toHaveAttribute("href", "#despre");
-    expect(screen.getAllByRole("link", { name: "Cere ofertă" })[0]).toHaveAttribute("href", "#oferta");
+    // "Cere ofertă" opens the quote dialog in place (redesign-quote-modal.test.tsx), no link
+    expect(screen.queryByRole("link", { name: "Cere ofertă" })).toBeNull();
+    expect(within(screen.getByRole("banner")).getByRole("button", { name: "Cere ofertă" })).toHaveAttribute(
+      "aria-haspopup",
+      "dialog",
+    );
   });
 
   it("keeps the /ru prefix on every internal link", () => {
@@ -55,7 +59,6 @@ describe("SiteHeader", () => {
     const nav = screen.getByRole("navigation", { name: "Navigare principală" });
     expect(within(nav).getByRole("link", { name: /E-commerce/ })).toHaveAttribute("href", "/ru/servicii/e-commerce");
     expect(within(nav).getByRole("link", { name: "Despre" })).toHaveAttribute("href", "/ru#despre");
-    expect(screen.getAllByRole("link", { name: "Cere ofertă" })[0]).toHaveAttribute("href", "/ru#oferta");
   });
 
   it("opens a dropdown on click and closes it with Escape", () => {
@@ -87,6 +90,7 @@ describe("SiteHeader", () => {
     // the sheet: services with prices, company links, the big CTA
     expect(within(menu).getByRole("link", { name: /Produs digital/ })).toHaveTextContent("de la 150€");
     expect(within(menu).getByRole("link", { name: "Lucrări" })).toHaveAttribute("href", "/portofoliu");
+    expect(within(menu).getByRole("button", { name: /Cere ofertă/ })).toHaveAttribute("aria-haspopup", "dialog");
     fireEvent.keyDown(document, { key: "Escape" });
     expect(menu).not.toHaveClass("is-open");
     expect(document.documentElement).not.toHaveClass("menu-open");
@@ -105,26 +109,6 @@ describe("SiteFooter", () => {
     expect(screen.getByRole("link", { name: "Confidențialitate" })).toHaveAttribute("href", "/confidentialitate");
     expect(screen.getByRole("link", { name: "Cookie-uri" })).toHaveAttribute("href", "/cookies");
     expect(screen.getByRole("link", { name: "Crowe Turcan Mikhailenko" })).toHaveAttribute("href", "#parteneri");
-  });
-});
-
-describe("AssistantWidget", () => {
-  it("answers a canned question and carries no prototype/demo note", () => {
-    vi.useFakeTimers();
-    render(<AssistantWidget />);
-    const fab = screen.getByRole("button", { name: "Deschide Asistent TBS" });
-    fireEvent.click(fab);
-    expect(fab).toHaveAttribute("aria-expanded", "true");
-    fireEvent.click(screen.getByRole("button", { name: "Ce înseamnă un MVP?" }));
-    act(() => {
-      vi.advanceTimersByTime(400);
-    });
-    expect(screen.getByText(/Prima versiune a produsului/)).toBeInTheDocument();
-    expect(screen.queryByText(/Prototip|demo/i)).toBeNull();
-    expect(screen.getByRole("link", { name: "office@tbs.md" })).toHaveAttribute("href", "mailto:office@tbs.md");
-    fireEvent.keyDown(document, { key: "Escape" });
-    expect(fab).toHaveAttribute("aria-expanded", "false");
-    vi.useRealTimers();
   });
 });
 
