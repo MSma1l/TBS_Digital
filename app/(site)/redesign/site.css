@@ -738,6 +738,7 @@ img.outlined, .browser__view img, .phone__screen img { outline: 1px solid var(--
 .footer__contact { display: grid; gap: 0; font-size: .9375rem; justify-items: start; }
 .footer__contact a, .footer__contact span { display: inline-flex; min-height: 44px; align-items: center; }
 .footer__contact span { min-height: 32px; }
+.footer__brand .footer__qr { gap: 16px; margin-top: 4px; } /* [app] admin QR codes (components/redesign/QrCodes.tsx) — drawn only when the admin set an image */
 .footer__col h2 { font: 600 .875rem/1.3 var(--f-text); letter-spacing: 0; color: var(--ink-2); margin-bottom: 10px; }
 .footer__col a { display: flex; align-items: center; min-height: 44px; padding-block: 6px; line-height: 1.3; font-size: .9375rem; transition: color var(--dur-1) ease; }
 @media (hover: hover) and (pointer: fine) { .footer__col a:hover { color: var(--ink-2); } }

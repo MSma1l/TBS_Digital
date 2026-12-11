@@ -26,7 +26,7 @@ section. Order (the **Cereri** tab is first and is the default on open):
 | Echipă | name, role, bio → /05 team cards | content API |
 | Proiecte | name, category, description, project link, App Store / Google Play links, a **full-page capture** of the site (upload, remove — [see below](#a-projects-full-page-capture)), the path of its **interactive demo** ([see below](#a-projects-interactive-demo)) and a gallery of screenshots (upload, reorder, remove) → the home page's Work cards, which show the **first** screenshot, split the category on "·" into chips (the "·" stays visible between them) and link out only when a project link is set; the Directions case card reads the same project; `/portofoliu`'s screen scrolls through the capture, or shows the first screenshot when there is none, and lets a visitor press through the demo where there is one | content API + `POST /api/admin/uploads` (screenshots) + `POST /api/admin/uploads/capture` (the capture) |
 | Parteneri | name, site URL, logo, site preview (both uploadable) → /06 partners strip **and** the footer partners row | content API + `POST /api/admin/uploads` |
-| Contact | type (email/phone/other), value → footer contact column | content API |
+| Contact | type (email/phone/other), value → footer contact column. Below it, **QR codes** ([see below](#qr-codes)) | content API + `POST /api/admin/uploads` (QR image) |
 
 Landing on **Cereri** means the agency immediately sees whether a new request came in.
 
@@ -129,6 +129,22 @@ screen, and anything that needs the real site (a form, a login, a search) asks t
   ([10](./10-backend.md#project-demos-demo-2026-10-06)). The site checks the manifest itself
   before it draws anything from it
   ([11](./11-security.md#the-interactive-demo-on-portofoliu-2026-10-06)).
+
+### QR codes
+
+The **Contact** tab has a second panel, **QR CODES**. Each code has a label (RO/RU/EN), a link
+(empty or a full `http(s)://` address; a bare path such as `/contact` is refused, because a phone
+cannot open it) and an image. You can **upload** the image (png/jpeg/webp) or press **„Generează
+din link”**. That builds the QR in the browser with the `qrcode` library, which loads only on
+click and so is not part of the public bundle. The PNG goes through the same upload endpoint, so
+the code is always stored as an `/api/uploads/…` path, never as a `data:` URL (the CSP allows
+images from the site only).
+
+On the public site a code appears **only when it has an image**. With no image, or no codes at
+all, there is no block, heading or empty box. It is shown by `components/redesign/QrCodes.tsx`
+in two places: the footer of the main site, and the contact sections of every `/intern` page.
+The "Deschide link" link appears only for a valid http(s) link. Backend: `qrCodes` on
+`SiteContent` ([10 — Backend](./10-backend.md)).
 
 ## Editing & validation
 

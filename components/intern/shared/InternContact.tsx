@@ -2,6 +2,7 @@
 
 import { useLoc } from "@/lib/i18n/content";
 import { useSiteContent } from "@/lib/siteContent";
+import { QrCodes } from "@/components/redesign/QrCodes";
 import { studioCopy } from "@/lib/intern/copy/studio";
 import { InternIcon, type InternIconName } from "./icons";
 import { formatPhone, telHref } from "./links";
@@ -31,7 +32,7 @@ export function socialHandle(url: string, at = false): string {
  * "Contactează-ne": the company's social profiles, phone, email and Telegram, ALL taken from
  * the live site content (`useSiteContent()`, edited in the admin). A network appears only once
  * its URL is set — never a placeholder or a dead link — so with no socials filled in the row
- * of profile cards is simply not drawn.
+ * of profile cards is simply not drawn. QR codes appear only when the admin set an image.
  */
 export default function InternContact({ id = "contact" }: { id?: string }) {
   const l = useLoc();
@@ -118,6 +119,9 @@ export default function InternContact({ id = "contact" }: { id?: string }) {
           )}
         </ul>
       )}
+
+      {/* QR codes appear only when the admin set an image — otherwise nothing is drawn. */}
+      <QrCodes className={styles.qr} />
     </section>
   );
 }

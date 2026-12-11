@@ -26,6 +26,7 @@ import {
   projects as defaultProjects,
   statPlaceholders,
   contacts as defaultContacts,
+  qrCodes as defaultQrCodes,
   team as defaultTeam,
   socials as defaultSocials,
   type ContactType,
@@ -65,6 +66,8 @@ export type TeamItem = {
 };
 export type SocialItem = { id: string; type: SocialNetwork; url: string };
 export type ContactItem = { id: string; type: ContactType; value: string };
+/** A QR code (see `QrCode` in lib/content.ts) — shown only once `image` is set. */
+export type QrCodeItem = { id: string; label: LocalizedText; url: string; image: string };
 export type PartnerItem = {
   id: string;
   name: string;
@@ -102,6 +105,8 @@ export type SiteData = {
   socials: SocialItem[];
   partners: PartnerItem[];
   contacts: ContactItem[];
+  /** QR codes added in the admin (contact tab); empty = no QR block anywhere. */
+  qrCodes: QrCodeItem[];
 };
 
 /** Baseline content — stats and team start blank (they are placeholders). */
@@ -113,6 +118,7 @@ export const defaultSiteData: SiteData = {
   socials: defaultSocials.map((s) => ({ ...s })),
   partners: defaultPartners.map((p) => ({ ...p })),
   contacts: defaultContacts.map((c) => ({ ...c })),
+  qrCodes: defaultQrCodes.map((q) => ({ ...q, label: { ...q.label } })),
 };
 
 export const SITE_DATA_KEY = "tbs_site_data";
@@ -159,6 +165,7 @@ export function mergeSiteData(overrides: Partial<SiteData> | null | undefined): 
     socials: overrides.socials ?? defaultSiteData.socials,
     partners: overrides.partners ?? defaultSiteData.partners,
     contacts: overrides.contacts ?? defaultSiteData.contacts,
+    qrCodes: overrides.qrCodes ?? defaultSiteData.qrCodes,
   };
 }
 

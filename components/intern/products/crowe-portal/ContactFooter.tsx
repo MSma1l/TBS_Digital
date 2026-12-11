@@ -8,6 +8,7 @@ import { useLoc } from "@/lib/i18n/content";
 import { INTERN_FOOTER_COPY as F } from "@/lib/intern/copy/crowe-portal";
 import { INTERN_PRODUCTS } from "@/lib/intern/products";
 import { useSiteContent } from "@/lib/siteContent";
+import { QrCodes } from "@/components/redesign/QrCodes";
 import { useLocalePath, useOfficeContacts } from "./links";
 import styles from "./ContactFooter.module.css";
 
@@ -16,7 +17,8 @@ import styles from "./ContactFooter.module.css";
  * each design), in the product's palette: `dark` (Crowe Portal, navy) or `green` (Imobiliar,
  * pale sage). Same data rules as the studio's InternContact: every social card / Telegram row
  * comes from the admin socials and is drawn only once its URL is set — the design's
- * "[Pagina firmei]" / "QR …" placeholders are never shown to visitors.
+ * "[Pagina firmei]" placeholders are never shown to visitors, and a QR code appears only
+ * when the admin set an image (QrCodes renders nothing otherwise).
  */
 type Props = { tone: "dark" | "green" };
 
@@ -122,6 +124,9 @@ export default function ContactFooter({ tone }: Props) {
               </li>
             ) : null}
           </ul>
+
+          {/* QR codes appear only when the admin set an image — otherwise nothing is drawn. */}
+          <QrCodes className={styles.qr} />
         </div>
       </section>
 

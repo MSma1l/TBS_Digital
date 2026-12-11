@@ -72,6 +72,7 @@ const sampleContent: SiteData = {
     },
   ],
   contacts: [{ id: "c1", type: "email", value: "a@b.com" }],
+  qrCodes: [],
   socials: [{ id: "so-telegram", type: "telegram", url: "" }],
 };
 

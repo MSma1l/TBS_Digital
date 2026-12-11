@@ -8,6 +8,7 @@ import { LOCALE_PREFIX } from "@/lib/i18n/locales";
 import { INTERN_PRODUCTS } from "@/lib/intern/products";
 import { INTERN_CONTACT_COPY as C } from "@/lib/intern/copy/ultimul-loc";
 import { useSiteContent } from "@/lib/siteContent";
+import { QrCodes } from "@/components/redesign/QrCodes";
 import styles from "./StudioContact.module.css";
 
 type Network = "linkedin" | "instagram" | "facebook";
@@ -34,7 +35,8 @@ export function formatPhone(value: string): string {
  * "Contactează-ne" + the Think & Build Studio footer that close the product landings.
  * Contacts come from the site content (`useSiteContent`): phone and e-mail are real links;
  * a social network, the Telegram row and the phone row appear only once the admin sets them —
- * never a placeholder, a QR box or an inert button on a public page.
+ * never a placeholder or an inert button on a public page. QR codes appear only when the
+ * admin set an image (QrCodes renders nothing otherwise).
  *
  * Colours/fonts are inherited from the landing through `--sc-*` custom properties; `rows`
  * picks the design's arrangement of the phone/e-mail/Telegram rows (stacked or a 3-up grid).
@@ -72,7 +74,7 @@ export default function StudioContact({
         </h2>
 
         {/* A network shows only once its URL is set in the admin — no "[Pagina firmei]"
-            placeholders or empty QR boxes on a public page (same rule as InternContact). */}
+            placeholders on a public page (same rule as InternContact). */}
         {networks.some(({ type }) => socialUrl(type)) && (
           <ul className={styles.socials}>
             {networks.map(({ type, name }) => {
@@ -121,6 +123,9 @@ export default function StudioContact({
             </li>
           )}
         </ul>
+
+        {/* QR codes appear only when the admin set an image — otherwise nothing is drawn. */}
+        <QrCodes className={styles.qr} />
       </section>
 
       <footer className={styles.footer}>

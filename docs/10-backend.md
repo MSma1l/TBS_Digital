@@ -77,6 +77,21 @@ as background tasks and can never fail the request:
   worker for ≈ 22 h ([17 — CRM](./17-crm.md)). Off when `CRM_LEADS_URL` / `CRM_LEADS_SECRET`
   are empty.
 
+## QR codes (`qrCodes`, 2026-12-11)
+
+- **Field and table.** `qrCodes: List[QrCode]` on `SiteContent`. Each code is
+  `{ id, label: {ro,ru,en}, url, image }`, with `url` and `image` as `LinkStr`. They are stored
+  in the `qr_codes` table (`QrCodeRow`), ordered by `position`.
+- **Existing databases.** `create_all` creates the table on the first boot after a deploy, so no
+  migration is needed. An old document without the key loads as `[]`.
+- **Saves from older admin pages.** A save without a `qrCodes` key (an admin tab loaded before
+  the deploy) does not wipe the codes, the same rule as `fullPage`. An explicit `[]` deletes
+  them all.
+- **Images.** The public component draws only site-relative `/…` images, because the CSP allows
+  images from the site only.
+
+The admin side is described in [09 — Admin](./09-admin.md#qr-codes).
+
 ## Project captures (`fullPage`, 2026-10-06)
 
 A project can carry one **whole-site capture**: a single tall WebP of its site, top to bottom,

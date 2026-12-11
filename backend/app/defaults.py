@@ -389,4 +389,5 @@ def default_content() -> SiteContent:
             Contact(id="c-address", type="other", value="A. Șușev 29"),
         ],
         socials=default_socials(),
+        qrCodes=[],  # none until the admin adds one (lib/content.ts ships none either)
     )

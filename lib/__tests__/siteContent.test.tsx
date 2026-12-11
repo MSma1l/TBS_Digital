@@ -57,19 +57,26 @@ describe("mergeSiteData", () => {
     expect(merged.contacts).toBe(defaultSiteData.contacts);
   });
 
-  it("produces a full SiteData shape with all five keys", () => {
+  it("produces a full SiteData shape with every list key", () => {
     const merged = mergeSiteData({});
     expect(Object.keys(merged).sort()).toEqual(
       [
         "contacts",
         "partners",
         "projects",
+        "qrCodes",
         "services",
         "socials",
         "stats",
         "team",
       ].sort(),
     );
+  });
+
+  it("defaults qrCodes to an empty list and keeps saved ones", () => {
+    expect(mergeSiteData({}).qrCodes).toEqual([]);
+    const qr = { id: "qr-1", label: { ro: "Telegram", ru: "", en: "" }, url: "https://t.me/x", image: "/api/uploads/a.png" };
+    expect(mergeSiteData({ qrCodes: [qr] }).qrCodes).toEqual([qr]);
   });
 });
 

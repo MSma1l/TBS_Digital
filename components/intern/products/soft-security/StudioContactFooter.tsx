@@ -8,6 +8,7 @@ import { LOCALE_PREFIX } from "@/lib/i18n/locales";
 import { INTERN_PRODUCTS } from "@/lib/intern/products";
 import { STUDIO_CONTACT_COPY as C } from "@/lib/intern/copy/soft-security";
 import { useSiteContent } from "@/lib/siteContent";
+import { QrCodes } from "@/components/redesign/QrCodes";
 import { socialIcons } from "@/components/ui/SocialIcons";
 import type { SocialNetwork } from "@/lib/content";
 import styles from "./StudioContactFooter.module.css";
@@ -90,7 +91,7 @@ export default function StudioContactFooter({ tone }: { tone: "mint" | "gold" })
         </h2>
 
         {/* A network shows only once its URL is set in the admin — no "[Pagina firmei]"
-            placeholders or empty QR boxes on a public page (same rule as InternContact). */}
+            placeholders on a public page (same rule as InternContact). */}
         {SOCIALS.some((s) => urlOf(s.type)) && (
           <ul className={styles.socials}>
             {SOCIALS.map((s) => {
@@ -125,6 +126,9 @@ export default function StudioContactFooter({ tone }: { tone: "mint" | "gold" })
               true,
             )}
         </div>
+
+        {/* QR codes appear only when the admin set an image — otherwise nothing is drawn. */}
+        <QrCodes className={styles.qr} />
       </section>
 
       <footer className={styles.footer}>

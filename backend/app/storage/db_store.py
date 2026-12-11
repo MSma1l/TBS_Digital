@@ -23,6 +23,7 @@ from ..models import (
     PartnerRow,
     ProjectImageRow,
     ProjectRow,
+    QrCodeRow,
     ServiceRow,
     SocialRow,
     StatRow,
@@ -37,6 +38,7 @@ from ..schemas import (
     LocalizedText,
     Partner,
     Project,
+    QrCode,
     Service,
     SiteContent,
     Social,
@@ -111,6 +113,9 @@ class DbStore(ContentStore):
             socials = session.exec(
                 select(SocialRow).order_by(SocialRow.position)
             ).all()
+            qr_codes = session.exec(
+                select(QrCodeRow).order_by(QrCodeRow.position)
+            ).all()
 
         images_by_project: dict = {}
         for row in image_rows:
@@ -182,6 +187,12 @@ class DbStore(ContentStore):
                 Social.model_construct(id=r.id, type=r.type, url=r.url)
                 for r in socials
             ],
+            qrCodes=[
+                QrCode.model_construct(
+                    id=r.id, label=_loc_from_db(r.label), url=r.url, image=r.image
+                )
+                for r in qr_codes
+            ],
         )
 
     def save_content(self, content: SiteContent) -> SiteContent:
@@ -194,6 +205,11 @@ class DbStore(ContentStore):
             self._sync_contacts(session, content.contacts)
             self._sync_partners(session, content.partners)
             self._sync_socials(session, content.socials)
+            # A document that does not name `qrCodes` at all — an admin page loaded before
+            # the field existed, saving after the deploy — leaves the QR codes as they are;
+            # an explicit [] still deletes them all (same rule as a project's `fullPage`).
+            if "qrCodes" in content.model_fields_set:
+                self._sync_qr_codes(session, content.qrCodes)
             session.commit()
         return self.get_content()
 
@@ -327,6 +343,19 @@ class DbStore(ContentStore):
         for pos, item in enumerate(items):
             row = existing.get(item.id) or SocialRow(id=item.id)
             row.type, row.url, row.position = item.type, item.url, pos
+            session.add(row)
+
+    @staticmethod
+    def _sync_qr_codes(session: Session, items: List[QrCode]) -> None:
+        keep = {i.id for i in items}
+        existing = {r.id: r for r in session.exec(select(QrCodeRow)).all()}
+        for row_id, row in existing.items():
+            if row_id not in keep:
+                session.delete(row)
+        for pos, item in enumerate(items):
+            row = existing.get(item.id) or QrCodeRow(id=item.id)
+            row.label = _loc_to_db(item.label)
+            row.url, row.image, row.position = item.url, item.image, pos
             session.add(row)
 
     # --- submissions -------------------------------------------------------------

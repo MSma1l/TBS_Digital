@@ -6,6 +6,7 @@ import { useSiteContent } from "@/lib/siteContent";
 import type { SocialNetwork } from "@/lib/content";
 import { CHROME, SERVICE_NAV, addressLine, formatPhone } from "@/lib/redesign/copy/chrome";
 import { ChromeLink } from "@/components/redesign/chrome/ChromeLink";
+import { QrCodes } from "@/components/redesign/QrCodes";
 
 const SOCIAL_NAME: Record<SocialNetwork, string> = {
   website: "Website",
@@ -20,7 +21,8 @@ const isWebUrl = (url: string) => /^https?:\/\/\S+$/i.test(url.trim());
 
 /**
  * The redesign's footer (prototype `.site-footer`), filled from the admin-editable site
- * content: e-mail, phone, address, socials and the business partners.
+ * content: e-mail, phone, address, socials, the business partners and the admin's QR codes
+ * (drawn only when the admin set an image — otherwise nothing, see QrCodes).
  */
 export function SiteFooter() {
   const l = useLoc();
@@ -65,6 +67,7 @@ export function SiteFooter() {
                 ))}
               </div>
             )}
+            <QrCodes className="footer__qr" />
           </div>
           <nav className="footer__col" aria-labelledby="ft-nav">
             <h2 id="ft-nav">{l(CHROME.footerNav)}</h2>

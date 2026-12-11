@@ -24,7 +24,16 @@ from app.db import (
     _insert_default_socials,
     create_db_and_tables,
 )
-from app.models import PartnerRow, ProjectRow, ServiceRow, SocialRow, TeamRow
+from app.models import (
+    PartnerRow,
+    ProjectRow,
+    QrCodeRow,
+    ServiceRow,
+    SocialRow,
+    TeamRow,
+)
+from app.schemas import QrCode, SiteContent
+from app.storage.db_store import DbStore
 
 LEGACY_PARTNERS_DDL = """
 CREATE TABLE partners (
@@ -411,3 +420,53 @@ def test_boot_adds_full_page_and_demo_and_backfills_the_shipped_ones_once(
     with Session(legacy_engine) as session:
         row = session.exec(select(ProjectRow).where(ProjectRow.id == "bizcheck")).one()
     assert (row.full_page, row.demo) == ("", "")
+
+
+# --- QR codes: a brand-new table on a database that is already live -------------------
+# Production has every other content table but no `qr_codes`. `create_all` (run by
+# `create_db_and_tables` on every boot) creates a missing table, and nothing has to be
+# seeded — we ship no QR codes — so the boot only has to create it and leave the rest be.
+
+
+def test_boot_creates_the_qr_codes_table_on_an_existing_database(
+    legacy_engine, monkeypatch
+):
+    with legacy_engine.begin() as conn:
+        conn.execute(text("DROP TABLE qr_codes"))
+    assert "qr_codes" not in inspect(legacy_engine).get_table_names()
+    monkeypatch.setattr("app.db.get_engine", lambda: legacy_engine)
+
+    create_db_and_tables()
+
+    assert "qr_codes" in inspect(legacy_engine).get_table_names()
+    columns = {c["name"] for c in inspect(legacy_engine).get_columns("qr_codes")}
+    assert {"id", "label", "url", "image", "position"} <= columns
+
+    store = DbStore(legacy_engine)
+    content = store.get_content()
+    assert content.qrCodes == []  # created empty, nothing invented
+    assert [s.id for s in content.services] == ["landing"]  # the rest is untouched
+
+    # The new table works straight away, and a second boot leaves its rows alone.
+    store.save_content(
+        SiteContent(
+            services=content.services,
+            qrCodes=[QrCode(id="qr-telegram", label="Telegram",
+                            url="https://t.me/tbsdigital", image="/api/uploads/a.png")],
+        )
+    )
+    create_db_and_tables()
+    with Session(legacy_engine) as session:
+        rows = session.exec(select(QrCodeRow)).all()
+    assert [(r.id, r.url, r.image) for r in rows] == [
+        ("qr-telegram", "https://t.me/tbsdigital", "/api/uploads/a.png")
+    ]
+    assert DbStore(legacy_engine).get_content().qrCodes[0].label.ro == "Telegram"
+
+
+def test_old_content_without_qr_codes_loads_as_an_empty_list():
+    """A content document saved before the field existed (the JSON store's content.json,
+    or any client that omits it) validates, with no QR codes."""
+    legacy_doc = {"stats": [], "services": [], "team": [], "projects": [],
+                  "partners": [], "contacts": [], "socials": []}
+    assert SiteContent.model_validate(legacy_doc).qrCodes == []

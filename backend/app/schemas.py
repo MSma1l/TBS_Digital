@@ -178,6 +178,23 @@ class Partner(BaseModel):
     preview: LinkStr = ""
 
 
+class QrCode(BaseModel):
+    """A QR code the admin adds (contact tab); the site draws it once ``image`` is set.
+
+    ``label`` names it in every language (e.g. "Telegram"); ``url`` is where the code
+    points; ``image`` is the picture itself — the path the image upload returns
+    (``/api/uploads/…``) or a bundled asset. All optional. ``url`` and ``image`` are
+    links, so they are validated, never escaped (see validators.LinkStr) — exactly like a
+    partner's ``logo``/``url``: a dangerous scheme, a protocol-relative ``//host`` or an
+    attribute breakout is a 422.
+    """
+
+    id: IdStr
+    label: LocalizedText = Field(default_factory=LocalizedText)
+    url: LinkStr = ""
+    image: LinkStr = ""
+
+
 class Contact(BaseModel):
     id: IdStr
     type: ContactType = "email"
@@ -200,6 +217,7 @@ class SiteContent(BaseModel):
     partners: List[Partner] = Field(default_factory=list, max_length=MAX_LIST_ITEMS)
     contacts: List[Contact] = Field(default_factory=list, max_length=MAX_LIST_ITEMS)
     socials: List[Social] = Field(default_factory=list, max_length=MAX_LIST_ITEMS)
+    qrCodes: List[QrCode] = Field(default_factory=list, max_length=MAX_LIST_ITEMS)
 
 
 def _consent_given(value: bool) -> bool:

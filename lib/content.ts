@@ -85,6 +85,12 @@ export type SocialNetwork = (typeof SOCIAL_NETWORKS)[number];
 export type Social = { id: string; type: SocialNetwork; url: string };
 
 export type ContactType = "email" | "phone" | "other";
+/**
+ * A QR code the admin adds (uploaded image, or generated in the admin from `url`). `label`
+ * names it ("Telegram", "Prezentare PDF"…); `url` is where the code points, also offered as a
+ * plain link next to it. Public pages render a code ONLY when `image` is set — never an empty box.
+ */
+export type QrCode = { id: string; label: LocalizedText; url: string; image: string };
 export type Contact = { id: string; type: ContactType; value: string };
 export type WorkPlaceholder = { id: string; grad: string };
 export type Deadline = { id: string; name: string; note: string };
@@ -442,6 +448,10 @@ export const footerServices: string[] = [
   "CRM & SaaS",
   "Automatizare & IA",
 ];
+
+/* ---------- QR codes ----------
+   None until the admin adds one: with an empty list no QR block is drawn anywhere. */
+export const qrCodes: QrCode[] = [];
 
 export const contacts: Contact[] = [
   { id: "c-email", type: "email", value: "office@tbs.md" },

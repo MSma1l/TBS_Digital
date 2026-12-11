@@ -771,6 +771,23 @@
   color: var(--red-text);
 }
 
+/* ---------- QR codes (Contact tab) ---------- */
+/* A QR is dark-on-white and must stay square to scan — preview it as-is, on white. */
+.qrPreview {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  padding: 4px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+/* "Generează din link" is a real <button> styled like the upload label next to it. */
+button.uploadBtn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
 /* ---------- project gallery (Proiecte tab) ---------- */
 .shotList {
   display: flex;

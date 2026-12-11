@@ -61,6 +61,11 @@ export const CHROME = {
   privacy: L("Confidențialitate", "Конфиденциальность", "Privacy"),
   cookies: L("Cookie-uri", "Файлы cookie", "Cookies"),
 
+  /* admin QR codes (components/redesign/QrCodes.tsx — main footer and /intern contact blocks) */
+  qrList: L("Coduri QR", "QR-коды", "QR codes"),
+  qrCode: L("Cod QR", "QR-код", "QR code"),
+  qrOpen: L("Deschide link", "Открыть ссылку", "Open link"),
+
   /* assistant */
   assistantName: L("Asistent TBS", "Ассистент TBS", "TBS Assistant"),
   assistantSub: L(

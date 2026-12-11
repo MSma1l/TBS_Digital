@@ -282,3 +282,9 @@
     font-size: 66px;
   }
 }
+
+/* admin QR codes (drawn only when the admin set an image) */
+.section .qr {
+  justify-content: center;
+  margin-top: 40px;
+}

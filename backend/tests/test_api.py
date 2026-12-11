@@ -25,6 +25,7 @@ EMPTY = {
     "partners": [],
     "contacts": [],
     "socials": [],
+    "qrCodes": [],
 }
 
 # Every optional link on a team member, so a test payload can spell out the full shape.
@@ -735,3 +736,119 @@ def test_legacy_plain_string_content_coerces_to_romanian(client):
     svc = client.get("/api/content").json()["services"][0]
     assert svc["name"] == {"ro": "Landing", "ru": "", "en": ""}
     client.put("/api/content", json=EMPTY, headers=_auth(client))
+
+
+# --- QR codes (admin contact tab) ---------------------------------------------
+
+
+def _qr(qr_id, *, url="", image="", label=None):
+    return {"id": qr_id, "label": label or {"ro": "", "ru": "", "en": ""},
+            "url": url, "image": image}
+
+
+def test_qr_codes_default_to_an_empty_list(client):
+    # A fresh, seeded database ships no QR codes — the site draws no QR block.
+    assert client.get("/api/content").json()["qrCodes"] == []
+
+
+def test_qr_codes_round_trip_in_order(client):
+    qr_codes = [
+        _qr("qr-telegram", url="https://t.me/tbsdigital",
+            image="/api/uploads/0123456789abcdef0123456789abcdef.png",
+            label={"ro": "Telegram", "ru": "Телеграм", "en": "Telegram"}),
+        _qr("qr-site", url="https://tbs.md", image="/qr/site.png",
+            label={"ro": "Site", "ru": "", "en": "Website"}),
+        _qr("qr-empty"),  # a slot the admin has not filled in yet
+    ]
+    r = client.put("/api/content", json={**EMPTY, "qrCodes": qr_codes},
+                   headers=_auth(client))
+    assert r.status_code == 200, r.text
+    assert r.json()["qrCodes"] == qr_codes
+    assert client.get("/api/content").json()["qrCodes"] == qr_codes
+
+    # Reordering + dropping one is a full replace, exactly like the other lists.
+    trimmed = [qr_codes[2], qr_codes[0]]
+    client.put("/api/content", json={**EMPTY, "qrCodes": trimmed}, headers=_auth(client))
+    assert client.get("/api/content").json()["qrCodes"] == trimmed
+    client.put("/api/content", json=EMPTY, headers=_auth(client))
+    assert client.get("/api/content").json()["qrCodes"] == []
+
+
+def test_a_save_that_does_not_name_qr_codes_keeps_them(client):
+    """An admin page loaded before `qrCodes` existed saves documents without the key; that
+    save must not silently wipe the QR codes a newer admin page added. An explicit []
+    still deletes them."""
+    qr = _qr("qr-telegram", url="https://t.me/tbsdigital", image="/api/uploads/a.png")
+    client.put("/api/content", json={**EMPTY, "qrCodes": [qr]}, headers=_auth(client))
+
+    legacy_doc = {k: v for k, v in EMPTY.items() if k != "qrCodes"}
+    assert client.put("/api/content", json=legacy_doc,
+                      headers=_auth(client)).status_code == 200
+    assert client.get("/api/content").json()["qrCodes"] == [qr]
+
+    client.put("/api/content", json=EMPTY, headers=_auth(client))
+    assert client.get("/api/content").json()["qrCodes"] == []
+
+
+def test_qr_label_is_treated_like_any_stored_text(client):
+    # Same rule as a service name: inert text, round-tripped byte-for-byte (the site
+    # renders it as text, never as HTML) — not escaped, not double-escaped.
+    qr = _qr("qr-x", label={"ro": "<script>alert(1)</script>", "ru": "", "en": ""})
+    r = client.put("/api/content", json={**EMPTY, "qrCodes": [qr]}, headers=_auth(client))
+    assert r.status_code == 200, r.text
+    back = client.get("/api/content").json()["qrCodes"]
+    client.put("/api/content", json=EMPTY, headers=_auth(client))
+    assert back == [qr]
+
+
+@pytest.mark.parametrize(
+    "bad_link",
+    [
+        "javascript:alert(1)",
+        "JaVaScRiPt:alert(1)",
+        "data:text/html;base64,PHNjcmlwdD4=",
+        "vbscript:msgbox(1)",
+        "tg://resolve?domain=tbs",  # http(s) only, like every other link
+        "//evil.example.com/x.png",  # protocol-relative
+        'https://ok.md/" onerror="alert(1)',  # attribute breakout
+    ],
+)
+@pytest.mark.parametrize("field", ["url", "image"])
+def test_unsafe_link_rejected_on_a_qr_code(client, field, bad_link):
+    r = client.put("/api/content", json={**EMPTY, "qrCodes": [_qr("qr-x", **{field: bad_link})]},
+                   headers=_auth(client))
+    assert r.status_code == 422
+    assert client.get("/api/content").json()["qrCodes"] == []  # nothing was written
+
+
+@pytest.mark.parametrize(
+    "bad_image",
+    [
+        "data:image/png;base64,iVBORw0KGgo=",  # inline image instead of an upload
+        "file:///etc/passwd",
+        "ftp://evil.example.com/qr.png",
+        "\\evil.example.com\\qr.png",
+        "/api/uploads/<svg onload=alert(1)>.png",
+    ],
+)
+def test_foreign_or_unsafe_qr_image_path_rejected(client, bad_image):
+    r = client.put("/api/content", json={**EMPTY, "qrCodes": [_qr("qr-x", image=bad_image)]},
+                   headers=_auth(client))
+    assert r.status_code == 422
+
+
+def test_hostile_qr_id_rejected(client):
+    r = client.put("/api/content", json={**EMPTY, "qrCodes": [_qr("../../etc/passwd")]},
+                   headers=_auth(client))
+    assert r.status_code == 422
+
+
+def test_qr_codes_list_cap_enforced(client):
+    payload = {**EMPTY, "qrCodes": [_qr(f"qr{i}") for i in range(201)]}
+    r = client.put("/api/content", json=payload, headers=_auth(client))
+    assert r.status_code == 422
+
+
+def test_qr_codes_put_requires_auth(client):
+    r = client.put("/api/content", json={**EMPTY, "qrCodes": [_qr("qr-x")]})
+    assert r.status_code in (401, 403)

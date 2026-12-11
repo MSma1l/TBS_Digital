@@ -163,6 +163,9 @@ const RULES = {
   teamPhoto: { label: "Fotografia", max: LIMITS.link, link: true },
   teamSocial: { label: "Link-ul", max: LIMITS.link, link: true },
   socialUrl: { label: "Link-ul", max: LIMITS.link, link: true },
+  qrLabel: { label: "Eticheta", max: LIMITS.short },
+  qrUrl: { label: "Link-ul codului QR", max: LIMITS.link, link: true },
+  qrImage: { label: "Imaginea QR", max: LIMITS.link, link: true },
 } satisfies Record<string, TextRules>;
 
 /** Validation rules for a contact value, which depend on its type. */
@@ -172,6 +175,16 @@ const contactRules = (type: ContactType): TextRules =>
     : type === "phone"
       ? { label: "Telefonul", max: LIMITS.phone, phone: true }
       : { label: "Valoarea", max: LIMITS.short };
+
+/**
+ * A QR code's link: the usual link rules, and absolute http(s) only — a code is scanned
+ * by a phone, so a site-relative `/…` path would point nowhere.
+ */
+const qrUrlError = (v: string): string | null =>
+  validateText(v, RULES.qrUrl) ??
+  (v.trim() && !/^https?:\/\//i.test(v.trim())
+    ? "Introdu un link complet (https://…)."
+    : null);
 
 /** Strip HTML/script and trim every free-text field before persisting. */
 function sanitizeDraft(d: SiteData): SiteData {
@@ -230,6 +243,13 @@ function sanitizeDraft(d: SiteData): SiteData {
       preview: sanitizeLink(p.preview),
     })),
     contacts: d.contacts.map((c) => ({ ...c, value: sanitizeText(c.value) })),
+    qrCodes: (d.qrCodes ?? []).map((q) => ({
+      ...q,
+      label: sanitizeLoc(q.label),
+      // Links are dropped rather than rewritten — see sanitizeLink.
+      url: sanitizeLink(q.url),
+      image: sanitizeLink(q.image),
+    })),
   };
 }
 
@@ -274,7 +294,13 @@ function draftHasErrors(d: SiteData): boolean {
         !!validateText(p.logo, RULES.partnerLogo) ||
         !!validateText(p.preview, RULES.partnerPreview),
     ) ||
-    d.contacts.some((c) => !!validateText(c.value, contactRules(c.type)))
+    d.contacts.some((c) => !!validateText(c.value, contactRules(c.type))) ||
+    (d.qrCodes ?? []).some(
+      (q) =>
+        locHasError(q.label, RULES.qrLabel) ||
+        !!qrUrlError(q.url) ||
+        !!validateText(q.image, RULES.qrImage),
+    )
   );
 }
 
@@ -874,6 +900,62 @@ export default function AdminPage() {
     }));
   const removeContact = (i: number) =>
     setDraft((d) => ({ ...d, contacts: d.contacts.filter((_, idx) => idx !== i) }));
+
+  // ---- QR codes (url/image are plain, label is localized) -------------------
+  const setQr = (i: number, field: "url" | "image", val: string) =>
+    setDraft((d) => ({
+      ...d,
+      qrCodes: d.qrCodes.map((q, idx) => (idx === i ? { ...q, [field]: val } : q)),
+    }));
+  const setQrLabel = (i: number, locale: Locale, val: string) =>
+    setDraft((d) => ({
+      ...d,
+      qrCodes: d.qrCodes.map((q, idx) =>
+        idx === i ? { ...q, label: { ...toLocalized(q.label), [locale]: val } } : q,
+      ),
+    }));
+  const addQr = () =>
+    setDraft((d) => ({
+      ...d,
+      qrCodes: [
+        ...d.qrCodes,
+        { id: genId("qr"), label: emptyLoc(), url: "", image: "" },
+      ],
+    }));
+  const removeQr = (i: number) =>
+    setDraft((d) => ({ ...d, qrCodes: d.qrCodes.filter((_, idx) => idx !== i) }));
+
+  /**
+   * Draw the QR for row `i`'s link in the browser and upload it as a PNG through the
+   * same path as a hand-picked image, so `image` always ends up an `/api/uploads/…`
+   * path (the CSP is `img-src 'self'` — no external QR service, no stored data: URL).
+   * `qrcode` is imported here, on click, so it never ships in the public bundle.
+   */
+  const generateQr = async (i: number, url: string) => {
+    const link = url.trim();
+    if (!link || qrUrlError(link)) {
+      setUploadError("Completează un link valid (http/https) înainte de generare.");
+      return;
+    }
+    let file: File;
+    try {
+      const QRCode = (await import("qrcode")).default;
+      const dataUrl = await QRCode.toDataURL(link, {
+        errorCorrectionLevel: "M",
+        margin: 2,
+        width: 512,
+        color: { dark: "#000000", light: "#ffffff" },
+      });
+      // Decode in place rather than `fetch(dataUrl)`: the CSP's connect-src may refuse data:.
+      const bin = atob(dataUrl.slice(dataUrl.indexOf(",") + 1));
+      const bytes = Uint8Array.from(bin, (ch) => ch.charCodeAt(0));
+      file = new File([bytes], "qr.png", { type: "image/png" });
+    } catch {
+      setUploadError("Codul QR nu a putut fi generat.");
+      return;
+    }
+    await uploadImage(`qr:${i}`, file, (path) => setQr(i, "image", path));
+  };
 
   const hasErrors = draftHasErrors(draft);
 
@@ -1923,6 +2005,115 @@ export default function AdminPage() {
             </div>
             <button type="button" onClick={addContact} className={`mono ${styles.addBtn}`}>
               + Adaugă contact
+            </button>
+          </section>
+        )}
+
+        {/* ---------- QR codes (contact tab, second panel) ---------- */}
+        {tab === "contact" && (
+          <section className={styles.panel}>
+            <h2 className={`mono ${styles.panelTitle}`}>QR CODES</h2>
+            <p className={styles.panelHint}>
+              Încarcă imaginea unui cod QR (PNG, JPG sau WebP) sau generează-l din
+              link. Un cod apare pe site doar dacă are imagine.
+            </p>
+            {uploadError && (
+              <p className={`mono ${styles.fieldError}`}>{uploadError}</p>
+            )}
+            <div className={styles.grid2}>
+              {draft.qrCodes.map((q, i) => (
+                <div key={q.id} className={styles.rowCard}>
+                  <div className={styles.rowHead}>
+                    <span className={`mono ${styles.rowTag}`}>QR {i + 1}</span>
+                    <button
+                      type="button"
+                      onClick={() => removeQr(i)}
+                      className={styles.removeBtn}
+                      aria-label="Șterge codul QR"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                  <LocalizedField
+                    label="Etichetă QR"
+                    value={q.label}
+                    onChange={(lc, v) => setQrLabel(i, lc, v)}
+                    rules={RULES.qrLabel}
+                    placeholder="ex. Telegram"
+                  />
+                  <label className={styles.field}>
+                    <span className={`mono ${styles.fieldLabel}`}>Link QR</span>
+                    <input
+                      value={q.url}
+                      onChange={(e) => setQr(i, "url", e.target.value)}
+                      placeholder="ex. https://t.me/tbsdigital"
+                      className={`mono ${styles.input}`}
+                    />
+                    <FieldError msg={qrUrlError(q.url)} />
+                  </label>
+
+                  <div className={styles.field}>
+                    <span className={`mono ${styles.fieldLabel}`}>Imagine QR</span>
+                    <div className={styles.logoRow}>
+                      {q.image ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={mediaUrl(q.image)}
+                          alt={toLocalized(q.label).ro || "Cod QR"}
+                          className={styles.qrPreview}
+                        />
+                      ) : (
+                        <span className={`mono ${styles.logoEmpty}`}>
+                          Fără imagine — nu apare pe site
+                        </span>
+                      )}
+                      <div className={styles.logoActions}>
+                        <label className={`mono ${styles.uploadBtn}`}>
+                          {uploadingKey === `qr:${i}`
+                            ? "Se încarcă…"
+                            : "Încarcă imagine"}
+                          <input
+                            type="file"
+                            accept="image/png,image/jpeg,image/webp"
+                            disabled={uploadingKey !== null}
+                            aria-label="Încarcă imaginea QR"
+                            onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              e.target.value = "";
+                              if (file)
+                                void uploadImage(`qr:${i}`, file, (url) =>
+                                  setQr(i, "image", url),
+                                );
+                            }}
+                            className={styles.fileInput}
+                          />
+                        </label>
+                        <button
+                          type="button"
+                          onClick={() => void generateQr(i, q.url)}
+                          disabled={uploadingKey !== null || !q.url.trim()}
+                          className={`mono ${styles.uploadBtn}`}
+                        >
+                          Generează din link
+                        </button>
+                        {q.image && (
+                          <button
+                            type="button"
+                            onClick={() => setQr(i, "image", "")}
+                            className={`mono ${styles.linkBtn}`}
+                          >
+                            Elimină imaginea
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                    <FieldError msg={validateText(q.image, RULES.qrImage)} />
+                  </div>
+                </div>
+              ))}
+            </div>
+            <button type="button" onClick={addQr} className={`mono ${styles.addBtn}`}>
+              + Adaugă QR
             </button>
           </section>
         )}

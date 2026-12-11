@@ -1,9 +1,9 @@
 """
 SQLModel table definitions — the relational schema behind the DB store.
 
-Each editable content list (services, stats, team, partners, contacts) is its own
-table with a `position` column so the assembled `SiteContent` preserves the admin's
-ordering. Contact-form submissions and admin users get their own tables too. These
+Each editable content list (services, stats, team, partners, contacts, socials, QR
+codes) is its own table with a `position` column so the assembled `SiteContent`
+preserves the admin's ordering. Contact-form submissions and admin users get their own tables too. These
 tables are an implementation detail of `storage/db_store.py`; the API contract lives
 in `schemas.py` and never exposes these rows directly.
 """
@@ -70,6 +70,22 @@ class SocialRow(SQLModel, table=True):
     id: str = Field(primary_key=True)
     type: str = "website"
     url: str = ""
+    position: int = 0
+
+
+class QrCodeRow(SQLModel, table=True):
+    """A QR code from the admin's contact tab: a localized label, a target link and the
+    QR image's path. ``label`` holds the JSON ``{"ro","ru","en"}`` like every localized
+    column. A table added after launch — ``create_all`` creates it on the first boot of
+    an existing database, and it starts empty (we ship no QR codes).
+    """
+
+    __tablename__ = "qr_codes"
+
+    id: str = Field(primary_key=True)
+    label: str = ""
+    url: str = ""
+    image: str = ""  # an uploaded /api/uploads/… path or a bundled asset path
     position: int = 0
 
 

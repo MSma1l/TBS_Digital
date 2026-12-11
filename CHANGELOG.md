@@ -16,6 +16,28 @@ commit that makes the change. Nothing ships undocumented.
 
 ---
 
+## 2026-12-11 — Added: coduri QR editabile din admin
+
+- **Added — coduri QR administrabile.** Tab-ul **Contact** din `/admin-tbs-digital` are acum
+  panoul „QR CODES”. Fiecare cod are etichetă RO/RU/EN, link și imagine. Imaginea se poate
+  încărca sau genera din link („Generează din link”, cu biblioteca `qrcode`, încărcată doar la
+  click). Imaginea generată se încarcă prin endpoint-ul de upload existent, deci nu se
+  salvează niciodată un URL `data:`.
+  Pe site, un cod apare **doar dacă are imagine**: în footer-ul site-ului principal și în
+  secțiunile de contact ale tuturor paginilor `/intern`. Fără date nu apare nimic.
+  Fișiere:
+  - date: `lib/content.ts`, `lib/siteContent.tsx`
+  - admin: `app/admin-tbs-digital/*`
+  - afișare: `components/redesign/QrCodes.tsx`, `components/redesign/SiteFooter.tsx`,
+    contactele `/intern` (`shared/InternContact`, `ultimul-loc/StudioContact`,
+    `soft-security/StudioContactFooter`, `crowe-portal/ContactFooter`)
+  - copy: `lib/redesign/copy/chrome.ts`
+  - backend: `qrCodes` în `backend/app/schemas.py`, tabel nou și store-uri
+  - teste noi: admin, componente, backend
+  - dependințe: `qrcode` + `@types/qrcode`
+
+  Docs: [09](docs/09-admin.md#qr-codes), [10](docs/10-backend.md).
+
 ## 2026-12-10 — Fixed: 502 pe `/intern` în producție (antete prea mari)
 
 - **Fixed — nginx din producție răspundea 502** („upstream sent too big header”) pe toate

@@ -460,3 +460,9 @@ a.row:hover {
     white-space: normal;
   }
 }
+
+/* admin QR codes (drawn only when the admin set an image) */
+.contact .qr {
+  justify-content: center;
+  margin-top: 40px;
+}
