@@ -15,11 +15,13 @@ import uuid
 from datetime import datetime, timezone
 from typing import List
 
+from sqlalchemy import func
 from sqlalchemy.engine import Engine
 from sqlmodel import Session, select
 
 from ..models import (
     ContactRow,
+    FeedbackRow,
     PartnerRow,
     ProjectImageRow,
     ProjectRow,
@@ -35,6 +37,9 @@ from ..schemas import (
     Contact,
     ContactSubmission,
     ContactSubmissionIn,
+    FeedbackIn,
+    FeedbackItem,
+    FeedbackPage,
     LocalizedText,
     Partner,
     Project,
@@ -419,6 +424,57 @@ class DbStore(ContentStore):
         # is just a string that doesn't match any row.
         with Session(self.engine) as session:
             row = session.get(SubmissionRow, submission_id)
+            if row is None:
+                return False
+            session.delete(row)
+            session.commit()
+        return True
+
+    # --- feedback ----------------------------------------------------------------
+    def add_feedback(self, data: FeedbackIn) -> FeedbackItem:
+        record = FeedbackItem.model_construct(
+            id=uuid.uuid4().hex,
+            created_at=datetime.now(timezone.utc).isoformat(),
+            **data.model_dump(),
+        )
+        with Session(self.engine) as session:
+            session.add(FeedbackRow(**record.model_dump()))
+            session.commit()
+        return record
+
+    def list_feedback(self, limit: int = 20, offset: int = 0) -> FeedbackPage:
+        with Session(self.engine) as session:
+            # Aggregated in SQL over the whole table; only the page itself is loaded.
+            count, average = session.exec(
+                select(func.count(FeedbackRow.id), func.avg(FeedbackRow.rating))
+            ).one()
+            rows = session.exec(
+                select(FeedbackRow)
+                # The id breaks ties, so a review never repeats or vanishes between pages.
+                .order_by(FeedbackRow.created_at.desc(), FeedbackRow.id.desc())
+                .offset(offset)
+                .limit(limit)
+            ).all()
+        return FeedbackPage.model_construct(
+            # AVG is NULL on an empty table, and a Decimal on Postgres.
+            average=None if average is None else round(float(average), 1),
+            count=count,
+            items=[
+                FeedbackItem.model_construct(
+                    id=r.id,
+                    rating=r.rating,
+                    comment=r.comment,
+                    name=r.name,
+                    created_at=r.created_at,
+                )
+                for r in rows
+            ],
+        )
+
+    def delete_feedback(self, feedback_id: str) -> bool:
+        # Same as delete_submission: the id is only ever a bound parameter.
+        with Session(self.engine) as session:
+            row = session.get(FeedbackRow, feedback_id)
             if row is None:
                 return False
             session.delete(row)

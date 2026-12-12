@@ -29,6 +29,9 @@ const PATHS: { path: string; changeFrequency: MetadataRoute.Sitemap[number]["cha
     changeFrequency: "monthly" as const,
     priority: 0.6,
   })),
+  // Standalone pages: public reviews, and the contacts people reach from a QR code or a message.
+  { path: "/feedback", changeFrequency: "daily", priority: 0.6 },
+  { path: "/contacts", changeFrequency: "monthly", priority: 0.6 },
   { path: "/confidentialitate", changeFrequency: "yearly", priority: 0.4 },
   { path: "/cookies", changeFrequency: "yearly", priority: 0.4 },
 ];

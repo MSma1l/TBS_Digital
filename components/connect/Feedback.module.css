@@ -1,0 +1,108 @@
+/* /feedback: title + steps on the left, the rating card on the right. Sizes are the mockup's. */
+.columns {
+  display: grid; grid-template-columns: minmax(0, 1fr) 560px; column-gap: 40px; align-items: start;
+  padding-top: 28px;
+}
+.intro { padding-top: 23px; }
+.title {
+  font-weight: 700; font-size: 61.5px; line-height: 63px; letter-spacing: -0.041em; color: var(--ink); text-wrap: initial;
+}
+.mark { color: var(--cn-red); }
+.steps { display: grid; gap: 14px; margin-top: 39px; }
+.steps li { display: flex; align-items: center; gap: 14px; font-size: 16px; line-height: 19px; }
+.stepN {
+  flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--panel); border: 1px solid var(--line); font: 700 15px/1 var(--f-display);
+}
+
+.card {
+  padding: 40px 40px 28px; border-radius: 28px; background: var(--panel); border: 1px solid var(--line);
+  box-shadow: var(--cn-card-shadow);
+}
+.cardTitle { font-weight: 700; font-size: 22px; line-height: 28px; letter-spacing: -0.011em; }
+.cardTitle + .cardText { margin-top: 4px; }
+.cardText { font-size: 15px; line-height: 22px; color: var(--ink-2); }
+
+.stars { display: flex; gap: 6px; width: max-content; margin-top: 15px; }
+.star { position: relative; display: grid; place-items: center; width: 50px; height: 50px; cursor: pointer; border-radius: 12px; }
+.star svg {
+  fill: transparent; stroke: var(--ink-3);
+  transition: fill var(--dur-1) ease, stroke var(--dur-1) ease, transform var(--dur-1) var(--ease-out);
+}
+.star[data-on] svg { fill: #ffbc2d; stroke: #b27e17; }
+.star:active svg { transform: scale(.92); }
+.star:has(:focus-visible) { outline: 2px solid var(--brand); outline-offset: 0; }
+.hint { margin-top: 14px; font-size: 15px; line-height: 18px; font-weight: 600; color: var(--ink-2); text-wrap: wrap; }
+.hint[data-chosen] { color: var(--ink); }
+.hintError { color: var(--cn-error); }
+
+.labelRow { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 28px; }
+.label { font: 700 18px/22px var(--f-display); letter-spacing: -0.011em; }
+.optional { margin-left: 1px; font: 400 14px/22px var(--f-text); letter-spacing: 0; color: var(--ink-2); }
+.counter { font-size: 13px; line-height: 18px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+.textarea, .input {
+  display: block; width: 100%; margin-top: 10px; padding: 12px 18px; border-radius: 16px;
+  background: var(--paper); border: 1.5px solid var(--line); color: var(--ink);
+  font-size: 16px; line-height: 24px;
+  transition: border-color var(--dur-1) ease, box-shadow var(--dur-1) ease;
+}
+.textarea { height: 155px; min-height: 104px; padding-block: 16px; resize: vertical; }
+.input { height: 52px; }
+.textarea::placeholder, .input::placeholder { color: var(--cn-placeholder); opacity: 1; }
+.textarea:focus, .input:focus {
+  outline: none; border-color: var(--ink); border-radius: 16px;
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--brand) 18%, transparent);
+}
+.textarea[aria-invalid], .input[aria-invalid] { border-color: var(--cn-error); }
+.error { margin-top: 8px; font-size: 14px; line-height: 18px; color: var(--cn-error); }
+.formError {
+  margin-top: 20px; padding: 12px 16px; border-radius: 14px; font-size: 14px; line-height: 20px;
+  color: var(--cn-error); background: color-mix(in oklab, var(--cn-error) 9%, transparent);
+}
+
+.submit {
+  display: flex; align-items: center; justify-content: center; gap: 10.5px;
+  width: 100%; min-height: 56px; margin-top: 28px; padding: 12px 20px; border-radius: 16px;
+  background: var(--btn-primary-bg); color: var(--btn-primary-fg);
+  font: 650 17px/20px var(--f-display); letter-spacing: .035em;
+  transition: opacity var(--dur-1) ease, transform var(--dur-1) var(--ease-out);
+}
+.submit svg { transition: transform var(--dur-2) var(--ease-out); }
+.submit:hover svg { transform: translateX(3px); }
+.submit:active { transform: scale(.99); }
+.submit[aria-disabled] { opacity: .65; cursor: progress; }
+.submit:focus-visible, .secondary:focus-visible { border-radius: 16px; }
+.note { margin-top: 14px; font-size: 13px; line-height: 18px; text-align: center; color: var(--ink-2); }
+
+.success {
+  display: grid; justify-items: center; align-content: center; gap: 14px;
+  min-height: 420px; padding-bottom: 40px; text-align: center;
+}
+.success:focus { outline: none; border-radius: 28px; }
+.successIcon { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--cn-badge); }
+.secondary {
+  min-height: 48px; margin-top: 10px; padding: 12px 22px; border: 1.5px solid var(--line-2); border-radius: 16px;
+  font-size: 15px; line-height: 20px; font-weight: 600; transition: border-color var(--dur-1) ease;
+}
+.secondary:hover { border-color: var(--ink); }
+
+@media (max-width: 1080px) {
+  .columns { grid-template-columns: minmax(0, 560px); row-gap: 56px; }
+}
+@media (max-width: 720px) {
+  .columns { padding-top: 80px; row-gap: 56px; }
+  .intro { padding-top: 0; }
+  .title { font-size: 41px; line-height: 42.5px; }
+  .card { padding: 24px; }
+  .success { min-height: 360px; }
+}
+@media (max-width: 355px) {
+  .card { padding-inline: 18px; }
+  .stars { gap: 0; }
+  .star { width: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .star svg, .submit, .submit svg { transition: none; }
+  .star:active svg, .submit:active, .submit:hover svg { transform: none; }
+}

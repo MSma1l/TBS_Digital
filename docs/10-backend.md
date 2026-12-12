@@ -20,6 +20,9 @@ reference only. Remaining production polish (Alembic, rate limiting, notificatio
 | `GET` | `/api/content` | public | Return the whole content document |
 | `PUT` | `/api/content` | admin | Replace it (the admin's Save) |
 | `POST` | `/api/contact` | public | Store a contact-form submission — requires `consent: true` ([11 — Security](./11-security.md#personal-data-consent-on-the-contact-form-2026-10-29)) |
+| `POST` | `/api/feedback` | public | Store a review (`rating` 1–5, optional `comment` and `name`); public at once ([19](./19-feedback-contacts.md)) |
+| `GET` | `/api/feedback?limit&offset` | public | Reviews newest first + average and count of all of them; `no-store`, polled by the page |
+| `DELETE` | `/api/admin/feedback/{id}` | admin | Remove a review |
 | `GET` | `/api/admin/submissions` | admin | List submissions (incl. `crm_status`) |
 | `POST` | `/api/admin/submissions/{id}/crm-resend` | admin | Re-queue a lead for the CRM and retry it now ([17 — CRM](./17-crm.md)) |
 | `POST` | `/api/admin/uploads` | admin | Store a picture (logo, photo, screenshot) → WebP, longest side ≤ 1600px |

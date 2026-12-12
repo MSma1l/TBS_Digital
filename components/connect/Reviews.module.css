@@ -1,0 +1,42 @@
+/* The live reviews under the mockup's first screen, in the same cards-on-paper language. */
+.section { margin-top: 104px; }
+.head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 24px; }
+.title { font-weight: 700; font-size: 28px; line-height: 34px; letter-spacing: -0.02em; }
+.live {
+  display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px;
+  background: var(--cn-track); color: var(--ink-2); font-size: 13px; line-height: 16px; font-weight: 500;
+}
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cn-red); animation: pulse 2.4s ease-in-out infinite; }
+.summary { display: flex; align-items: center; gap: 10px; margin-left: auto; font-size: 15px; line-height: 20px; color: var(--ink-2); }
+.summary strong { font: 700 22px/28px var(--f-display); letter-spacing: -0.011em; color: var(--ink); }
+
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.card {
+  display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: 24px; border-radius: 24px;
+  background: var(--panel); border: 1px solid var(--line);
+}
+.comment { font-size: 16px; line-height: 24px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.by { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: auto; font-size: 14px; line-height: 20px; color: var(--ink-2); }
+.name { min-width: 0; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.by time { flex: none; font-size: 13px; }
+.fresh { animation: arrive 480ms var(--ease-out); }
+
+.line { padding: 28px 24px; border: 1px solid var(--line); border-radius: 24px; background: var(--panel); color: var(--ink-2); font-size: 16px; line-height: 24px; }
+.more {
+  display: block; min-height: 48px; margin: 24px auto 0; padding: 12px 24px; border: 1px solid var(--line-2); border-radius: 16px;
+  background: var(--panel); font-size: 15px; line-height: 20px; font-weight: 600; transition: border-color var(--dur-1) ease;
+}
+.more:hover { border-color: var(--ink); }
+.more:focus-visible { border-radius: 16px; }
+.more[aria-busy] { opacity: .6; cursor: progress; }
+
+@keyframes arrive { from { opacity: 0; transform: translateY(-14px); } }
+@keyframes pulse { 50% { opacity: .35; } }
+
+@media (max-width: 960px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+  .section { margin-top: 88px; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .summary { width: 100%; margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .fresh, .dot { animation: none; } }

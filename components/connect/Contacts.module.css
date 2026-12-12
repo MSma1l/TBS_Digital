@@ -1,0 +1,90 @@
+/* /contacts. Sizes are the mockup's. */
+.title {
+  padding-top: 28px; font-weight: 700; font-size: 68px; line-height: 70px; letter-spacing: -0.0295em; text-wrap: initial;
+}
+.mark { color: var(--cn-red); }
+
+/* A dark island in both themes, so its text is fixed light, not the theme's ink. */
+.email {
+  display: flex; align-items: center; gap: 24px; margin-top: 47px; padding: 48px; border-radius: 28px;
+  background: var(--band-ink); color: #f4f3ef;
+}
+:root[data-theme="dark"] .email { box-shadow: inset 0 0 0 1px var(--line); }
+.emailIcon { flex: none; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 22px; background: #3970ff; color: #fff; }
+.emailText { flex: 1 1 0; min-width: 0; }
+.emailLabel { font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #b2bee6; }
+.address {
+  display: inline-block; max-width: 100%; margin-top: 8px; overflow-wrap: anywhere;
+  font: 600 41px/46px var(--f-display); letter-spacing: -0.032em;
+}
+.address:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.write {
+  flex: none; display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 12px 26px; border-radius: 16px;
+  background: #fff; color: #111318; font: 650 17px/20px var(--f-display); letter-spacing: .035em;
+}
+.write svg { transition: transform var(--dur-2) var(--ease-out); }
+.write:hover svg { transform: translateX(3px); }
+.write:focus-visible { border-radius: 16px; }
+
+.socials { margin-top: 56px; }
+.heading { font-weight: 700; font-size: 28px; line-height: 34px; letter-spacing: -0.02em; }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 21px; }
+.grid li { display: grid; }
+.network {
+  position: relative; display: flex; flex-direction: column; min-width: 0; padding: 24px; border-radius: 24px;
+  background: var(--panel); border: 1px solid var(--line);
+}
+.badge {
+  display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--cn-badge);
+  font: 700 18px/1 var(--f-display); letter-spacing: -0.01em;
+}
+.round {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--line); transition: background-color var(--dur-2) ease, color var(--dur-2) ease, border-color var(--dur-2) ease;
+}
+.out { position: absolute; top: 24px; right: 24px; }
+.name { margin-top: 22px; font: 700 21px/26px var(--f-display); letter-spacing: -0.012em; overflow-wrap: anywhere; }
+.name + .text { margin-top: 3.5px; }
+.text { font-size: 15px; line-height: 18px; color: var(--ink-2); text-wrap: wrap; }
+
+.cta {
+  display: flex; align-items: center; gap: 21px; margin-top: 48px; padding: 25px 28px; border-radius: 28px;
+  background: var(--panel); border: 1px solid var(--line);
+}
+.ctaText { flex: 1 1 auto; min-width: 0; display: grid; gap: 3px; }
+.ctaTitle { font: 700 20px/24px var(--f-display); letter-spacing: -0.008em; }
+.ctaRound { width: 44px; height: 44px; }
+
+.network, .cta { transition: border-color var(--dur-2) ease, box-shadow var(--dur-2) ease, transform var(--dur-2) var(--ease-out); }
+.network:focus-visible { border-radius: 24px; }
+.cta:focus-visible { border-radius: 28px; }
+@media (hover: hover) {
+  .network:hover, .cta:hover { border-color: var(--line-2); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .network:hover .round, .cta:hover .round { background: var(--btn-primary-bg); border-color: var(--btn-primary-bg); color: var(--btn-primary-fg); }
+}
+
+@media (max-width: 960px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .title { font-size: 54px; line-height: 56px; }
+  .address { font-size: 30px; line-height: 36px; }
+}
+@media (max-width: 720px) {
+  .title { padding-top: 58px; font-size: 40.5px; line-height: 42.5px; letter-spacing: -0.031em; }
+  .email { flex-wrap: wrap; gap: 28px 24px; margin-top: 44px; padding: 28px; }
+  .address { margin-top: 5.5px; font-size: 24.7px; line-height: 30px; }
+  .write { gap: 10.5px; }
+  .network { padding: 16px; }
+  .out { top: 16px; right: 16px; }
+  .cta { flex-direction: column; align-items: flex-start; gap: 13px; padding: 20px; }
+  .ctaRound { margin-top: 3px; }
+}
+@media (max-width: 355px) {
+  .email { gap: 24px 16px; padding: 22px; }
+  .emailIcon { width: 60px; height: 60px; }
+  .name { font-size: 18px; line-height: 24px; }
+  .out { width: 34px; height: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .network, .cta, .write svg, .round { transition: none; }
+  .network:hover, .cta:hover, .write:hover svg { transform: none; }
+}

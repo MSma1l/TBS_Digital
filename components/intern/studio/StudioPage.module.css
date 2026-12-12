@@ -33,17 +33,14 @@
 }
 
 .logo {
-  display: grid;
-  place-items: center;
+  /* This page is always light: BrandMark's colours must not follow the visitor's theme. */
+  --ink: #16161a;
+  --paper: #fff;
+  display: block;
   flex: none;
-  width: 46px;
+  width: auto;
   height: 46px;
-  border-radius: 11px;
-  background: #16161a;
-  color: #fff;
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: -0.06em;
+  aspect-ratio: 288.3 / 215.4;
 }
 
 .brandName {
@@ -444,13 +441,11 @@
     gap: 10px;
   }
   .brand {
-    gap: 8px;
+    gap: 6px;
   }
   .logo {
-    width: 26px;
-    height: 26px;
-    border-radius: 7px;
-    font-size: 11px;
+    /* As wide as the old square badge: the name next to it must not reach the language pill. */
+    height: 21px;
   }
   .brandName {
     font-size: 14.5px;

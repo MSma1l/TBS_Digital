@@ -16,6 +16,27 @@ commit that makes the change. Nothing ships undocumented.
 
 ---
 
+## 2026-12-13 — Added: paginile /feedback și /contacts, logoul studioului în vector
+
+- **Added — `/feedback`**, după macheta primită: notă de la 1 la 5 stele, comentariu și nume
+  opționale. Recenziile apar public imediat, iar paginile deschise se actualizează singure (la 5
+  secunde), cu media și numărul total.
+  Fișiere: `app/(connect)/*`, `components/connect/*`, `lib/connect/*`, `lib/api.ts`, `app/sitemap.ts`.
+- **Added — `/contacts`**: emailul și rețelele sociale din admin. O rețea fără link nu apare.
+- **Added — API pentru recenzii**: `POST` și `GET /api/feedback`, `DELETE /api/admin/feedback/{id}`,
+  tabel nou `feedback` (se creează singur la pornire).
+  Fișiere: `backend/app/routers/feedback.py`, `backend/app/{main,models,schemas}.py`, `backend/app/storage/*`.
+- **Added — tab-ul „Feedback” în admin**: lista recenziilor, media, ștergere.
+- **Added — TikTok, YouTube, WhatsApp și Viber** în lista de rețele (admin, footer, API).
+- **Changed — logoul „TBS.” e înlocuit cu logoul studioului**, redesenat în vector, fără fundal:
+  header, footer, paginile noi, `/intern` și favicon. Culorile urmează tema. Fișiere separate în
+  `public/brand/`. Componentă: `components/redesign/BrandLogo.tsx`.
+- **Security** — limite pentru recenzii: 5 pe minut și 30 pe zi per IP, 16 KB pe cerere; IP-ul nu se
+  salvează. CORS permite acum și `DELETE` (ștergerea din admin nu mergea în dezvoltare locală).
+- **Teste:** `connect-feedback`, `connect-contacts`, `admin-feedback`, `backend/tests/test_feedback.py`.
+- Docs: [19](docs/19-feedback-contacts.md), [09](docs/09-admin.md), [10](docs/10-backend.md),
+  [11](docs/11-security.md).
+
 ## 2026-12-12 — Changed: formular „Cere ofertă” în modal, asistent cu chat real
 
 - **Removed — întrebarea „Ce vrei să verifici întâi?”** din calculatorul de pe Acasă, cu

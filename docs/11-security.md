@@ -141,6 +141,13 @@ payload like `'; DROP TABLE users;--` is stored as literal text and cannot affec
 A middleware in `backend/app/main.py` rejects request bodies larger than **1 MB** with HTTP
 413 before they are parsed — **10 MB** under `/api/admin/uploads`, where the body is an
 image (see above).
+`/api/feedback` gets **16 KB**.
+
+### Public reviews (`/feedback`, 2026-12-13)
+Reviews are published **without moderation**, so the endpoint is bounded instead: strict integer
+rating 1–5, comment ≤ 500, name ≤ 80, 5 posts per minute and 30 per day per IP (the IP is only
+the rate-limit key, never stored). Text is stored as typed and rendered by React as plain text,
+links included — nothing in a review is clickable. Removal is admin-only. See [19](./19-feedback-contacts.md).
 
 ## The HTML CSP (2026-09-16)
 

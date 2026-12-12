@@ -94,6 +94,22 @@ export type ContactSubmissionRecord = Omit<ContactSubmission, "consent"> & {
   crm_status?: CrmStatus;
 };
 
+/** One public review from /feedback, exactly as the API stores it (backend `FeedbackItem`). */
+export type FeedbackItem = {
+  id: string;
+  /** Whole stars, 1–5. */
+  rating: number;
+  /** "" when the visitor left only a rating. */
+  comment: string;
+  /** "" when the visitor did not sign it. */
+  name: string;
+  /** ISO 8601 timestamp (UTC). */
+  created_at: string;
+};
+/** A page of reviews, newest first. `average` and `count` cover ALL reviews, not the page. */
+export type FeedbackPage = { average: number | null; count: number; items: FeedbackItem[] };
+export type FeedbackInput = { rating: number; comment?: string; name?: string };
+
 export type LoginResponse = { access_token: string; token_type: string };
 export type AdminInfo = { username: string };
 export type UploadResponse = { url: string };
@@ -242,6 +258,24 @@ export function uploadCapture(file: File, token: string): Promise<string> {
 /** POST /api/contact — public. Stores a contact-form submission. */
 export function submitContact(payload: ContactSubmission): Promise<void> {
   return request<void>("/api/contact", { method: "POST", body: payload });
+}
+
+/** POST /api/feedback — public. Stores a review and returns it; it is public right away. */
+export function submitFeedback(payload: FeedbackInput): Promise<FeedbackItem> {
+  return request<FeedbackItem>("/api/feedback", { method: "POST", body: payload });
+}
+
+/** GET /api/feedback — public. Reviews newest first (`limit` 1–50) + the overall average. */
+export function fetchFeedback(limit = 20, offset = 0): Promise<FeedbackPage> {
+  return request<FeedbackPage>(`/api/feedback?limit=${limit}&offset=${offset}`);
+}
+
+/** DELETE /api/admin/feedback/{id} — admin. Removes a review from the public page. */
+export function deleteFeedback(id: string, token: string): Promise<void> {
+  return request<void>(`/api/admin/feedback/${encodeURIComponent(id)}`, {
+    method: "DELETE",
+    token,
+  });
 }
 
 /**

@@ -3,7 +3,8 @@ SQLModel table definitions — the relational schema behind the DB store.
 
 Each editable content list (services, stats, team, partners, contacts, socials, QR
 codes) is its own table with a `position` column so the assembled `SiteContent`
-preserves the admin's ordering. Contact-form submissions and admin users get their own tables too. These
+preserves the admin's ordering. Contact-form submissions, public reviews and admin users
+get their own tables too. These
 tables are an implementation detail of `storage/db_store.py`; the API contract lives
 in `schemas.py` and never exposes these rows directly.
 """
@@ -170,6 +171,22 @@ class SubmissionRow(SQLModel, table=True):
     crm_attempts: int = 0
     crm_next_attempt_at: int = 0  # unix seconds; also the claim lease while in flight
     crm_last_error: str = ""  # <= 300 chars, never contains the secret
+
+
+class FeedbackRow(SQLModel, table=True):
+    """A public review from the /feedback page. No IP or other visitor data is kept.
+
+    A table added after launch — ``create_all`` creates it on the first boot of an
+    existing database, and it starts empty.
+    """
+
+    __tablename__ = "feedback"
+
+    id: str = Field(primary_key=True)
+    rating: int
+    comment: str = ""
+    name: str = ""
+    created_at: str = Field(default="", index=True)  # ISO 8601 timestamp
 
 
 class TelegramTopic(SQLModel, table=True):

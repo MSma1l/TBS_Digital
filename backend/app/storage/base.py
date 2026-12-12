@@ -8,7 +8,14 @@ schemas and auth all depend only on this interface — swapping `JSONFileStore` 
 
 from abc import ABC, abstractmethod
 
-from ..schemas import ContactSubmission, ContactSubmissionIn, SiteContent
+from ..schemas import (
+    ContactSubmission,
+    ContactSubmissionIn,
+    FeedbackIn,
+    FeedbackItem,
+    FeedbackPage,
+    SiteContent,
+)
 
 
 class ContentStore(ABC):
@@ -48,3 +55,15 @@ class ContentStore(ABC):
         Returns ``True`` if a row was deleted, ``False`` if no submission with that
         id exists (the router turns that into a 404 rather than a silent no-op).
         """
+
+    @abstractmethod
+    def add_feedback(self, data: FeedbackIn) -> FeedbackItem:
+        """Persist a public review and return the stored record."""
+
+    @abstractmethod
+    def list_feedback(self, limit: int = 20, offset: int = 0) -> FeedbackPage:
+        """Return a page of reviews (newest first) with the average and count of all."""
+
+    @abstractmethod
+    def delete_feedback(self, feedback_id: str) -> bool:
+        """Delete a review by id. ``False`` if no review with that id exists."""

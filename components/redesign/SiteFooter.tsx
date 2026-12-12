@@ -6,6 +6,7 @@ import { useSiteContent } from "@/lib/siteContent";
 import type { SocialNetwork } from "@/lib/content";
 import { CHROME, SERVICE_NAV, addressLine, formatPhone } from "@/lib/redesign/copy/chrome";
 import { ChromeLink } from "@/components/redesign/chrome/ChromeLink";
+import { BrandLockup } from "@/components/redesign/BrandLogo";
 import { QrCodes } from "@/components/redesign/QrCodes";
 
 const SOCIAL_NAME: Record<SocialNetwork, string> = {
@@ -15,6 +16,10 @@ const SOCIAL_NAME: Record<SocialNetwork, string> = {
   facebook: "Facebook",
   github: "GitHub",
   telegram: "Telegram",
+  tiktok: "TikTok",
+  youtube: "YouTube",
+  whatsapp: "WhatsApp",
+  viber: "Viber",
 };
 
 const isWebUrl = (url: string) => /^https?:\/\/\S+$/i.test(url.trim());
@@ -41,7 +46,7 @@ export function SiteFooter() {
         <div className="footer__grid">
           <div className="footer__brand">
             <ChromeLink className="logo" href="/" aria-label={l(CHROME.logoLabel)}>
-              TBS<span className="logo__dot">.</span>
+              <BrandLockup className="logo__lockup" />
             </ChromeLink>
             {emails.length + phones.length + others.length + links.length > 0 && (
               <div className="footer__contact">

@@ -6,6 +6,7 @@ import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { useLoc } from "@/lib/i18n/content";
 import { INTERN_PRODUCTS } from "@/lib/intern/products";
 import { studioCopy } from "@/lib/intern/copy/studio";
+import { BrandMark } from "@/components/redesign/BrandLogo";
 import InternLangSelect from "@/components/intern/InternLangSelect";
 import InternContact from "@/components/intern/shared/InternContact";
 import InternFooter from "@/components/intern/shared/InternFooter";
@@ -50,9 +51,7 @@ export default function StudioPage() {
       <header className={styles.header}>
         <div className={styles.bar}>
           <Link href={href("/intern")} className={styles.brand} aria-label={l(c.header.home)}>
-            <span className={styles.logo} aria-hidden="true">
-              T&amp;B
-            </span>
+            <BrandMark className={styles.logo} />
             <span className={styles.brandName}>
               Think &amp; Build <span className={styles.brandStudio}>Studio</span>
             </span>

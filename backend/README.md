@@ -17,7 +17,7 @@ talk to.
 - **bcrypt** for password hashing, **PyJWT** for tokens
 - **pytest** + **httpx** for tests
 - Tables: `services`, `stats`, `team`, `projects` (+ `project_images`), `partners`,
-  `contacts`, `socials`, `submissions`, `users`, and the Telegram bot's `telegram_topics` and
+  `contacts`, `socials`, `submissions`, `feedback`, `users`, and the Telegram bot's `telegram_topics` and
   `telegram_settings`. `DbStore` (`app/storage/db_store.py`) assembles the content ones into the
   `SiteContent` document.
 
@@ -70,6 +70,9 @@ Run the tests with `pytest` (they use an isolated temp SQLite DB, so they don't 
 | `GET` | `/api/admin/submissions` | admin | List submissions (newest first), incl. `crm_status` |
 | `DELETE` | `/api/admin/submissions/{id}` | admin | Delete a submission |
 | `POST` | `/api/admin/submissions/{id}/crm-resend` | admin | Re-queue a lead for the CRM and retry it now (202; 409 if the CRM isn't configured) |
+| `POST` | `/api/feedback` | public | Publish a review: `{rating: 1–5, comment?: ≤500, name?: ≤80}` → 201 (5/min, 30/day per IP) |
+| `GET` | `/api/feedback` | public | `{average, count, items}` — reviews newest first (`limit` 1–50, `offset`); `average`/`count` cover all of them |
+| `DELETE` | `/api/admin/feedback/{id}` | admin | Delete a review (204; 404 if unknown) |
 | `POST` | `/api/admin/uploads` | admin | Multipart `file` (PNG/JPEG/WebP, ≤ 8 MB) → `{url}` of a WebP, longest side ≤ 1600px |
 | `POST` | `/api/admin/uploads/capture` | admin | Same, for a project's whole-site capture → WebP 1080px wide, ≤ 12000px tall |
 | `POST` | `/api/auth/login` | public | `{username, password}` → `{access_token}` |
@@ -127,7 +130,7 @@ return **HTTP 422**.
   stored as literal text and cannot alter query structure.
 - **Flood / DoS defence in depth**: each content list in a `PUT /api/content` is capped at
   **200 items** (`MAX_LIST_ITEMS`), and a request-size middleware rejects bodies over
-  **1 MB** with **HTTP 413** before parsing.
+  **1 MB** (**16 KB** on `/api/feedback`) with **HTTP 413** before parsing.
 
 ## Project structure
 
@@ -148,7 +151,7 @@ backend/
 │  │  ├─ base.py         # ContentStore interface
 │  │  ├─ db_store.py     # DbStore — the active persistence
 │  │  └─ json_store.py   # JSONFileStore (reference/fallback, not wired)
-│  └─ routers/           # auth, content, contact, uploads
+│  └─ routers/           # auth, content, contact, uploads, assistant, feedback
 ├─ data/                 # runtime SQLite DB / JSON (gitignored)
 ├─ tests/                # pytest smoke + DB tests (isolated temp SQLite)
 ├─ requirements.txt / requirements-dev.txt

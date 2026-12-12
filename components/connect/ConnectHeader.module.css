@@ -1,0 +1,46 @@
+.header {
+  display: flex; align-items: center; gap: 10px;
+  padding-block: 28px;
+}
+.logo {
+  margin-right: auto;
+}
+/* The mockup's "TBS." text, replaced by the studio logo; its row keeps the mockup's height. */
+.mark { display: block; height: 46px; width: auto; aspect-ratio: 288.3 / 215.4; }
+
+.tabs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--cn-track); }
+.tab {
+  display: flex; align-items: center; height: 38px; padding: 0 20px; border-radius: 999px;
+  font-size: 15px; line-height: 1; font-weight: 600; color: var(--ink-2); white-space: nowrap;
+  transition: color var(--dur-1) ease;
+}
+.tab:hover { color: var(--ink); }
+.tab[aria-current] { background: var(--cn-tab); color: var(--ink); box-shadow: var(--cn-tab-shadow); }
+
+.langs { display: flex; gap: 1px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); }
+.lang {
+  min-width: 42px; height: 32px; padding: 0 12px; border-radius: 999px;
+  font-size: 13px; line-height: 1; font-weight: 600; letter-spacing: .02em; color: var(--ink-2);
+  transition: color var(--dur-1) ease;
+}
+.lang:hover { color: var(--ink); }
+.lang[aria-current] { background: var(--btn-primary-bg); color: var(--btn-primary-fg); cursor: default; }
+
+/* site.css rounds every focused element to 8px; these keep their pill. */
+.tab:focus-visible, .lang:focus-visible { border-radius: 999px; outline-offset: 2px; }
+
+@media (max-width: 720px) {
+  .header { flex-wrap: wrap; padding-block: 24px 0; }
+  .logo { width: 100%; }
+  .mark { height: 36px; }
+  .tab { padding: 0 14px; }
+  /* Three languages do not fit next to the tabs on a phone: the pill moves up, by the logo. */
+  .header:has(.langs[data-wide]) .logo { width: auto; }
+  .langs[data-wide] { order: 1; }
+  .header:has(.langs[data-wide]) .tabs { order: 2; }
+}
+@media (max-width: 355px) {
+  .header .logo { width: auto; }
+  .header .langs { order: 1; }
+  .header .tabs { order: 2; }
+}

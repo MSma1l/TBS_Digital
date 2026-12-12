@@ -62,6 +62,30 @@ export const socialIcons: Record<SocialNetwork, ReactElement> = {
       <path d="m7.8 13.8 10.4-7.6-7.9 8.9" />
     </svg>
   ),
+  tiktok: (
+    <svg {...svgProps}>
+      <path d="M20.5 7.9v4a9.9 9.9 0 0 1-5-1.9v4.5a6.3 6.3 0 1 1-8-6.1v4.2a2.4 2.4 0 1 0 4 1.9V3h4a6 6 0 0 0 5 4.9z" />
+    </svg>
+  ),
+  youtube: (
+    <svg {...svgProps}>
+      <rect x="2.5" y="5" width="19" height="14" rx="4" />
+      <path d="m10 9 5 3-5 3z" />
+    </svg>
+  ),
+  whatsapp: (
+    <svg {...svgProps}>
+      <path d="m3 21 1.6-3.9a9 9 0 1 1 3.4 2.9z" />
+      <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+    </svg>
+  ),
+  viber: (
+    <svg {...svgProps}>
+      <path d="M12 3c-5.3 0-8.5 1.7-8.5 7.6 0 3.6 1.2 5.6 3.5 6.6V21l3.3-2.9 1.7.1c5.3 0 8.5-1.7 8.5-7.6S17.3 3 12 3z" />
+      <path d="M8.5 9a.5.5 0 0 0 1 0V8a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+      <path d="M12.8 7a3.4 3.4 0 0 1 3.4 3.4" />
+    </svg>
+  ),
 };
 
 /** Display name of each network, used to build the links' accessible names. */
@@ -72,4 +96,8 @@ export const socialNames: Record<SocialNetwork, string> = {
   facebook: "Facebook",
   github: "GitHub",
   telegram: "Telegram",
+  tiktok: "TikTok",
+  youtube: "YouTube",
+  whatsapp: "WhatsApp",
+  viber: "Viber",
 };

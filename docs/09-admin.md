@@ -21,6 +21,7 @@ section. Order (the **Cereri** tab is first and is the default on open):
 | Tab | What | Source |
 |-----|------|--------|
 | **Cereri** (first) | Contact-form submissions, newest-first, with a **count badge**, name/email/phone/message + project/estimate + timestamp, a **CRM delivery badge** and a Refresh button. Each request can be **deleted** (see below); the text itself isn't editable. | `GET /api/admin/submissions` · `DELETE /api/admin/submissions/{id}` · `POST /api/admin/submissions/{id}/crm-resend` |
+| **Feedback** | The reviews left on `/feedback`: average, count, stars, comment, name. They are already public, so the only action is **Șterge** (same two-step confirm). Refreshes itself every 10 s while open; no Save bar. See [19](./19-feedback-contacts.md) | `GET /api/feedback` · `DELETE /api/admin/feedback/{id}` |
 | Servicii & prețuri | name, price, description → /03 cards **and** /06 estimator | content API |
 | Statistici | value, label → /02 stats row | content API |
 | Echipă | name, role, bio → /05 team cards | content API |

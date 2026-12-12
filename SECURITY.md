@@ -259,6 +259,16 @@ so the next audit starts from the facts.
   (`test_contact_*consent*`), `components/__tests__/contact-form.test.tsx` ("consent").
 - Details: [docs/11-security.md](docs/11-security.md#personal-data-consent-on-the-contact-form-2026-10-29).
 
+## Public reviews on /feedback (2026-12-13) — new public write endpoint
+
+- `POST /api/feedback` is public and unmoderated: strict rating 1–5, comment ≤ 500, name ≤ 80,
+  16 KB body, 5/minute + 30/day per IP. `GET /api/feedback` is capped at 50 items and 240/minute.
+  `DELETE /api/admin/feedback/{id}` needs the admin token. No IP is stored.
+- CORS now also allows `DELETE` (origins unchanged, still no credentials): the admin's delete
+  calls failed the preflight when the site and API run on different origins (local development).
+- Regression tests: `backend/tests/test_feedback.py`.
+- Details: [docs/11-security.md](docs/11-security.md#public-reviews-feedback-2026-12-13).
+
 ## Verified secure (no change needed)
 
 - **SQL injection:** 100% ORM/parameterized; zero raw SQL / `text()` / f-string queries.

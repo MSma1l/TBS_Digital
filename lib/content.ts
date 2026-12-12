@@ -78,6 +78,10 @@ export const SOCIAL_NETWORKS = [
   "facebook",
   "github",
   "telegram",
+  "tiktok",
+  "youtube",
+  "whatsapp",
+  "viber",
 ] as const;
 export type SocialNetwork = (typeof SOCIAL_NETWORKS)[number];
 

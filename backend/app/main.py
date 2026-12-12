@@ -31,12 +31,18 @@ UPLOAD_PATH = "/api/admin/uploads"
 MAX_ASSISTANT_BODY_BYTES = 64_000  # 64 KB
 ASSISTANT_PATH = "/api/assistant"
 
+# A public review is a rating, a short comment and a name (schemas.FeedbackIn).
+MAX_FEEDBACK_BODY_BYTES = 16_000  # 16 KB
+FEEDBACK_PATH = "/api/feedback"
+
 
 def _body_limit_for(path: str) -> int:
     if path.startswith(UPLOAD_PATH):
         return MAX_UPLOAD_BODY_BYTES
     if path.startswith(ASSISTANT_PATH):
         return MAX_ASSISTANT_BODY_BYTES
+    if path.startswith(FEEDBACK_PATH):
+        return MAX_FEEDBACK_BODY_BYTES
     return MAX_BODY_BYTES
 
 
@@ -72,7 +78,7 @@ limiter = Limiter(key_func=_client_ip, enabled=settings.rate_limit_enabled)
 limiter.enabled = settings.rate_limit_enabled
 
 from .db import create_db_and_tables  # noqa: E402
-from .routers import assistant, auth, contact, content, uploads  # noqa: E402
+from .routers import assistant, auth, contact, content, feedback, uploads  # noqa: E402
 from .seed import seed_database  # noqa: E402
 from .telegram.worker import run_worker  # noqa: E402
 from .crm.worker import run_worker as run_crm_worker  # noqa: E402
@@ -240,7 +246,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origin_list,
     allow_credentials=False,
-    allow_methods=["GET", "POST", "PUT", "OPTIONS"],
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type"],
 )
 
@@ -269,6 +275,7 @@ app.include_router(content.router)
 app.include_router(contact.router)
 app.include_router(uploads.router)
 app.include_router(assistant.router)
+app.include_router(feedback.router)
 
 # Serve the uploaded partner logos. They live under DATA_DIR (a persistent volume), and
 # only ever hold raster images the upload endpoint has already vetted by magic bytes.

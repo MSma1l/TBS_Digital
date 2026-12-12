@@ -187,6 +187,7 @@ defaults, `siteContent` for anything the admin edits, `i18n` for anything the vi
 
 | Route | What |
 |-------|------|
+| `/feedback` · `/contacts` | Standalone pages with their own small header (`app/(connect)/`): live public reviews and the contact page ([19](./19-feedback-contacts.md)). |
 | `/` · `/ru` · `/en` | The landing page in Romanian / Russian / English. `/ru` and `/en` are rewrites onto the same route; the language comes from the `x-locale` header ([16](./16-i18n-seo.md)). |
 | `/portofoliu` | The portfolio — one project at a time on a big screen, and under it one labelled pixel per project as the navigation (arrows, keys, swipe), a service filter, pages and a search by name once there are more projects than one row holds, "Vreau un proiect similar" for the project on the screen and the service pages' close ([05](./05-page-sections.md#portfolio--portofoliu)). Prefixable with `/ru`, `/en`; its title and description follow the language (`generateMetadata`, `lib/i18n/requestLocale.ts`). |
 | `/confidentialitate`, `/cookies` | Legal pages (also prefixable with `/ru`, `/en`). |

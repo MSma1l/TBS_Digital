@@ -469,6 +469,33 @@
   margin: 6px 0 0;
 }
 
+/* ---------- reviews (Feedback) — the cards are the Cereri ones ---------- */
+.panelLink {
+  text-decoration: none;
+}
+.fbSummary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 16px 0 0;
+  font-size: 13px;
+  color: var(--mut);
+}
+.fbAverage {
+  font-size: 20px;
+  color: var(--txt);
+}
+.fbStars {
+  font-size: 18px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: var(--amber);
+}
+.fbStarsOff {
+  color: var(--line2);
+}
+
 /* inline validation error under an editor field */
 .fieldError {
   color: var(--red-text);

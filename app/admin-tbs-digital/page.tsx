@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import {
   PRICE_PLACEHOLDER,
@@ -23,6 +23,8 @@ import {
   fetchSubmissions,
   deleteSubmission,
   resendSubmissionToCrm,
+  fetchFeedback,
+  deleteFeedback,
   uploadLogo,
   uploadCapture,
   mediaUrl,
@@ -34,6 +36,7 @@ import {
   ApiError,
   type ContactSubmissionRecord,
   type CrmStatus,
+  type FeedbackPage,
 } from "@/lib/api";
 import {
   LIMITS,
@@ -58,8 +61,9 @@ import styles from "./admin.module.css";
  * partners, contacts) can be added to or removed from.
  *
  * The UI is organised into tabs: "Cereri" (read-only contact submissions, shown
- * first) then one tab per editable list. Every editable field is validated
- * client-side (max length + injection blocking) before Save is allowed.
+ * first), "Feedback" (the public reviews, which can only be deleted), then one tab
+ * per editable list. Every editable field is validated client-side (max length +
+ * injection blocking) before Save is allowed.
  */
 
 /** The Cereri card's CRM delivery badge (backend `app/crm`, docs/17-crm.md). */
@@ -75,6 +79,7 @@ type AuthState = "checking" | "unauthenticated" | "authenticated";
 /** The editor tabs, in display order — "cereri" is first (default). */
 type TabId =
   | "cereri"
+  | "feedback"
   | "services"
   | "stats"
   | "team"
@@ -133,6 +138,32 @@ const SOCIAL_LABEL: Record<SocialField | SocialNetwork, string> = {
   facebook: "Facebook",
   github: "GitHub",
   telegram: "Telegram",
+  tiktok: "TikTok",
+  youtube: "YouTube",
+  whatsapp: "WhatsApp",
+  viber: "Viber",
+};
+
+/** A valid link for each network, shown as the placeholder in the Social tab. */
+const SOCIAL_PLACEHOLDER: Record<SocialNetwork, string> = {
+  website: "https://exemplu.md",
+  linkedin: "https://www.linkedin.com/company/pagina-ta",
+  instagram: "https://www.instagram.com/contul-tau",
+  facebook: "https://www.facebook.com/pagina-ta",
+  github: "https://github.com/contul-tau",
+  telegram: "https://t.me/canalul-tau",
+  tiktok: "https://www.tiktok.com/@contul-tau",
+  youtube: "https://www.youtube.com/@canalul-tau",
+  whatsapp: "https://wa.me/37360000000",
+  viber: "https://invite.viber.com/?g2=codul-tau",
+};
+
+/** Networks whose link format is easy to get wrong: a note under the field. */
+const SOCIAL_HINT: Partial<Record<SocialNetwork, string>> = {
+  whatsapp:
+    "https://wa.me/ urmat de numărul internațional, fără +, spații sau liniuțe.",
+  viber:
+    "Doar link https:// (invitația la grup, canal sau comunitate); viber:// nu este acceptat.",
 };
 
 /** A full-page capture's byte limit — the capture route's own (`MAX_UPLOAD_BYTES`, 8 MiB). */
@@ -375,6 +406,7 @@ function LocalizedField({
 
 const TABS: { id: TabId; label: string }[] = [
   { id: "cereri", label: "Cereri" },
+  { id: "feedback", label: "Feedback" },
   { id: "services", label: "Servicii & prețuri" },
   { id: "stats", label: "Statistici" },
   { id: "team", label: "Echipă" },
@@ -383,6 +415,355 @@ const TABS: { id: TabId; label: string }[] = [
   { id: "contact", label: "Contact" },
   { id: "socials", label: "Social" },
 ];
+
+/** Reviews per "Încarcă mai multe" step, and the most the API returns in one request. */
+const FEEDBACK_PAGE = 20;
+const FEEDBACK_MAX_LIMIT = 50;
+/** How often the open Feedback tab looks for new reviews. */
+const FEEDBACK_REFRESH_MS = 10_000;
+
+/** The newest `total` reviews, in as many requests as that takes (`first` = already fetched). */
+async function fetchFeedbackSpan(
+  total: number,
+  first?: FeedbackPage,
+): Promise<FeedbackPage> {
+  let page = first ?? (await fetchFeedback(Math.min(total, FEEDBACK_MAX_LIMIT), 0));
+  const items = [...page.items];
+  const seen = new Set(items.map((f) => f.id));
+  let offset = items.length;
+  while (offset < total && offset < page.count) {
+    page = await fetchFeedback(Math.min(total - offset, FEEDBACK_MAX_LIMIT), offset);
+    if (page.items.length === 0) break;
+    offset += page.items.length;
+    // A review posted between two requests shifts the next page by one.
+    for (const f of page.items) {
+      if (!seen.has(f.id)) items.push(f);
+      seen.add(f.id);
+    }
+  }
+  return { average: page.average, count: page.count, items };
+}
+
+/**
+ * Bring the loaded list up to date without dropping any page already loaded, plus `extra`
+ * older reviews. Reviews are never edited, so an identical top page, count and average mean
+ * nothing changed and one request is enough; otherwise the whole loaded range is re-read.
+ */
+async function syncFeedback(
+  prev: FeedbackPage | null,
+  extra: number,
+): Promise<FeedbackPage> {
+  if (!prev) return fetchFeedbackSpan(FEEDBACK_PAGE);
+  const loaded = prev.items.length;
+  // New reviews push the loaded ones down: widen the range by as many (one request's worth
+  // at most, so a flood of them cannot make every refresh re-read the whole table).
+  const range = (count: number) => {
+    const added = Math.min(FEEDBACK_MAX_LIMIT, Math.max(0, count - prev.count));
+    return Math.max(FEEDBACK_PAGE, loaded + extra + added);
+  };
+
+  if (extra > 0) {
+    const page = await fetchFeedback(extra, loaded);
+    const known = new Set(prev.items.map((f) => f.id));
+    if (page.count === prev.count && !page.items.some((f) => known.has(f.id))) {
+      return { ...page, items: [...prev.items, ...page.items] };
+    }
+    return fetchFeedbackSpan(range(page.count));
+  }
+
+  const top = await fetchFeedback(
+    Math.min(FEEDBACK_MAX_LIMIT, Math.max(FEEDBACK_PAGE, loaded)),
+    0,
+  );
+  const unchanged =
+    top.count === prev.count &&
+    top.average === prev.average &&
+    top.items.length <= loaded &&
+    top.items.every((f, i) => f.id === prev.items[i].id);
+  return unchanged ? prev : fetchFeedbackSpan(range(top.count), top);
+}
+
+/** "1 recenzie", "5 recenzii", "20 de recenzii". */
+const reviewCount = (n: number): string => {
+  if (n === 1) return "1 recenzie";
+  const tail = n % 100;
+  return n > 0 && (tail === 0 || tail >= 20) ? `${n} de recenzii` : `${n} recenzii`;
+};
+
+/**
+ * The Feedback tab: the reviews left on /feedback, newest first. They are public as soon as
+ * they are sent, so the only action is deleting one, with Cereri's two-step confirm. Mounted
+ * only while its tab is open; meanwhile it refreshes itself whenever the page is visible.
+ */
+function FeedbackPanel({ onSessionExpired }: { onSessionExpired: () => void }) {
+  const [feedback, setFeedback] = useState<FeedbackPage | null>(null);
+  const [loading, setLoading] = useState<"refresh" | "more" | null>(null);
+  const [error, setError] = useState("");
+  const [confirmId, setConfirmId] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [deleteErrors, setDeleteErrors] = useState<Record<string, string>>({});
+
+  // The list as the next request must see it, whatever render is on screen.
+  const latest = useRef<FeedbackPage | null>(null);
+  // One operation at a time: the automatic refresh waits for `busy`, and a click takes a new
+  // ticket, so the answer of the refresh it overtook is dropped instead of undoing it.
+  const ticket = useRef(0);
+  const busy = useRef(false);
+
+  const show = useCallback((next: FeedbackPage) => {
+    latest.current = next;
+    setFeedback(next);
+  }, []);
+
+  const load = useCallback(
+    async (mode: "auto" | "refresh" | "more") => {
+      if (mode === "auto" && busy.current) return;
+      if (!getToken()) {
+        onSessionExpired();
+        return;
+      }
+      const mine = ++ticket.current;
+      busy.current = true;
+      if (mode !== "auto") {
+        setError("");
+        setLoading(mode);
+      }
+      try {
+        const next = await syncFeedback(latest.current, mode === "more" ? FEEDBACK_PAGE : 0);
+        if (mine !== ticket.current) return;
+        show(next);
+        setError("");
+      } catch (err) {
+        if (mine !== ticket.current) return;
+        if (isUnauthorized(err)) {
+          onSessionExpired();
+          return;
+        }
+        setError(
+          isNetworkError(err)
+            ? "Serverul nu răspunde. Încearcă din nou."
+            : "Nu s-au putut încărca recenziile.",
+        );
+      } finally {
+        if (mine === ticket.current) {
+          busy.current = false;
+          setLoading(null);
+        }
+      }
+    },
+    [onSessionExpired, show],
+  );
+
+  useEffect(() => {
+    // Data sync with the backend when the tab opens (setState happens inside). Intentional.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    void load("refresh");
+    const refresh = () => {
+      if (document.visibilityState === "visible") void load("auto");
+    };
+    const timer = window.setInterval(refresh, FEEDBACK_REFRESH_MS);
+    // Back on a page left in the background: catch up now, not at the next tick.
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+      ticket.current += 1; // drop whatever is still in flight
+      busy.current = false;
+    };
+  }, [load]);
+
+  // Arm the confirm for one review (disarms any other) and clear its previous error.
+  const armDelete = (id: string) => {
+    setConfirmId(id);
+    setDeleteErrors((errs) => {
+      const next = { ...errs };
+      delete next[id];
+      return next;
+    });
+  };
+
+  const onDelete = async (id: string) => {
+    const token = getToken();
+    if (!token) {
+      onSessionExpired();
+      return;
+    }
+    const mine = ++ticket.current;
+    busy.current = true;
+    setLoading(null);
+    setDeletingId(id);
+    let deleted = false;
+    try {
+      await deleteFeedback(id, token);
+      deleted = true;
+      const prev = latest.current;
+      if (prev) {
+        show({
+          ...prev,
+          count: Math.max(0, prev.count - 1),
+          items: prev.items.filter((f) => f.id !== id),
+        });
+      }
+      setConfirmId((current) => (current === id ? null : current));
+    } catch (err) {
+      if (isUnauthorized(err)) {
+        onSessionExpired();
+        return;
+      }
+      const message = isNetworkError(err)
+        ? "Serverul nu răspunde. Încearcă din nou."
+        : err instanceof ApiError && err.status === 404
+          ? "Recenzia nu mai există — a fost ștearsă deja."
+          : "Nu s-a putut șterge recenzia.";
+      setDeleteErrors((errs) => ({ ...errs, [id]: message }));
+    } finally {
+      setDeletingId(null);
+      if (mine === ticket.current) {
+        busy.current = false;
+        // The average is the server's to compute.
+        if (deleted) void load("auto");
+      }
+    }
+  };
+
+  const items = feedback?.items ?? [];
+  const count = feedback?.count ?? 0;
+  const average = count > 0 ? (feedback?.average ?? null) : null;
+
+  return (
+    <section className={styles.panel}>
+      <div className={styles.panelHead}>
+        <div>
+          <h2 className={`mono ${styles.panelTitle}`}>FEEDBACK</h2>
+          <p className={styles.panelHint}>
+            Recenziile lăsate pe pagina publică, cele mai noi primele. Apar pe site
+            imediat ce sunt trimise; lista se actualizează singură.
+          </p>
+        </div>
+        <div className={styles.headerActions}>
+          <Link
+            href="/feedback"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`mono ${styles.refreshBtn} ${styles.panelLink}`}
+          >
+            Pagina publică ↗
+          </Link>
+          <button
+            type="button"
+            onClick={() => void load("refresh")}
+            disabled={loading !== null || deletingId !== null}
+            className={`mono ${styles.refreshBtn}`}
+          >
+            {loading === "refresh" ? "Se încarcă…" : "↻ Reîmprospătează"}
+          </button>
+        </div>
+      </div>
+
+      {feedback && count > 0 && (
+        <p className={`mono ${styles.fbSummary}`}>
+          {average !== null && (
+            <>
+              <span className={styles.fbStars} aria-hidden="true">
+                ★
+              </span>
+              <strong className={styles.fbAverage}>
+                {average.toLocaleString("ro-RO", {
+                  minimumFractionDigits: 1,
+                  maximumFractionDigits: 1,
+                })}
+              </strong>
+              <span>din 5</span>
+              <span aria-hidden="true">·</span>
+            </>
+          )}
+          <span>{reviewCount(count)}</span>
+        </p>
+      )}
+
+      {error && (
+        <div className={`mono ${styles.gateError}`} role="alert">
+          {error}
+        </div>
+      )}
+
+      {feedback === null ? (
+        !error && <p className={`mono ${styles.subsEmpty}`}>Se încarcă recenziile…</p>
+      ) : count === 0 ? (
+        !error && <p className={`mono ${styles.subsEmpty}`}>Nicio recenzie încă.</p>
+      ) : (
+        <div className={styles.subsList}>
+          {items.map((f) => (
+            <article key={f.id} className={styles.subCard}>
+              <div className={styles.subHead}>
+                <span className={styles.subName}>{f.name || "Anonim"}</span>
+                <time dateTime={f.created_at} className={`mono ${styles.subTime}`}>
+                  {formatDate(f.created_at)}
+                </time>
+              </div>
+              <span
+                role="img"
+                aria-label={`${f.rating} din 5 stele`}
+                className={styles.fbStars}
+              >
+                {"★".repeat(f.rating)}
+                <span className={styles.fbStarsOff}>{"★".repeat(5 - f.rating)}</span>
+              </span>
+              {f.comment && <p className={styles.subMessage}>{f.comment}</p>}
+
+              <div className={styles.subActions}>
+                {confirmId === f.id ? (
+                  <div className={styles.subConfirm}>
+                    <span className={`mono ${styles.subConfirmLabel}`}>Sigur?</span>
+                    <button
+                      type="button"
+                      onClick={() => void onDelete(f.id)}
+                      disabled={deletingId !== null || loading === "more"}
+                      className={`mono ${styles.subConfirmBtn}`}
+                    >
+                      {deletingId === f.id ? "Se șterge…" : "Confirmă"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmId(null)}
+                      disabled={deletingId === f.id}
+                      className={`mono ${styles.subCancelBtn}`}
+                    >
+                      Anulează
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => armDelete(f.id)}
+                    className={`mono ${styles.subDeleteBtn}`}
+                    aria-label={`Șterge recenzia de la ${f.name || "Anonim"}`}
+                  >
+                    Șterge
+                  </button>
+                )}
+              </div>
+              {deleteErrors[f.id] && (
+                <p className={`mono ${styles.subDeleteError}`}>{deleteErrors[f.id]}</p>
+              )}
+            </article>
+          ))}
+        </div>
+      )}
+
+      {feedback && items.length < count && (
+        <button
+          type="button"
+          onClick={() => void load("more")}
+          disabled={loading !== null || deletingId !== null}
+          className={`mono ${styles.addBtn}`}
+        >
+          {loading === "more" ? "Se încarcă…" : "Încarcă mai multe"}
+        </button>
+      )}
+    </section>
+  );
+}
 
 export default function AdminPage() {
   const [auth, setAuth] = useState<AuthState>("checking");
@@ -603,6 +984,12 @@ export default function AdminPage() {
       setLoggingIn(false);
     }
   };
+
+  // Handed to the Feedback tab: a missing or rejected token returns to the login form.
+  const onSessionExpired = useCallback(() => {
+    clearToken();
+    setAuth("unauthenticated");
+  }, []);
 
   const onLogout = () => {
     clearToken();
@@ -1056,7 +1443,7 @@ export default function AdminPage() {
   );
 
   const submissionCount = submissions?.length ?? 0;
-  const isEditing = tab !== "cereri";
+  const isEditing = tab !== "cereri" && tab !== "feedback";
 
   return (
     <main className={styles.wrap}>
@@ -1225,6 +1612,9 @@ export default function AdminPage() {
             )}
           </section>
         )}
+
+        {/* ---------- Feedback (public reviews) ---------- */}
+        {tab === "feedback" && <FeedbackPanel onSessionExpired={onSessionExpired} />}
 
         {/* ---------- services & prices (single source for /03 + estimator) ---------- */}
         {tab === "services" && (
@@ -1491,9 +1881,12 @@ export default function AdminPage() {
                     <input
                       value={s.url}
                       onChange={(e) => setSocial(i, "url", e.target.value)}
-                      placeholder="https://t.me/canalul-tau"
+                      placeholder={SOCIAL_PLACEHOLDER[s.type]}
                       className={`mono ${styles.input}`}
                     />
+                    {SOCIAL_HINT[s.type] && (
+                      <span className={styles.fieldHint}>{SOCIAL_HINT[s.type]}</span>
+                    )}
                     <FieldError msg={validateText(s.url, RULES.socialUrl)} />
                   </label>
                 </div>
@@ -2119,7 +2512,7 @@ export default function AdminPage() {
         )}
       </div>
 
-      {/* sticky action bar — hidden on the read-only Cereri tab */}
+      {/* sticky action bar — hidden on the Cereri and Feedback tabs */}
       {isEditing && (
         <div className={styles.actions}>
           {saved && <span className={`mono ${styles.savedFlash}`}>Salvat ✓</span>}

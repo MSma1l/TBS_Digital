@@ -8,7 +8,7 @@ store. Keep them in sync if the frontend shape changes.
 
 import html
 import re
-from typing import Annotated, List, Literal
+from typing import Annotated, List, Literal, Optional
 
 from pydantic import AfterValidator, BaseModel, EmailStr, Field, StrictBool, model_validator
 
@@ -24,10 +24,19 @@ StoredEmail = Annotated[EmailStr, AfterValidator(html.escape)]
 
 ContactType = Literal["email", "phone", "other"]
 
-# The networks a social link can point at — both for a team member's own links and for
-# the company's links in the footer. Anything else is rejected (422).
+# The networks one of the company's social links can point at. Anything else is rejected
+# (422). WhatsApp and Viber are http(s) links too (https://wa.me/…), like any LinkStr.
 SocialType = Literal[
-    "website", "linkedin", "instagram", "facebook", "github", "telegram"
+    "website",
+    "linkedin",
+    "instagram",
+    "facebook",
+    "github",
+    "telegram",
+    "tiktok",
+    "youtube",
+    "whatsapp",
+    "viber",
 ]
 
 # Placeholder price shown before the admin sets a real one (matches content.ts).
@@ -269,6 +278,32 @@ class AdminContactSubmission(ContactSubmission):
 
     # "" (not queued) · "pending" · "sent" · "failed" — see app/crm.
     crm_status: str = ""
+
+
+# --- public reviews (/api/feedback) ---
+class FeedbackIn(BaseModel):
+    """Incoming payload from the /feedback page. Only the rating is mandatory."""
+
+    # strict: `true`, "5" and 5.0 are a 422, not silently turned into stars.
+    rating: int = Field(strict=True, ge=1, le=5)
+    comment: text(500) = ""
+    name: text(80) = ""
+
+
+class FeedbackItem(BaseModel):
+    id: str
+    rating: int
+    comment: str
+    name: str
+    created_at: str  # ISO 8601 timestamp
+
+
+class FeedbackPage(BaseModel):
+    """``average`` and ``count`` cover every review, not just the returned page."""
+
+    average: Optional[float]  # 1 decimal; null while there are no reviews
+    count: int
+    items: List[FeedbackItem]
 
 
 # --- auth ---

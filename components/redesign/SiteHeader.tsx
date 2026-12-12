@@ -11,6 +11,7 @@ import { CaretIcon, ServiceIcon } from "@/components/redesign/icons";
 import { ChromeLink, useChromeLocation } from "@/components/redesign/chrome/ChromeLink";
 import { Clock, LangSwitch, ThemeButton, useServicePrices } from "@/components/redesign/chrome/controls";
 import { MOBILE_MENU_ID, MobileMenu } from "@/components/redesign/MobileMenu";
+import { BrandMark } from "@/components/redesign/BrandLogo";
 import { QuoteModal } from "@/components/redesign/QuoteModal";
 
 /** Elements made inert behind the open menu sheet (prototype `outside()`). */
@@ -292,7 +293,7 @@ export function SiteHeader() {
       <header ref={headerRef} className={`site-header${scrolled ? " is-scrolled" : ""}`}>
         <div className="wrap site-header__inner">
           <ChromeLink className="logo" href="/" aria-label={l(CHROME.logoLabel)}>
-            TBS<span className="logo__dot">.</span>
+            <BrandMark className="logo__mark" />
           </ChromeLink>
           <nav ref={navRef} className="nav" aria-label={l(CHROME.navLabel)}>
             <NavDropdown

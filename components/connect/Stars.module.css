@@ -1,0 +1,7 @@
+/* Gold score stars (review cards, the average, the /contacts call to action). */
+.stars { position: relative; display: inline-flex; flex: none; }
+.gold, .empty { display: flex; gap: var(--star-gap); }
+.gold svg, .empty svg { flex: none; overflow: visible; max-width: none; }
+.gold { fill: #ffbc2d; stroke: #b27e17; overflow: hidden; }
+.empty { fill: none; stroke: var(--ink-3); }
+.empty + .gold { position: absolute; inset: 0 auto 0 0; }
