@@ -121,6 +121,7 @@ export const CONTACTS = {
   email: L("Email", "Email", "Email"),
   write: L("Scrie-ne un email", "Написать письмо", "Write us an email"),
   socials: L("Rețele sociale", "Социальные сети", "Social networks"),
+  partners: L("Partenerii noștri", "Наши партнёры", "Our partners"),
   ctaTitle: L("Ai o părere despre noi?", "Есть мнение о нашей работе?", "Have an opinion about us?"),
   ctaText: L(
     "Lasă-ne un feedback. Durează mai puțin de un minut.",

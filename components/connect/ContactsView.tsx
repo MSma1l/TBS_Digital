@@ -2,6 +2,7 @@
 
 import { CONNECT, CONTACTS } from "@/lib/connect/copy";
 import { connectSocials } from "@/lib/connect/networks";
+import { CONNECT_PARTNERS } from "@/lib/connect/partners";
 import { useLoc } from "@/lib/i18n/content";
 import { useSiteContent } from "@/lib/siteContent";
 import { isEmail } from "@/lib/validation";
@@ -12,7 +13,8 @@ import styles from "./Contacts.module.css";
 
 /**
  * /contacts. The address and the networks come from the admin. Owner's rule: what has no data is
- * not rendered — no e-mail, no card; a network without a link is skipped; none, no section.
+ * not rendered — no e-mail, no card; a network without a link is skipped; none, no section. The
+ * partner links are fixed (lib/connect/partners.ts).
  */
 export function ContactsView() {
   const l = useLoc();
@@ -69,6 +71,39 @@ export function ContactsView() {
           </ul>
         </section>
       )}
+
+      <section className={styles.socials} aria-labelledby="partners-title">
+        <h2 className={styles.heading} id="partners-title">
+          {l(CONTACTS.partners)}
+        </h2>
+        <ul className={`${styles.grid} ${styles.partners}`}>
+          {CONNECT_PARTNERS.map(({ name, url, text, logo }) => (
+            <li key={url}>
+              <a className={`${styles.network} ${styles.partner}`} href={url} target="_blank" rel="noopener noreferrer">
+                <span className={styles.plate} aria-hidden="true">
+                  {logo ? (
+                    // Small local PNGs; the image optimiser is limited to /projects (next.config.ts).
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={logo.src} width={logo.width} height={logo.height} alt="" loading="lazy" decoding="async" />
+                  ) : (
+                    name
+                  )}
+                </span>
+                <span className={styles.partnerRow}>
+                  <span className={styles.partnerText}>
+                    <span className={styles.partnerName}>{name}</span>
+                    <span className={styles.text}>{l(text)}</span>
+                  </span>
+                  <span className={styles.round}>
+                    <ArrowUpRight />
+                  </span>
+                </span>
+                <span className="sr-only">{l(CONNECT.newTab)}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <ChromeLink className={styles.cta} href="/feedback">
         <Stars />

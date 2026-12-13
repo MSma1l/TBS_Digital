@@ -32,6 +32,9 @@ mockup (2026-12-13). Like every public route they also exist under `/ru` and `/e
 - Networks, in the mockup's order: Instagram, Facebook, TikTok, YouTube, Telegram, WhatsApp, Viber,
   LinkedIn. They come from the admin's **Social** tab. **A network without a link is not shown**, and
   with none the section disappears (same rule as the footer).
+- **Partners** ("Partenerii noștri"): Crowe, CGAM and IQ Arena, fixed links the owner gave for this
+  page, in `lib/connect/partners.ts`. They are separate from the admin's partner list, which feeds
+  the home page and the footer.
 - TikTok, YouTube, WhatsApp and Viber were added to `SOCIAL_NETWORKS` (`lib/content.ts`) and the
   backend's `SocialType`; keep the two lists in step. Links are http(s) only: WhatsApp is
   `https://wa.me/<number>`, Viber an `https://` invite link (`viber://` is refused).

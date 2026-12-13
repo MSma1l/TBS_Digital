@@ -16,6 +16,14 @@ commit that makes the change. Nothing ships undocumented.
 
 ---
 
+## 2026-12-13 — Added: partenerii pe /contacts
+
+- **Added — secțiunea „Partenerii noștri” pe `/contacts`**: Crowe, CGAM Business Academy și IQ Arena,
+  cu logo și link în filă nouă.
+  Fișiere: `lib/connect/partners.ts`, `lib/connect/copy.ts`, `components/connect/ContactsView.tsx`,
+  `components/connect/Contacts.module.css`, `components/__tests__/connect-contacts.test.tsx`.
+- Docs: [19](docs/19-feedback-contacts.md).
+
 ## 2026-12-13 — Added: paginile /feedback și /contacts, logoul studioului în vector
 
 - **Added — `/feedback`**, după macheta primită: notă de la 1 la 5 stele, comentariu și nume

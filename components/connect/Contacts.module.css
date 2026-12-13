@@ -47,6 +47,18 @@
 .name + .text { margin-top: 3.5px; }
 .text { font-size: 15px; line-height: 18px; color: var(--ink-2); text-wrap: wrap; }
 
+/* Partners: the same card with the logo on a dark plate, because the logo files are white. */
+.partners { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.partner { gap: 20px; padding: 12px 12px 20px; }
+.plate {
+  display: grid; place-items: center; height: 128px; padding: 0 24px; border-radius: 16px;
+  background: var(--band-ink); color: #f4f3ef; font: 700 30px/1 var(--f-display); letter-spacing: -0.02em;
+}
+.plate img { display: block; width: auto; height: auto; max-width: 100%; max-height: 48px; }
+.partnerRow { display: flex; align-items: center; gap: 16px; padding-inline: 12px; }
+.partnerText { flex: 1 1 0; min-width: 0; display: grid; gap: 4px; }
+.partnerName { font: 700 20px/25px var(--f-display); letter-spacing: -0.012em; overflow-wrap: anywhere; }
+
 .cta {
   display: flex; align-items: center; gap: 21px; margin-top: 48px; padding: 25px 28px; border-radius: 28px;
   background: var(--panel); border: 1px solid var(--line);
@@ -65,6 +77,7 @@
 
 @media (max-width: 960px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .partners { grid-template-columns: minmax(0, 1fr); }
   .title { font-size: 54px; line-height: 56px; }
   .address { font-size: 30px; line-height: 36px; }
 }
@@ -74,6 +87,8 @@
   .address { margin-top: 5.5px; font-size: 24.7px; line-height: 30px; }
   .write { gap: 10.5px; }
   .network { padding: 16px; }
+  .partner { gap: 16px; padding: 10px 10px 16px; }
+  .plate { height: 104px; }
   .out { top: 16px; right: 16px; }
   .cta { flex-direction: column; align-items: flex-start; gap: 13px; padding: 20px; }
   .ctaRound { margin-top: 3px; }

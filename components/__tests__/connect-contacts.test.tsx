@@ -126,3 +126,20 @@ describe("header", () => {
     expect(screen.getByRole("button", { name: "English" })).toHaveAttribute("aria-current", "true");
   });
 });
+
+describe("partners", () => {
+  it("links to the owner's three addresses, each in a new tab", () => {
+    renderPage();
+    const section = screen.getByRole("region", { name: "Partenerii noștri" });
+    const links = within(section).getAllByRole("link");
+    expect(links.map((a) => a.getAttribute("href"))).toEqual([
+      "https://www.crowe.com/ua/crowemikhailenko/en-gb/moldova",
+      "https://cgam.md/",
+      "https://cgam.md/arena",
+    ]);
+    links.forEach((a) => {
+      expect(a).toHaveAttribute("target", "_blank");
+      expect(a).toHaveAttribute("rel", "noopener noreferrer");
+    });
+  });
+});
